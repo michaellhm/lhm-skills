@@ -25,8 +25,7 @@ Proven homepage sections, in the order that worked for a multi-location allied h
 ## 1. Top strip and header (`.strip`, `header.site`)
 
 - A dark strip above the header holds the phone number and the two primary actions (for example Book an Appointment and Refer a Patient). Keeping these out of the main bar gives the navigation room to breathe.
-- Header: logo left, navigation right, sticky. Navigation labels and dropdown contents come straight from the approved sitemap.
-- Mega menus for big groups (two or three columns with small group headings). Dropdowns in the right half of the bar should open leftwards so they never run off screen.
+- Header: logo left, navigation right, sticky. Navigation labels come straight from the top level of the approved sitemap. At the prototype stage, build the top level only, with no dropdowns or mega menus; those come with the Astro build.
 - Below about 1200px switch to a menu button with a full-width panel of collapsible groups.
 
 ## 2. Hero (`.hero-video`, `.hero-split`)
