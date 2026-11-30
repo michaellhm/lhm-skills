@@ -40,13 +40,13 @@ Cover objectives/success measures, audience needs/objections, positioning, voice
 
 ### 2. Documented design system — UI UX Pro Max required
 
-Require the installed UI UX Pro Max plugin/skill and read its actual instructions. If unavailable, report the gap; never claim use. This task-specific requirement overrides homepage-prototype's optional-helper wording. Use the client's actual brand/assets and audience brief; do not blindly accept generated design suggestions that conflict with those constraints.
+Require the installed UI UX Pro Max plugin/skill and read its actual instructions. If unavailable, report the gap; never claim use. Use the client's actual brand/assets and audience brief; do not blindly accept generated design suggestions that conflict with those constraints.
 
 Save reusable colour/contrast, typography, spacing, layout/breakpoints, buttons/links/forms/navigation, component/states, imagery and keyboard/focus rules with audience rationale. Build the prototype consistently from the documented system.
 
 ### 3. Representative prototype
 
-Use `lhm-marketing-hub:homepage-prototype` for supported homepage/design/QA work; use the installed website owner for the additional representative pages. State partial coverage where the homepage skill does not cover multi-page production. Select the evidenced number of pages and explain their purpose; never default every client to five–six or a particular full-build count.
+Use `lhm-astro-hub:astro-prototype` for supported homepage/design/QA work; use the installed website owner for the additional representative pages. State partial coverage where the homepage skill does not cover multi-page production. Select the evidenced number of pages and explain their purpose; never default every client to five–six or a particular full-build count.
 
 Create coherent navigation and substantive client-specific draft copy. Reuse existing sitemap, brand and approved work. Verify booking destinations without submitting bookings or inventing integrations. Flag unresolved facts and assets visibly before public use. Client prototype approval precedes full build.
 

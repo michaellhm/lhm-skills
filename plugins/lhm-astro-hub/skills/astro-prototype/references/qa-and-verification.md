@@ -8,11 +8,11 @@ Check the page the way a client will see it, then check the details a client wil
 - **Headless Chrome won't render narrower than about 500px.** For phone checks use the browser pane's mobile preset (375px wide), not headless Chrome; headless captures below 500px look cut off when they aren't.
 - **Serve the folder over localhost for the browser pane.** A `file://` page outside the project opens as a static snapshot with no relative images. Run `python3 -m http.server 8765 --bind 127.0.0.1` from the client folder in the background and open `http://127.0.0.1:8765/...`; stop the server when you finish.
 - **The browser pane caches local files.** After editing a local HTML file, navigate to it again (or open a fresh tab). Reloading the same tab can show the old version.
-- **Resize, then reload.** Some layout logic (for example dropdown flipping) runs on load, so measure after a reload at the new size.
+- **Resize, then reload.** Some layout logic (for example carousel sizing) runs on load, so measure after a reload at the new size.
 
 ## Checks to run at 1440, 1280 and 375 wide
 
-- The header navigation stays on one row and no dropdown runs past the right edge.
+- The header navigation (top-level sitemap items only) stays on one row.
 - `document.documentElement.scrollWidth <= innerWidth`: no sideways scroll on the page itself. Carousels may scroll inside their own track.
 - Every image has loaded (`naturalWidth > 0`) and the video plays, loops and pauses.
 - Menus, tabs, carousels and toggles work by click and by keyboard, and each control only moves its own section (shared class names have broken this before).

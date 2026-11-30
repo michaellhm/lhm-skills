@@ -14,7 +14,7 @@ Keep the structure and rhythm and swap everything else: brand colours, logo, pho
 
 | # | Section (class) | Job | Where the content comes from |
 |---|---|---|---|
-| 1 | Prototype note, top strip, sticky header (`.proto`, `.strip`, `header.site`) | Address, hours and phone at a glance; nav; one Book button | Live site. **Nav = the top level of the proposed sitemap** (for Better Backs, Marlon's: About, Services, Conditions, Fees, Areas we serve, Learn, Contact). Hide the nav under about 1120px and keep the logo, the Book button and an accessible Menu button that opens the same links (see "Refinements from Eyecentric") |
+| 1 | Top strip and sticky header (`.strip`, `header.site`; drop the example's `.proto` note, per the Eyecentric refinements) | Address, hours and phone at a glance; nav; one Book button | Live site. **Nav = the top level of the proposed sitemap** (for Better Backs, Marlon's: About, Services, Conditions, Fees, Areas we serve, Learn, Contact). Hide the nav under about 1120px and keep the logo, the Book button and an accessible Menu button that opens the same links (see "Refinements from Eyecentric") |
 | 2 | Photo hero (`.hero`) | Eyebrow, H1, one lede, two buttons | Eyebrow carries the SEO term ("Chiropractor in Parramatta"). H1 is a short promise about the experience, not a pain list ("Chiropractic care that finally makes sense"). Put the client's favourite line from the call in the lede. **No condition chips in the hero**: the conditions grid covers them |
 | 3 | Trust bar overlapping the hero (`.trust`) | Four quick reasons to trust them | Verified facts only: years in practice, who you'll see, gentle options, location |
 | 4 | Team (`.team`) | Faces early | Real portraits; heading in the client's voice ("Two chiropractors who get to know you, and your family") |
@@ -66,4 +66,4 @@ Michael called the revised Eyecentric homepage "perfect". These rules came from 
 - **Footer:** keep it clean, with no navigation link columns. Visit, contact and hours only, plus a disclaimer line. Privacy and Terms become real links in the build. No "concept by" credit.
 - **Mobile menu:** below 1120px show a Menu button (`aria-expanded`, `aria-controls`) that drops the nav as a full-width panel. Focus moves to the first link, and Escape closes it and returns focus. At 400px and below, show the icon only with a visually hidden label. The example file includes it.
 - **Navigation scope:** an item like "Conditions" goes in the top nav only if the client diagnoses and manages those conditions. If they mostly monitor and refer, list it as a question for the client and fold the pages under the relevant service.
-- **Missing photos:** use a free-licence stock photo, not a placeholder panel (see SKILL.md step 4).
+- **Missing photos:** use a free-licence stock photo, not a placeholder panel (see SKILL.md step 5).
