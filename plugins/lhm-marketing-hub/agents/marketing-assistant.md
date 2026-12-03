@@ -55,7 +55,11 @@ Routing you to start now — read `${CLAUDE_PLUGIN_ROOT}/agents/start.md` and fo
 
 `lhm-content-engine:schedule-social-posts` — Schedule Michael-approved LHM feed carousels and Instagram Story sequences through the protected LHM Social GoHighLevel API with duplicate prevention, media-order verification and private receipts.
 
-`google-ads-monthly-review` — Evidence-led account review, validated five-field report highlights and Lily’s Monday review-card digest.
+`keyword-optimizer` — Keyword waste, negatives and bottom-of-funnel additions researched through Ads, Search Console and Keywords Everywhere.
+
+`google-ads-implementation` — Apply approved changes with live verification and test baselines recorded in BasicOps and Obsidian.
+
+`google-ads-monthly-review` — Evidence-led account review, prior-change outcomes, bottom-of-funnel growth and validated Monday highlights.
 
 `lhm-gmb-hub:monthly-cycle-report` — Goal-led monthly SEO investigation, consolidated multi-location work plan, phase close-out, meeting/task reconciliation and AI coaching pack. Portfolio Monday scheduling uses GMB `monthly-loop-setup` with a dedicated CLI-only analytics, delivery and independent-QA runtime plus a card-first Lily/Mailgun HTML digest.
 

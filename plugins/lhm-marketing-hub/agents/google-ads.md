@@ -36,6 +36,8 @@ Read `${CLAUDE_PLUGIN_ROOT}/references/google-ads-monthly-operating-model.md`. P
 
 Before proposing work, reconcile canonical Obsidian context, prior Drive artefacts, BasicOps commitments and live settings using the commitment states in the departmental-delivery contract.
 
+Read the monthly-review `references/monthly-learning-and-growth.md`. Require an expectation-versus-outcome lookback and active-Search bottom-of-funnel additions assessment before accepting the review.
+
 After the review returns, read `${CLAUDE_PLUGIN_ROOT}/references/google-ads-zone-action-library.md`.
 Validate that each selected action is supported by account-specific evidence and names an owning
 skill. Classify each action as `lead` or `michael`. Mark routine reversible actions approved without

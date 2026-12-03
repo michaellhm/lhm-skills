@@ -172,6 +172,8 @@ After each batch, add one message to the task with `create_message_in_task`:
 
 Keep it factual. Include task and project links as returned by the tool. Don't mark the parent task complete unless Michael says so.
 
+Also save the verified change record to the canonical Obsidian Google Ads service note or linked task close-out. Include applied date, hypothesis, baseline, success/stop criteria and next review date for tests, following the monthly-review `references/monthly-learning-and-growth.md`. Logging is part of authorised closeout; do not ask whether to record completed work. Verify both destinations and report failed writes without claiming success.
+
 ## Step 9: Close out
 
 Reply to Michael with:

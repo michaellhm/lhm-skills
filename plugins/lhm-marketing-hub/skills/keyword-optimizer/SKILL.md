@@ -1,6 +1,6 @@
 ---
 name: keyword-optimizer
-description: Identify wasted spend on poor-performing keywords, find top performers with 80/20 analysis, generate negative keyword lists, and recommend match type changes. Use this when users request keyword optimization, wasted spend audit, negative keywords, search terms analysis, or keyword performance review.
+description: Identify wasted spend on poor-performing keywords, find top performers with 80/20 analysis, generate negative keyword lists, research bottom-of-funnel keyword additions using Search Console and Keywords Everywhere where available, and recommend match type changes. Use this when users request keyword optimization, wasted spend audit, negative keywords, search terms analysis, or keyword performance review.
 license: MIT
 ---
 ## Client file routing
@@ -103,6 +103,10 @@ For top performers, suggest:
 - Exact match upgrades for consistent converters
 - Broad match consideration for very high performers
 
+### Step 7a: Bottom-of-funnel growth research
+
+Read and follow `../google-ads-monthly-review/references/monthly-learning-and-growth.md`, especially the positive-keyword intent gate, source coverage and test-plan requirements. Run this step for every active-Search monthly diagnostic, even when there is no negative-keyword waste. Use prior change outcomes to avoid repeating failed tests. Return supported additions or an explicit no-addition decision.
+
 ### Step 8: Generate Outputs
 
 Three deliverables:
@@ -112,7 +116,7 @@ Three deliverables:
 
 When invoked as the mandatory active-Search diagnostic inside `google-ads-monthly-review`, return
 the one-page findings to the monthly Lead for embedding under `Keyword Findings`; do not save a
-separate Markdown summary. Generate the Editor CSV only when keyword status or match-type changes
+separate Markdown summary. Generate the Editor CSV only when new bottom-of-funnel additions, keyword status or match-type changes
 are supported, and generate the negative TXT only when reviewed negative additions are supported.
 An evidence-backed keep/no-change result is valid and produces neither implementation file.
 
@@ -265,6 +269,7 @@ Rules:
 - **To pause a wasteful keyword:** add a row with the keyword at its *current* match type and `Status = Paused`.
 - **To re-enable a paused winner:** same keyword, current match type, `Status = Enabled`.
 - **For a match-type upgrade:** add a row with the keyword at the *new* match type and `Status = Enabled` (Editor adds it as a new keyword; pause the old match type in a separate row if you want it removed).
+- **For a supported new keyword:** add an `Enabled` row with its exact campaign/ad group and `Exact` or `Phrase` match type. This prepares the import; it does not authorise execution.
 - Do **not** put negative keywords in this file — they go in the TXT.
 
 ### 2. Negative Keywords TXT

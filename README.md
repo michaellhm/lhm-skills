@@ -38,9 +38,9 @@ plugins/lhm-marketing-hub/             # The plugin
     client-onboarding/                 # Client profile setup
     ad-copy-generator/                 # Google Ads RSA generation
     bid-budget-optimizer/              # Budget and bid strategy
-    keyword-optimizer/                 # Keyword and wasted spend analysis
+    keyword-optimizer/                 # Keyword waste and bottom-of-funnel growth research
     landing-page-optimizer/            # Landing page audits
-    google-ads-monthly-review/          # Account health, validated Monday summaries and verified delivery
+    google-ads-monthly-review/          # Account health, prior-change outcomes, keyword growth and validated delivery
     google-ads-delivery-qa/             # Independent action-level evidence, artefact and completion gate
     google-ads-implementation/          # Apply approved changes from a BasicOps task via AdPulse or guided Chrome, plus AdPulse Insights/Optimize sweep
     quarterly-adversarial-review/       # 90-day red-team review: reconstructs prior work, tests assumptions, assigns AdPulse zone

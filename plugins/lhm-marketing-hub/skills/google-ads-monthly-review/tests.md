@@ -163,3 +163,21 @@ must reuse that child and cycle identity rather than submit a duplicate.
 Given bid, keyword and PMax diagnostics recommend consequential changes, still deliver the combined
 review and preparation files during the cron run. Do not mutate Google Ads; put only the protected
 changes in `Michael approval required`.
+
+## Monthly learning and positive growth acceptance
+
+- A verified RSA change with an explicit lower-qualified-CPA hypothesis must show the affected
+  object's pre/post metrics, outcome verdict and retain/revise/revert rationale in the next review.
+  An unapplied proposal cannot receive a win/loss verdict. Missing expectations say not recorded.
+- A landing page switched 36 hours ago with 38 clicks and zero bookings must be too early, preserve
+  conversion lag and identify concurrent bidding changes. Do not call it a loss from aggregate CPA.
+- High GSC impressions for knee replacement or vestibular cannot produce keyword additions.
+  Verified post knee replacement physio rehab / vestibular physiotherapy near me may enter a bounded
+  Exact/Phrase test when service, page, geo, negatives, budget and test criteria pass.
+- Missing GSC property access, unavailable KE balance or insufficient credits must appear in source
+  coverage and must not block Ads evidence review or invent metrics.
+- A history pack must exclude other-client and linked files, respect byte/file limits and surface
+  omissions. Test with `python3 -m unittest discover -s plugins/lhm-marketing-hub/skills/google-ads-monthly-review/tests`.
+- Installing the scoped runtime must preserve the enabled cron's schedule/provider/delivery, existing
+  reader restrictions and five-field digest. Smoke-test GSC discovery and KE balance without Ads
+  mutations or sending a digest. Verify a sample client history pack before the next production run.

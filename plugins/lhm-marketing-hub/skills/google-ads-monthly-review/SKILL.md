@@ -1,6 +1,6 @@
 ---
 name: google-ads-monthly-review
-description: "Analyse Google Ads performance, determine the AdPulse zone and measurement confidence, reconcile prior commitments, and return up to five evidence-backed actions with specialist skill routes. Use for monthly reviews, zone checks, account health checks, or the review stage of a Google Ads Lead session. The Google Ads Lead owns subsequent action selection and skill chaining."
+description: "Analyse Google Ads performance, determine the AdPulse zone and measurement confidence, evaluate prior changes against expectations, research bottom-of-funnel keyword additions, reconcile prior commitments, and return up to five evidence-backed actions with specialist skill routes. Use for monthly reviews, zone checks, account health checks, or the review stage of a Google Ads Lead session. The Google Ads Lead owns subsequent action selection and skill chaining."
 license: MIT
 ---
 ## Client file routing
@@ -38,6 +38,8 @@ Read `${CLAUDE_PLUGIN_ROOT}/references/google-ads-zone-action-library.md` before
 ### Step 1: Load canonical context
 
 Use the canonical Obsidian context envelope supplied by Hermes. It must cover objectives, conversion definitions, service area, budget/targets, campaign strategy, open issues, prior decisions and commitments, Drive destination and any existing BasicOps task. Do not create blank local context files. Report precise gaps.
+
+Read `references/monthly-learning-and-growth.md` in this skill. Load the previous cycle's implemented changes and close-outs, not just its recommendations. Produce the change-outcome lookback beside Highlights and use it when selecting actions.
 
 ### Step 2: Data access and comparison
 
@@ -99,7 +101,7 @@ result to the Lead:
    evidence. Do not defer this diagnostic until after the monthly handoff.
 3. When any Search campaign is active, run the read-only/prepare-only slice of `keyword-optimizer`,
    even when the first-pass evidence does not yet show obvious waste. Return retain/pause/add
-   decisions, negative-keyword candidates and match-type findings or an explicit
+   decisions, bottom-of-funnel growth candidates using GSC/Keywords Everywhere where available, negative-keyword candidates and match-type findings or an explicit
    `insufficient_evidence` result. Produce the Editor CSV and negative TXT whenever supported by the
    evidence; these files are preparation artefacts and do not authorise an Ads mutation.
 4. Run `google-ads-conversion-audit` for the account and every active campaign. Use GA4 evidence when
@@ -249,6 +251,12 @@ Measurement confidence: [High/Medium/Low] — [one-line reason]
 ### Start here
 [First concrete action or exact approval needed]
 
+### Last month's changes and outcomes
+| Applied change / date / source | Expected outcome | Observed result / dates | Verdict | Next step |
+|---|---|---|---|---|
+| [Verified change or explicit history gap] | [Recorded expectation or not recorded] | [Affected-object metrics and uncertainty] | [Win/Loss/Mixed/Too early/Cannot assess] | [Retain/Extend/Revise/Revert/Investigate] |
+[Short commentary explaining implications for this month.]
+
 ### Key Metrics
 - Monthly Budget: $X,XXX | Actual Spend: $X,XXX (XX% of month elapsed)
 - Budget Pacing: XXX% | Target CPA: $XX | Actual CPA: $XX | Performance vs Target: XX%
@@ -278,7 +286,7 @@ Measurement confidence: [High/Medium/Low] — [one-line reason]
 [Campaign verdicts and supporting evidence.]
 
 ## Keyword Findings
-[Retain/pause/add, negatives, match-type and blocked-term findings, or not applicable.]
+[Retain/pause/add, negatives, match-type and blocked-term findings. Include ranked bottom-of-funnel tests or no supported additions, source coverage/gaps, landing pages and test criteria.]
 
 ## PMax Findings
 [Monthly tactical checklist findings, or not applicable when no PMax campaign is active.]
