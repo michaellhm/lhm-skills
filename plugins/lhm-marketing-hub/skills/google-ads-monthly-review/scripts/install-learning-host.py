@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -74,6 +75,8 @@ def install(release, commit):
     for name in ('gscServer', 'keywords-everywhere'):
         if name in servers['mcpServers'] and {'serverName': name} not in permitted['allowedMcpServers']:
             permitted['allowedMcpServers'].append({'serverName': name})
+    if ke_available and {'serverUrl': 'https://mcp.keywordseverywhere.com/mcp'} not in permitted['allowedMcpServers']:
+        permitted['allowedMcpServers'].append({'serverUrl': 'https://mcp.keywordseverywhere.com/mcp'})
     old_worker = worker.read_text()
     new_worker = replace_once(old_worker,
         'Use only the supplied read-only GoogleAds, GA4 analytics-mcp and Fathom tools for live evidence.',
@@ -144,5 +147,38 @@ def install(release, commit):
         raise
 
 
+def refresh_history(release, commit):
+    """Advance only the bounded history module after a scoped install; preserve live router."""
+    assert len(commit) == 40 and all(c in '0123456789abcdef' for c in commit)
+    module = release / 'plugins/lhm-marketing-hub/skills/google-ads-monthly-review/scripts/ads_learning.py'
+    compile(module.read_text(), str(module), 'exec')
+    dispatcher = Path('/usr/local/libexec/lhm-claude-dispatcher')
+    original = dispatcher.read_text()
+    pattern = r"history_spec = importlib.util.spec_from_file_location\('ads_learning', '[^']+'\)"
+    assert len(re.findall(pattern, original)) == 1
+    updated = re.sub(pattern, "history_spec = importlib.util.spec_from_file_location('ads_learning', " + repr(str(module)) + ")", original)
+    compile(updated, str(dispatcher), 'exec')
+    backup = release / 'rollback-history'
+    backup.mkdir(mode=0o700)
+    shutil.copy2(dispatcher, backup / dispatcher.name)
+    atomic_text(dispatcher, updated)
+    assert str(module) in dispatcher.read_text()
+    # HTTP MCP policy matches the provider URL as well as its configured name.
+    settings = Path('/home/claudeworker/.config/lhm-bridge/google-ads-scheduled-review.settings.json')
+    d = json.loads(settings.read_text())
+    item = {'serverUrl': 'https://mcp.keywordseverywhere.com/mcp'}
+    if item not in d['allowedMcpServers']:
+        d['allowedMcpServers'].append(item)
+        atomic_text(settings, json.dumps(d, indent=2) + '\n')
+    receipt = {'commit': commit, 'history_module_sha256': digest(module),
+               'dispatcher_sha256': digest(dispatcher), 'cron_unchanged': True,
+               'previous_dispatcher': str(backup / dispatcher.name)}
+    (release / 'history-refresh-receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
+    print(json.dumps(receipt))
+
+
 if __name__ == '__main__':
-    install(Path(sys.argv[1]).resolve(), sys.argv[2])
+    if sys.argv[1] == '--refresh-history':
+        refresh_history(Path(sys.argv[2]).resolve(), sys.argv[3])
+    else:
+        install(Path(sys.argv[1]).resolve(), sys.argv[2])

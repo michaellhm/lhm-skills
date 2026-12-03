@@ -13,7 +13,7 @@ def history_check(tmp_path):
     logs.mkdir(parents=True)
     (logs / 'implementation-log-2026-11-20.md').write_text('Google Ads: updated copy; expected lower qualified CPA')
     (logs / 'review-2026-11-19.md').write_text('Google Ads prior results')
-    (logs / 'large-2026-11-21.md').write_text('Google Ads\n' + 'x' * 20001)
+    (logs / 'large-2026-11-21.md').write_text('Google Ads\n' + 'x' * 120001)
     (logs / 'old-2026-01-01.md').write_text('Google Ads old history')
     other = tmp_path / '20 Clients/Other'; other.mkdir()
     (other / 'private.md').write_text('Google Ads unrelated')
@@ -40,6 +40,16 @@ class AdsHistoryTests(unittest.TestCase):
     def test_history(self):
         with tempfile.TemporaryDirectory() as directory:
             history_check(Path(directory))
+    def test_long_review_retains_change_section(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            logs = root / '20 Clients/Example/project-management'
+            logs.mkdir(parents=True)
+            (logs / 'google-ads-review-2026-11.md').write_text('Google Ads\n## Background\n' + 'x' * 25000 + '\n## Implementation changes\nRSA changed with CPA hypothesis')
+            result = module.recent_change_evidence(root, {'evidence_prefix': '20 Clients/Example'}, datetime(2026,12,4,tzinfo=timezone.utc))
+            self.assertIn('RSA changed', result[0]['content'])
+            self.assertLess(len(result[0]['content'].encode()), 20000)
+            self.assertIn('excerpted_long_record', result[-1]['content'])
     def test_scope(self):
         with tempfile.TemporaryDirectory() as directory:
             scope_check(Path(directory))

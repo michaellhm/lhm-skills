@@ -33,7 +33,7 @@ def recent_change_evidence(vault, client, now=None, max_files=10, max_bytes=6000
                 continue
             # Only Ads-related filenames/directories; close-outs must mention Ads in their text.
             try:
-                if path.stat().st_size > 20000:
+                if path.stat().st_size > 120000:
                     skipped.append({'path': relative, 'reason': 'history_limit'})
                     continue
                 data = path.read_bytes()
@@ -50,14 +50,24 @@ def recent_change_evidence(vault, client, now=None, max_files=10, max_bytes=6000
                 skipped.append({'path': relative, 'reason': 'invalid_date'})
                 continue
             if cutoff <= stamp <= now:
+                if len(data) > 20000:
+                    # Preserve the baseline and applied-change sections of long review packs.
+                    chunks = re.split(r'(?m)(?=^#{1,6} )', text)
+                    relevant = [c for c in chunks[1:] if re.search(
+                        r'change|implementation|applied|commitment|outcome|test|decision|action',
+                        c.split('\n', 1)[0], re.I)]
+                    excerpt = chunks[0][:5000] + '\n' + '\n'.join(relevant)
+                    text = '[Bounded excerpt; full-source SHA-256 supplied. Omitted sections are not evidence of no work.]\n' + excerpt.encode('utf-8')[:19000].decode('utf-8', errors='ignore')
+                    skipped.append({'path': relative, 'reason': 'excerpted_long_record'})
                 candidates.append((stamp, relative, data, text))
     evidence, used = [], 0
     for _, relative, data, text in sorted(candidates, key=lambda x: (x[0], x[1]), reverse=True):
-        if len(data) > 20000 or used + len(data) > max_bytes or len(evidence) >= max_files:
+        content_bytes = len(text.encode('utf-8'))
+        if used + content_bytes > max_bytes or len(evidence) >= max_files:
             skipped.append({'path': relative, 'reason': 'history_limit'})
             continue
         evidence.append({'path': relative, 'sha256': hashlib.sha256(data).hexdigest(), 'content': text})
-        used += len(data)
+        used += content_bytes
     coverage = {'lookback_days': 100, 'included': [e['path'] for e in evidence], 'skipped': skipped,
                 'limitation': 'Bounded registered-client Ads history; absence is not proof no changes occurred.'}
     evidence.append({'path': 'host:ads-history-coverage', 'sha256': hashlib.sha256(str(coverage).encode()).hexdigest(),
