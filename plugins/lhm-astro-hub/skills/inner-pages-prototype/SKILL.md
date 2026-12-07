@@ -19,7 +19,7 @@ Reference implementation: `lhm-prototype/better-backs/` (about, services, spinal
 1. **Delivery contract:** read `${CLAUDE_PLUGIN_ROOT}/references/website-departmental-delivery.md`. `astro-lead` owns state and approvals; this skill is the procedure for the inner-page batch inside the prototype stage.
 2. **Page set:** confirm the five pages with the user. Default: About, Services overview, the priority service, the priority condition, Contact. The user's selection overrides the task wording.
 3. **Slugs:** take them from the client's `sitemap.json` in `lhm-prototype/<client>/homepage/`, never invented. Prototype paths mirror the slugs (`<client>/about/`, `<client>/conditions/<slug>/`).
-4. **Sources:** read the client's knowledge records, the interview transcripts (Fathom; check speaker attribution, since diarisation merges co-located clinicians and gives answers to the interviewer), the current website, and any sales mock. Read the task thread, including nested replies.
+4. **Sources:** if a client repo exists, start at `brain/Profile.md` (the brain hub and its For-the-AI instructions), then `Brand.md`, `How We Treat.md`, `AHPRA Compliance.md`, `Services.md`, `Staff.md` and `To Confirm.md`. Then read the client's knowledge records, the interview transcripts (Fathom; check speaker attribution, since diarisation merges co-located clinicians and gives answers to the interviewer), the current website, and any sales mock. Read the task thread, including nested replies.
 5. **Writing rules:** `${CLAUDE_PLUGIN_ROOT}/references/anti-ai-writing-guidelines.json`. Australian English, no em or en dashes, AHPRA rules.
 
 ## Step 1: Brand system and component inventory
@@ -46,7 +46,7 @@ Design consistency comes from the client's brand system, not from memory. Before
 
 ## Step 2: Source map
 
-Before writing, list every material fact (prices, visit process, equipment, exclusions, hours, address, qualifications) against its transcript timestamp or record. Unverified facts become handback questions, not copy. Exclude cure, percentage, superiority, surgery or medication scare, and unsupported paediatric or pregnancy claims. Adding "may" doesn't make a claim acceptable. For treatment pages, add a neutral line on the state of the research.
+Before writing, list every material fact (prices, visit process, equipment, exclusions, hours, address, qualifications) against its transcript timestamp or record. Unverified facts become handback questions, not copy. Check them against `brain/To Confirm.md` first, and propose new open questions for it in the handback rather than writing to the brain without approval. Apply `brain/AHPRA Compliance.md` where it exists. Exclude cure, percentage, superiority, surgery or medication scare, and unsupported paediatric or pregnancy claims. Adding "may" doesn't make a claim acceptable. For treatment pages, add a neutral line on the state of the research.
 
 ## Step 3: Shared assets
 
