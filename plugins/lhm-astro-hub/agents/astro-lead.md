@@ -38,7 +38,7 @@ Confirm the stage with the user, then run its skill.
 |---|---|
 | sitemap | `astro-sitemap` |
 | repo-setup | `client-repo-setup` |
-| prototype | `astro-prototype` |
+| prototype | `astro-prototype`; after the homepage prototype, the standard inner-page batch (About, Services, a service, a condition, Contact) through `inner-pages-prototype` |
 | astro-build | `astro-build` (forms through `astro-form`) |
 | build-brain | `build-brain` |
 | content-round | `content-rollout` |
