@@ -4,8 +4,9 @@ import unittest
 from pathlib import Path
 
 SKILL = Path(__file__).resolve().parents[1]
-NOTES = ["Overview", "Profile", "Project", "Services", "Staff", "What We Do",
-         "Who We Serve", "Brand", "Content Rules", "Change Log"]
+NOTES = ["Profile", "Project", "Services", "Staff", "What We Do", "How We Treat",
+         "Who We Serve", "Brand", "Content Rules", "AHPRA Compliance", "To Confirm",
+         "Marketing and Ideas", "Change Log"]
 
 
 def load():
@@ -27,7 +28,8 @@ class ScaffoldTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
             written = self.run_scaffold(root)
-            expected = ["README.md", "AGENTS.md", "CLAUDE.md", "GEMINI.md", "site/.gitkeep", "skills/.gitkeep"]
+            expected = ["README.md", "AGENTS.md", "CLAUDE.md", "GEMINI.md", "site/.gitkeep", "skills/.gitkeep",
+                        "brain/topics/.gitkeep", "brain/sources/.gitkeep"]
             expected += [f"brain/{n}.md" for n in NOTES]
             for rel in expected:
                 self.assertIn(rel, written)
@@ -48,16 +50,17 @@ class ScaffoldTest(unittest.TestCase):
                 self.assertIn('client: "Woodlands Physio"', text)
                 self.assertRegex(text, r"updated: \d{4}-\d{2}-\d{2}\n")
                 self.assertIn("sources: []", text)
-                if n not in ("Overview", "Project", "Change Log"):
+                if n not in ("Project", "Change Log", "To Confirm"):
                     self.assertIn("> gap: not yet captured", text, n)
 
-    def test_overview_links_every_note(self):
+    def test_profile_links_every_note(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
             self.run_scaffold(root)
-            text = (root / "brain" / "Overview.md").read_text(encoding="utf-8")
+            self.assertFalse((root / "brain" / "Overview.md").exists())
+            text = (root / "brain" / "Profile.md").read_text(encoding="utf-8")
             for n in NOTES:
-                if n != "Overview":
+                if n != "Profile":
                     self.assertIn(f"]({n.replace(' ', '%20')}.md)", text)
 
     def test_existing_file_refused(self):
@@ -131,7 +134,7 @@ class ScaffoldTest(unittest.TestCase):
             for f in ("AGENTS.md", "CLAUDE.md", "GEMINI.md"):
                 text = (root / f).read_text(encoding="utf-8")
                 self.assertLess(len(text.splitlines()), 40)
-                for needle in ("README.md", "brain/Overview.md", "brain/Content Rules.md", "skills/", "start-website", "anti-AI"):
+                for needle in ("README.md", "brain/Profile.md", "brain/Content Rules.md", "skills/", "start-website", "anti-AI"):
                     self.assertIn(needle, text, f)
             self.assertLess(len((root / "README.md").read_text(encoding="utf-8").splitlines()), 60)
 

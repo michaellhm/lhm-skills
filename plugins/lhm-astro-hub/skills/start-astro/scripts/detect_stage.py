@@ -108,12 +108,13 @@ def repo_facts(repo: Path) -> dict:
     profile = brain / "Profile.md"
     rounds, awaiting, owed = _register(repo)
     brain_built = False
-    if (brain / "Overview.md").is_file() and profile.is_file():
+    scaffolded = profile.is_file() or (brain / "Overview.md").is_file()
+    if scaffolded and profile.is_file():
         problems = _load("check_brain", "build-brain/scripts/check_brain.py").check_brain(brain)
         # Honest gaps in Profile.md are expected; the approved brain-created entry is the signal.
         brain_built = not problems and _brain_created(brain / "Change Log.md")
     return {
-        "brain_scaffolded": (brain / "Overview.md").is_file(),
+        "brain_scaffolded": scaffolded,
         "brand_written": brand.is_file() and not _has_gap(brand),
         "site_built": (repo / "site" / "package.json").is_file(),
         "brain_built": brain_built,

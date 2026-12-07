@@ -5,7 +5,7 @@ This repo is the {{client_name}} website, plus the brain that explains how to wr
 ## How this repo is set up
 
 - `README.md`: setup steps for the person you are helping. Read it first.
-- `brain/`: what we know about the business and how its copy is written. Always start with `brain/Overview.md`, which links to every other note.
+- `brain/`: what we know about the business and how its copy is written. Always start with `brain/Profile.md`, the summary hub that links to every other note. If the brain doesn't answer a question, search the call transcripts in `brain/sources/` before writing; never assume.
 - `skills/`: step-by-step workflows. Use them instead of improvising:
   - `start-website`: get set up and see what is waiting for review
   - `review-website`: review pages and record decisions
@@ -15,7 +15,7 @@ This repo is the {{client_name}} website, plus the brain that explains how to wr
 
 ## Rules
 
-- Before writing or editing any copy, read `brain/Overview.md`, then `brain/Content Rules.md`, and follow them, including the anti-AI writing section.
+- Before writing or editing any copy, read `brain/Profile.md`, then `brain/Content Rules.md` and `brain/AHPRA Compliance.md`, and follow them, including the anti-AI writing section.
 - Check facts (services, staff, clinics, fees) against the brain. A line starting `> gap:` means we don't know yet. Ask, don't guess.
 - Keep the client's own words where they've written them. Don't rewrite approved pages unless asked.
 - Australian English. No em or en dashes.

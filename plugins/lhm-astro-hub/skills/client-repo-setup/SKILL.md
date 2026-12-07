@@ -14,9 +14,11 @@ Create the one GitHub repo a client's whole website project lives in, and scaffo
 <client-slug>/
   README.md              written for an AI assistant
   .gitignore             .DS_Store, the review lock, site/.dev.vars, node_modules/, site/dist/
-  AGENTS.md CLAUDE.md GEMINI.md   same setup overview for Codex/ChatGPT (AGENTS.md), Claude and Gemini: start with brain/Overview.md, follow Content Rules, use skills/
-  brain/                 ten notes: Overview, Profile, Project, Services, Staff,
-                         What We Do, Who We Serve, Brand, Content Rules, Change Log
+  AGENTS.md CLAUDE.md GEMINI.md   same setup overview for Codex/ChatGPT (AGENTS.md), Claude and Gemini: start with brain/Profile.md, follow Content Rules, use skills/
+  brain/                 Profile (the hub), Project, Services, Staff, What We Do,
+                         How We Treat, Who We Serve, Brand, Content Rules,
+                         AHPRA Compliance, To Confirm, Marketing and Ideas, Change Log,
+                         topics/ (one note per condition) and sources/ (call transcripts)
   skills/                the client's own review skills (installed in Step 6)
   site/                  the Astro website (Cloudflare Pages builds from here)
   .lhm-review/           review toolkit, register and config (installed in Step 6)

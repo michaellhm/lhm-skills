@@ -11,7 +11,7 @@ For client-specific work, first read [Client knowledge and working-file routing]
 
 ## Step 0: Context
 
-Read `brain/Overview.md`, `brain/Profile.md` and `brain/Content Rules.md` from the client repo; every rule in Content Rules is mandatory. The brain replaces `client_profile.md` and `playbook.md` as the voice source. Treat a Content Rules conflict with this skill's defaults as a Content Rules win.
+Read `brain/Profile.md` (the hub; follow its For the AI steps), `brain/Content Rules.md`, `brain/AHPRA Compliance.md` and the relevant `brain/topics/` note from the client repo; every rule in Content Rules is mandatory. The brain replaces `client_profile.md` and `playbook.md` as the voice source. Treat a Content Rules conflict with this skill's defaults as a Content Rules win.
 
 Creates search-engine-optimized content that ranks well while providing genuine value to readers. Applies proven SEO copywriting techniques, proper keyword integration, and optimal content structure.
 

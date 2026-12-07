@@ -4,6 +4,10 @@ What to pull from the client's Fathom calls, the approved prototype copy and `br
 
 Every fact written to a note adds its source (call title and date, "prototype copy", or "Brand.md") to that note's `sources`.
 
+## Hub summary -> `Profile.md`
+
+Profile is the hub. Besides the facts below, it carries a short summary of every other note and links to all notes, `topics/` and `sources/`.
+
 ## Business foundation -> `Profile.md`
 
 - Business name and industry (top of the note)
@@ -28,6 +32,18 @@ Every fact written to a note adds its source (call title and date, "prototype co
 
 - How the business addresses each customer concern, the approach and process a patient or customer goes through, and the outcomes the client is willing to claim (only as they stated them).
 
+## Treatment approach -> `How We Treat.md` and `topics/`
+
+- Philosophy and principles in the clinician's words -> How We Treat, Philosophy
+- Questions asked at the first appointment, what happens in it, follow-up logic, assessment style -> How We Treat
+- Per-condition reasoning, who comes in, typical worries, what they would and wouldn't say -> `topics/<Condition>.md`
+
+## Compliance, open items and ideas
+
+- Anything said not to publish, patient stories, outcomes, criticism of others -> `AHPRA Compliance.md`, client specifics (marked Do not publish)
+- Conflicting facts and missing practical details -> `To Confirm.md`
+- Hooks, campaigns, future offers, prices discussed -> `Marketing and Ideas.md`
+
 ## Target audience and customer psychology -> `Who We Serve.md`
 
 - Primary and secondary audiences, who they do not target
@@ -41,7 +57,8 @@ Every fact written to a note adds its source (call title and date, "prototype co
 - Words and phrases the client uses often
 - Words and phrases they avoid or dislike, and the alternatives they prefer
 - How they want people to talk to customers
-- Compliance limits that apply to copy (for example AHPRA)
+- Real short quotes with timestamps (Client in their own words)
+- Compliance limits go in `AHPRA Compliance.md`; Content Rules links to it
 
 ## Visual identity -> `Brand.md`
 

@@ -30,7 +30,7 @@ Use the `AskUserQuestion` tool to understand the situation:
    (plus Other for custom input)
 
 Also check:
-- Read `brain/Overview.md` and `brain/Profile.md` in the client repo for the client's name and contact context
+- Read `brain/Profile.md` in the client repo for the client's name and contact context
 - Look at any files created in the current session (recent outputs in the client folder) to pull specific details of what was done
 
 If the user has just finished a skill or agent workflow in this session, use that context directly — don't make them repeat it.

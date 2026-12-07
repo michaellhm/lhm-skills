@@ -4,17 +4,30 @@
 Usage: check_brain.py BRAIN_DIR     (exit 1 if there are problems)
 
 Every note must exist, carry the frontmatter keys type/client/updated/sources,
-and, unless it is navigation, state or log, either list at least one source or
-admit a gap with a `> gap:` line. Overview.md must link to every note.
+and, unless it is state or log, either list at least one source or admit a gap
+with a `> gap:` line. Profile.md is the hub: it must link to every other note,
+carry the "For the AI" instructions and link to sources/. Content Rules must keep
+the Anti-AI writing section and link to AHPRA Compliance.
+
+Brains scaffolded before the Profile-hub layout (they have Overview.md and no
+How We Treat.md) are checked against the legacy ten-note layout.
 """
 import re
 import sys
 from pathlib import Path
 
-NOTES = ["Overview", "Profile", "Project", "Services", "Staff", "What We Do",
-         "Who We Serve", "Brand", "Content Rules", "Change Log"]
+NOTES = ["Profile", "Project", "Services", "Staff", "What We Do", "How We Treat",
+         "Who We Serve", "Brand", "Content Rules", "AHPRA Compliance", "To Confirm",
+         "Marketing and Ideas", "Change Log"]
+LEGACY_NOTES = ["Overview", "Profile", "Project", "Services", "Staff", "What We Do",
+                "Who We Serve", "Brand", "Content Rules", "Change Log"]
 KEYS = ["type", "client", "updated", "sources"]
-EXEMPT = {"Overview", "Project", "Change Log"}
+EXEMPT = {"Overview", "Project", "Change Log", "To Confirm", "Marketing and Ideas"}
+
+
+def is_legacy(brain_dir: Path) -> bool:
+    brain_dir = Path(brain_dir)
+    return (brain_dir / "Overview.md").is_file() and not (brain_dir / "How We Treat.md").is_file()
 
 
 def parse_frontmatter(text: str):
@@ -54,7 +67,10 @@ def has_sources(value) -> bool:
 def check_brain(brain_dir: Path) -> list[str]:
     brain_dir = Path(brain_dir)
     problems = []
-    for name in NOTES:
+    legacy = is_legacy(brain_dir)
+    notes = LEGACY_NOTES if legacy else NOTES
+    hub = "Overview" if legacy else "Profile"
+    for name in notes:
         fname = f"{name}.md"
         path = brain_dir / fname
         if not path.is_file():
@@ -66,11 +82,18 @@ def check_brain(brain_dir: Path) -> list[str]:
         for key in KEYS:
             if key not in fields:
                 problems.append(f"{fname}: missing frontmatter key {key}")
-        if name == "Overview":
-            for other in NOTES:
+        if name == hub:
+            for other in notes:
                 link = f"]({other.replace(' ', '%20')}.md)"
-                if other != "Overview" and link not in text and f"[[{other}]]" not in text:
+                if other != hub and link not in text and f"[[{other}]]" not in text:
                     problems.append(f"{fname}: missing link to {other}.md")
+            if not legacy:
+                if "## For the AI" not in text:
+                    problems.append(f"{fname}: missing the For the AI section")
+                if "](sources/" not in text:
+                    problems.append(f"{fname}: missing link to sources/")
+        if name == "Content Rules" and not legacy and "](AHPRA%20Compliance.md)" not in text:
+            problems.append(f"{fname}: missing link to AHPRA Compliance.md")
         if name == "Content Rules" and "Anti-AI writing" not in text:
             problems.append(f"{fname}: missing the Anti-AI writing section")
         if name in EXEMPT or "sources" not in fields:
