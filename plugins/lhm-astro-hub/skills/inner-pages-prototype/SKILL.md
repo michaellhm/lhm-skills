@@ -1,6 +1,6 @@
 ---
 name: inner-pages-prototype
-description: "Build the standard batch of inner prototype pages (About, Services overview, one service page, one condition page and Contact) from a client's approved homepage prototype, using LHM's standard section flows, homepage components and background rhythm, then QA and publish them to lhm-prototype. Use this when the user says 'build the inner pages', 'next five pages', 'about, services and contact pages', 'service and condition page prototypes', 'extend the homepage prototype', 'inner page prototypes' or 'build out the prototype pages'. Runs after the homepage prototype exists. Needs interview transcripts for copy; publishing needs explicit approval."
+description: "Build the standard batch of inner prototype pages (About, Services overview, one service page, one condition page and Contact) from a client's approved homepage prototype, reusing the components in the client's brand system (brain/Brand.md, design-system MASTER.md) and homepage, with LHM's standard section flows and background rhythm, then QA and publish them to lhm-prototype. Use this when the user says 'build the inner pages', 'next five pages', 'about, services and contact pages', 'service and condition page prototypes', 'extend the homepage prototype', 'inner page prototypes' or 'build out the prototype pages'. Runs after the homepage prototype exists. Needs interview transcripts for copy; publishing needs explicit approval."
 ---
 ## Client file routing
 
@@ -10,7 +10,7 @@ For client-specific work, first read [Client knowledge and working-file routing]
 
 Turns an approved homepage prototype into five working inner pages that look like the homepage and follow LHM's standard flows. The design rules come from Michael's review of the first batch (Better Backs, December 2026). Apply them without being asked.
 
-**Read first:** [references/design-rules.md](references/design-rules.md) and [references/page-flows.md](references/page-flows.md). Also read `LEARNED.md` in this folder.
+**Read first:** the client's brand system (Step 1), [references/design-rules.md](references/design-rules.md) and [references/page-flows.md](references/page-flows.md). Also read `LEARNED.md` in this folder.
 
 Reference implementation: `lhm-prototype/better-backs/` (about, services, spinal-decompression-therapy, conditions/neck-pain, contact-us), live at `https://lhmstaging.net/prototypes/better-backs/<slug>/`.
 
@@ -22,11 +22,33 @@ Reference implementation: `lhm-prototype/better-backs/` (about, services, spinal
 4. **Sources:** read the client's knowledge records, the interview transcripts (Fathom; check speaker attribution, since diarisation merges co-located clinicians and gives answers to the interviewer), the current website, and any sales mock. Read the task thread, including nested replies.
 5. **Writing rules:** `${CLAUDE_PLUGIN_ROOT}/references/anti-ai-writing-guidelines.json`. Australian English, no em or en dashes, AHPRA rules.
 
-## Step 1: Source map
+## Step 1: Brand system and component inventory
+
+Design consistency comes from the client's brand system, not from memory. Before any build work:
+
+1. **Read the brand sources, in this order:**
+   - the client repo's `brain/Brand.md`: Colours, Typography, Spacing and layout, **Components** (with prototype class names), Do and don't, and the design-system decisions table. This is canonical once the prototype is approved.
+   - the UI UX Pro Max output, if it exists: `design-system/<client>/MASTER.md` and any `pages/*.md` overrides (often in the client's work or knowledge folder). Use it for tokens, component specs and anti-patterns that Brand.md doesn't cover yet.
+   - the approved homepage prototype: the source of the exact markup and CSS.
+2. **Run the inventory:**
+
+   ```bash
+   python3 "${CLAUDE_PLUGIN_ROOT}/skills/inner-pages-prototype/scripts/component_inventory.py" \
+     --homepage <lhm-prototype>/<client>/homepage/index.html \
+     --brand <client repo>/brain/Brand.md \
+     --design-system <path>/design-system/<client>
+   ```
+
+   For each component the page flows need, it reports `reuse` (copy the homepage markup and classes exactly), `reuse+doc` (reuse it; Brand.md doesn't document it yet) or `new` (nothing exists), plus Brand.md gaps and drift (classes Brand.md names that the homepage doesn't define).
+3. **Build with what exists.** Map every section in the page flows to an inventoried component before writing markup. Use `new` only when nothing exists. New components use existing tokens only, start from `assets/inner-pages-additions.css`, and follow Brand.md's Do and don't.
+4. **Never contradict the brand system.** If Brand.md or MASTER.md conflicts with a rule in design-rules.md, follow the brand system for visual tokens (colours, type, radius, spacing) and design-rules.md for layout and flow. List the conflict in the handback.
+5. **Feed the brand system back.** Save the inventory as `component-inventory.md` in the batch folder. List the `reuse+doc` and `new` components (class names, purpose, tokens used) as **proposed Brand.md additions** in the handback. If a client repo exists, update the local `brain/Brand.md` Components section to match, but commit or push it only with explicit approval. Brain updates are an approval point for `astro-lead`, and astro-prototype pushes Brand.md only after prototype approval. If Brand.md is missing or still has gaps, say so in the handback rather than inventing entries.
+
+## Step 2: Source map
 
 Before writing, list every material fact (prices, visit process, equipment, exclusions, hours, address, qualifications) against its transcript timestamp or record. Unverified facts become handback questions, not copy. Exclude cure, percentage, superiority, surgery or medication scare, and unsupported paediatric or pregnancy claims. Adding "may" doesn't make a claim acceptable. For treatment pages, add a neutral line on the state of the research.
 
-## Step 2: Shared assets
+## Step 3: Shared assets
 
 In the fresh lhm-prototype clone (never a working copy with someone else's uncommitted work; deploys rsync `--delete` from the repo root):
 
@@ -35,7 +57,7 @@ In the fresh lhm-prototype clone (never a working copy with someone else's uncom
 3. Copy [assets/main.js](assets/main.js) to `<client>/assets/js/main.js`.
 4. Version the CSS and JS (`style.css?v=YYYYMMDDx`) and bump it on every publish.
 
-## Step 3: Build the pages
+## Step 4: Build the pages
 
 Follow [references/page-flows.md](references/page-flows.md) exactly. A small Python generator with shared header, footer, hero, offer card, practitioners, first visits, FAQ, related and CTA functions keeps the pages consistent (see the Better Backs work folder `website-pages/2026-12/batch-2-2026-12-08/build/build.py` for a worked example). Every page has:
 
@@ -45,7 +67,7 @@ Follow [references/page-flows.md](references/page-flows.md) exactly. A small Pyt
 - The homepage offer card where the flows say, with the confirmed price only.
 - No side callouts, no hero eyebrow under the breadcrumb, no review banner.
 
-## Step 4: Checks (all must pass before publishing)
+## Step 5: Checks (all must pass before publishing)
 
 ```bash
 python3 "${CLAUDE_PLUGIN_ROOT}/skills/astro-prototype/scripts/check_no_inline.py" <client>/<page-folder>
@@ -61,14 +83,14 @@ Then in a browser (local static server):
 
 Scan the copy for claims with `scripts/extract_copy.py <client folder> <slugs…>` and check every fact against the source map.
 
-## Step 5: Publish (explicit approval required)
+## Step 6: Publish (explicit approval required)
 
 Commit only the client's new page folders, `assets/`, and link edits to `homepage/index.html` and `homepage/sitemap.html`. Push `main` and wait for the "Deploy to lhmstaging" workflow. Then read back every live URL and compare it with the repo (Cloudflare rewrites `mailto:` into `/cdn-cgi/l/email-protection`; check in a browser that it decodes). A push alone isn't proof of deployment.
 
-## Step 6: Save and hand back
+## Step 7: Save and hand back
 
-Save to `Claude Workspace/Current Clients/<client>/website-pages/YYYY-MM/<batch>/`: `copy-deck.md`, `source-map.md`, `qa-report.md` (commits, deploy run, live readback, checks passed and not done), `review-handback.md` (numbered clinic questions and a draft coordinator note, not posted). Add a short dated entry with links to the client's `Current Projects.md` and project file and read it back. Don't mark tasks complete or contact the client.
+Save to `Claude Workspace/Current Clients/<client>/website-pages/YYYY-MM/<batch>/`: `component-inventory.md`, `copy-deck.md`, `source-map.md`, `qa-report.md` (commits, deploy run, live readback, checks passed and not done), `review-handback.md` (numbered clinic questions, proposed Brand.md additions and a draft coordinator note, not posted). Add a short dated entry with links to the client's `Current Projects.md` and project file and read it back. Don't mark tasks complete or contact the client.
 
 ## Feedback loop
 
-Michael reviews the live pages and sends design notes. Apply each note to every page that shares the pattern (service and condition pages are one template), re-run Step 4, publish, read back, and record the revision in `qa-report.md`. When a note is a reusable rule, add it to `LEARNED.md` for the next maintainer review.
+Michael reviews the live pages and sends design notes. Apply each note to every page that shares the pattern (service and condition pages are one template), re-run Step 5, publish, read back, and record the revision in `qa-report.md`. When a note is a reusable rule, add it to `LEARNED.md` for the next maintainer review.

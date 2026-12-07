@@ -2,7 +2,9 @@
 
 Source: Michael Colman's review of the first inner-page batch built from an approved homepage prototype (8 December 2026). Each rule records the feedback it came from. These rules override generic layout habits. A homepage-specific pattern wins only where these rules don't cover it.
 
-## 1. The homepage is the design system
+## 1. The brand system and homepage are the design system
+
+- Start from the client's brand system: `brain/Brand.md` (canonical), then UI UX Pro Max `design-system/MASTER.md` and page overrides, then the homepage markup. Run `scripts/component_inventory.py` and reuse every component it marks `reuse` or `reuse+doc`. Propose `new` and undocumented components back to Brand.md through the handback.
 
 - Copy the homepage CSS (tokens and components) unchanged into a shared `assets/css/style.css`, then append `assets/inner-pages-additions.css`. Do not invent colours, card types or button styles.
 - Reuse homepage components with their exact markup and copy wherever the same content appears:
