@@ -4,7 +4,7 @@ A Claude Code plugin marketplace for structured marketing work sessions. Built b
 
 ## What This Is
 
-226 skills across fourteen Claude Code plugins (5 inbox, 68 marketing, 44 WordPress, 20 Astro, 19 GMB/local SEO, 9 content engine, 1 learn, 6 finance, 3 client updates, 2 skill ops, 30 project hub, 6 knowledge, 12 system operations and 1 loops skill) with a structured orchestration layer. The plugins enforce a consistent workflow: verify the client folder, load client context, route to the right skill, and save outputs in a predictable folder structure.
+227 skills across fourteen Claude Code plugins (5 inbox, 68 marketing, 44 WordPress, 21 Astro, 19 GMB/local SEO, 9 content engine, 1 learn, 6 finance, 3 client updates, 2 skill ops, 30 project hub, 6 knowledge, 12 system operations and 1 loops skill) with a structured orchestration layer. The plugins enforce a consistent workflow: verify the client folder, load client context, route to the right skill, and save outputs in a predictable folder structure.
 
 ## How It Works
 
@@ -260,11 +260,12 @@ plugins/lhm-astro-hub/                # Astro website delivery plugin
   .claude-plugin/plugin.json            # Plugin manifest
   agents/                               # astro-lead (stage detection, one stage at a time) and content (all writing)
   commands/start-astro.md               # /lhm-astro-hub:start-astro entry point
-  skills/                               # All 20 skills
+  skills/                               # All 21 skills
     start-astro/                        # Stage detection and routing
     client-repo-setup/                  # Single GitHub repo per client with brain/, skills/ and site/
     astro-sitemap/                      # Approved sitemap as an interactive HTML plan
     astro-prototype/                    # UI UX Pro Max-driven static prototype and brand style guide
+    inner-pages-prototype/              # Standard About, Services, service, condition and Contact pages from the homepage prototype
     astro-build/                        # Astro site built from the approved prototype
     astro-form/                         # Contact form on Cloudflare Pages
     build-brain/                        # Client brain from Fathom calls, prototype copy and style guide
@@ -336,7 +337,7 @@ plugins/lhm-system-ops/               # Governed CTO engineering and release ope
 
 ### Astro Hub
 
-**Astro Website Delivery** (20 skills): Canonical `/lhm-astro-hub:start-astro` entry and `astro-lead` Department Lead detect the stage a client's site is at and run one stage at a time, stopping at every approval. Stages: single client GitHub repo setup (`client-repo-setup`), approved sitemap (`astro-sitemap`), UI UX Pro Max-driven static prototype and brand style guide (`astro-prototype`), Astro build from the approved prototype (`astro-build`), Cloudflare Pages contact form (`astro-form`), client brain from Fathom calls and approved copy (`build-brain`, `update-content-brain`), content rounds (`content-rollout`) with all writing handed to the `content` agent, client review release (`client-review-release`) and launch QA (`site-launch-qa`, `website-delivery-qa`). Supporting content and SEO skills: `copywriting`, `keyword-research`, `seo-page-brief`, `seo-content-writer`, `seo-delivery-qa`, `content-quality-auditor`, `taya-question-discovery` and `client-update-email`.
+**Astro Website Delivery** (21 skills): Canonical `/lhm-astro-hub:start-astro` entry and `astro-lead` Department Lead detect the stage a client's site is at and run one stage at a time, stopping at every approval. Stages: single client GitHub repo setup (`client-repo-setup`), approved sitemap (`astro-sitemap`), UI UX Pro Max-driven static prototype and brand style guide (`astro-prototype`), the standard five inner prototype pages with house section flows and background rhythm (`inner-pages-prototype`), Astro build from the approved prototype (`astro-build`), Cloudflare Pages contact form (`astro-form`), client brain from Fathom calls and approved copy (`build-brain`, `update-content-brain`), content rounds (`content-rollout`) with all writing handed to the `content` agent, client review release (`client-review-release`) and launch QA (`site-launch-qa`, `website-delivery-qa`). Supporting content and SEO skills: `copywriting`, `keyword-research`, `seo-page-brief`, `seo-content-writer`, `seo-delivery-qa`, `content-quality-auditor`, `taya-question-discovery` and `client-update-email`.
 
 ### Content Engine
 

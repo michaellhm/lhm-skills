@@ -25,6 +25,9 @@ A local prototype that has not been pushed and has no observed commit is not pub
 
 ## Step 1: Scope
 
+For the standard five inner pages built from an existing homepage prototype (About, Services overview, a service page, a condition page, Contact), use `inner-pages-prototype`. It carries the house section flows, homepage component reuse and background rhythm rules.
+
+
 Use the `AskUserQuestion` tool:
 
 > "Which pages should I prototype?"

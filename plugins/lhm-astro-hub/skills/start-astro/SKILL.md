@@ -26,7 +26,7 @@ Detect the stage, report it, then hand to the right skill. The orchestration liv
 |---|---|
 | sitemap | `astro-sitemap` |
 | repo-setup | `client-repo-setup` |
-| prototype | `astro-prototype` |
+| prototype | `astro-prototype`, then `inner-pages-prototype` for the standard inner-page batch |
 | astro-build | `astro-build` |
 | build-brain | `build-brain` |
 | content-round | `content-rollout` |

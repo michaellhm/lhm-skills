@@ -94,6 +94,7 @@ Monday coordination uses a separate receipt-gated board reconciliation after the
 ### Website (Astro)
 
 - `lhm-astro-hub` — Astro website delivery: sitemap, prototype, build, client brain, content rounds (start with /lhm-astro-hub:start-astro)
+- `inner-pages-prototype` — Standard About, Services, service, condition and Contact prototype pages from an approved homepage, with homepage components, house section flows and no-repeat background rhythm.
 
 ### Client website review releases (`lhm-wordpress-hub`)
 
