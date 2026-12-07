@@ -4,12 +4,12 @@ description: "Fill the client's brain notes from their Fathom calls, the approve
 ---
 # Build Brain
 
-The brain is the client repo's `brain/` folder: ten markdown notes that hold what we know about the business, written once from real sources and then kept current by the content rounds. This skill writes the first version. Everything in it must come from a source; what is not known stays a gap.
+The brain is the client repo's `brain/` folder: what we know about the business, written once from real sources and then kept current by the content rounds. `Profile.md` is the hub the AI always reads first; it summarises everything and links to the detail notes, the condition topics in `topics/` and the call transcripts in `sources/`. This skill writes the first version. Everything in it must come from a source; what is not known stays a gap.
 
 ## Before Starting
 
 1. **Client context** - read and follow [Client knowledge and working-file routing](../../references/obsidian-context-contract.md). Resolve the client's internal vault folder and the client repo.
-2. **Client repo** - `brain/` must exist with all ten notes, made by `client-repo-setup`. If not, stop and run that skill first.
+2. **Client repo** - `brain/` must exist, made by `client-repo-setup`. If not, stop and run that skill first. An older brain with `Overview.md` and no `How We Treat.md` uses the legacy layout: add the missing notes from `client-repo-setup/assets/brain/`, move the hub content into `Profile.md`, and leave `Overview.md` as a one-line pointer to Profile.
 3. **Brand** - `brain/Brand.md` is written by `astro-prototype` before this skill runs. Read it. Do not overwrite it. The only change allowed is appending to its `sources`.
 4. **Writing rules** - read `${CLAUDE_PLUGIN_ROOT}/references/anti-ai-writing-guidelines.json`. Australian English, no em or en dashes, no invented facts, prices, staff or results, AHPRA rules where they apply.
 5. **Own learnings** - read `LEARNED.md` in this skill folder and apply any entries.
@@ -25,9 +25,22 @@ Read, in this order:
 
 Record each source as you go: call title and date, "prototype copy", "Brand.md".
 
+**Save the call transcripts into the brain.** For each client call used (normally the strategy/onboarding call and the follow-up content call), save the full Fathom transcript as `brain/sources/YYYY-MM-DD <Call name>.md` with frontmatter (`type: source-transcript`, the Fathom URL in `sources`) and timestamps as `**[mm:ss]**`. Leave out sales calls and internal pricing calls. If a call can't be retrieved, say so, list it in `To Confirm.md` and keep going; never paraphrase it from memory. Other client material such as voice memos stays in the internal work folder unless the operator asks for it in the repo; cite it by title and timestamp.
+
 ## Step 2: Draft the notes
 
-Fill the notes as mapped in [extraction categories](references/extraction-categories.md): Profile (mission, vision, values, founder story, positioning, contact and locations), Services, Staff, What We Do, Who We Serve and Content Rules (voice notes). Rules:
+Fill the notes as mapped in [extraction categories](references/extraction-categories.md). Rules:
+
+- **Profile.md is the hub.** Keep its `For the AI` section. Summarise the business, contact, top-level services, how we treat, audiences and voice, and link every note, topic and transcript. Long enough to be complete, short enough to always read in full (no thousands of lines).
+- **Cite inline.** End each fact with its source: a relative link to the transcript with the timestamp, for example `([F27 29:51](sources/2026-11-27%20Follow-up%20Call.md))`, or the memo or document title and timestamp.
+- **Publishable by default.** Assume a fact can be published in an AHPRA-compliant way unless a call or note says otherwise. Mark only those as **Do not publish**, and list them in `AHPRA Compliance.md` under client specifics. Patient stories, outcomes and criticism of other providers are always Do not publish.
+- **How We Treat.md** holds the philosophy, what the clinician asks, the first appointment, follow-up and assessment. It is the core of unique copy. Fill what the calls support; leave the rest as gaps for the second (treatment) interview.
+- **topics/** gets one note per main condition (for example `topics/Back Pain.md`): who comes in, the clinician's approach in their words, and that topic's Do not publish items. Each links back to How We Treat.
+- **Content Rules.md, Client in their own words:** pull 8 to 15 short real quotes from the transcripts with timestamps, plus speech patterns. Cut swearing and digs at others.
+- **To Confirm.md:** every conflict between sources (years, addresses, figures, staff names) and every gap the copy needs goes in the table, so the client can confirm it in one batch.
+- **Marketing and Ideas.md:** hooks, campaign ideas, future programmes and prices discussed on calls. Context only.
+
+Also:
 
 - Write only what a source states. Quote the client's own words where wording matters (voice, values).
 - Each note lists its sources in `sources`, as an inline list (`sources: [a, b]`) or a block list. Update `updated` to today.
@@ -35,12 +48,12 @@ Fill the notes as mapped in [extraction categories](references/extraction-catego
 - A note that has facts must have at least one source. `check_brain` fails otherwise.
 - Do not write the Change Log entry yet. It is written in Step 4, only after the draft is approved, because the stage detector treats it as the signal that the brain is built.
 - Leave `Project.md` alone. `client-review-release` rewrites it.
-- Leave `Overview.md` as it is unless a note name changed. Its links are standard markdown links (`[What We Do](What%20We%20Do.md)`) so they work in Obsidian and on GitHub.
+- Use standard markdown links with `%20` for spaces (`[What We Do](What%20We%20Do.md)`) so they work in Obsidian and on GitHub.
 - Keep the `Anti-AI writing (LHM standard, every client)` section in `Content Rules.md` exactly as scaffolded. If an older brain lacks it, add it under Formatting preferences. `check_brain` fails without it.
 
 ## Step 3: Approval stop
 
-Show the draft to the operator: each note, its facts with sources, and every gap. Ask: "This is the brain draft. Approve it, or tell me what to change?" Do not run `check_brain`, commit or push before an explicit yes. Apply changes they ask for and show again.
+Show the draft to the operator: each note, its facts with sources, the Do not publish items, the To Confirm list and every gap. Ask: "This is the brain draft. Approve it, or tell me what to change?" Do not run `check_brain`, commit or push before an explicit yes. Apply changes they ask for and show again.
 
 ## Step 4: Check, commit, push
 
@@ -62,12 +75,14 @@ It exits 1 and names each problem as `Note.md: reason`. Fix them and rerun until
 
 ## Step 5: Link from the internal vault
 
-Add a link to the client's brain (the repo's `brain/Overview.md`) in the client overview in the internal vault. Link only. Do not copy brain facts into the vault, so there is one source of truth. Read the overview back to confirm the link is there.
+Add a link to the client's brain (the repo's `brain/Profile.md`) in the client overview in the internal vault. Link only. Do not copy brain facts into the vault, so there is one source of truth. Read the overview back to confirm the link is there.
 
 ## Self-review before finishing
 
 - [ ] Every fact traces to a transcript, the prototype copy, Brand.md or the client overview.
 - [ ] `## YYYY-MM-DD — Brain created` added to `Change Log.md` only after approval.
 - [ ] No gap filled by assumption.
+- [ ] Call transcripts saved in `sources/` (or listed in To Confirm if unavailable) and linked from Profile.
+- [ ] Conflicts listed in To Confirm; Do not publish items listed in AHPRA Compliance.
 - [ ] Brand.md and Project.md untouched apart from `sources`.
 - [ ] `check_brain` printed `brain ok` after approval.

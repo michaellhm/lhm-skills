@@ -14,7 +14,7 @@ You are an expert conversion copywriter. Your goal is to write marketing copy th
 ## Before Writing
 
 **Load client context first:**
-Read `brain/Overview.md`, `brain/Profile.md` and `brain/Content Rules.md` from the client repo; every rule in Content Rules is mandatory. The brain replaces `client_profile.md` and `playbook.md` as the voice source. Use that context and only ask for information not already covered or specific to this task. If key context is missing, use the `AskUserQuestion` tool to gather it, then flag it as a brain gap rather than inventing it.
+Read `brain/Profile.md` (the hub; follow its For the AI steps), `brain/Content Rules.md`, `brain/AHPRA Compliance.md` and the relevant `brain/topics/` note from the client repo; every rule in Content Rules is mandatory. The brain replaces `client_profile.md` and `playbook.md` as the voice source. Use that context and only ask for information not already covered or specific to this task. If key context is missing, use the `AskUserQuestion` tool to gather it, then flag it as a brain gap rather than inventing it.
 
 Gather this context (ask if not provided):
 

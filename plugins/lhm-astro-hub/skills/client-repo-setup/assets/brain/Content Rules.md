@@ -11,6 +11,12 @@ sources: []
 
 > gap: not yet captured
 
+## Client in their own words
+
+Real short quotes from the transcripts, with source and timestamp, to match their rhythm. Not testimonials or claims.
+
+> gap: not yet captured
+
 ## Words to use
 
 > gap: not yet captured
@@ -40,4 +46,4 @@ Follow these on every page, edit and FAQ so the copy reads like a person wrote i
 
 ## Compliance
 
-> gap: not yet captured
+See [AHPRA Compliance](AHPRA%20Compliance.md). Run every draft against it.

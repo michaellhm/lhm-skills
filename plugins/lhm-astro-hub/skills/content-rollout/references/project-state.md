@@ -7,7 +7,7 @@ Keep the internal source of truth in the registered client work root (never in t
 - `project.md`: verified repo/remote, client knowledge and work paths, brain notes, sitemap authority, renderer/content paths, current booking route, template references, build/check commands, publication authorisation and deployment behaviour.
 - `content-plan.json`: one entry per canonical destination; menu aliases point to the same page ID.
 - `content-plan.md`: readable view generated from the JSON, with Draft ready and Client approved checkboxes. Do not edit this view independently of JSON.
-- `brain/Content Rules.md` (client repo, not this folder): the client-specific writing guide and evidence-backed client preferences, kept by `update-content-brain`. Read it with `brain/Overview.md` and `brain/Profile.md` before briefing and writing. Sensitive evidence stays in the work root.
+- `brain/Content Rules.md` (client repo, not this folder): the client-specific writing guide and evidence-backed client preferences, kept by `update-content-brain`. Read it with `brain/Profile.md` before briefing and writing. Sensitive evidence stays in the work root.
 - `action-plan.md`: active scope, ordered next steps, missing facts, blockers and resume instruction.
 - `templates/<family>.md`: discovered page family contract and approved reference URLs/source files. Approval may be pending; record it rather than invent it.
 - `pages/<page-key>/`: stage outputs with source references and reviewed revision identifier.

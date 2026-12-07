@@ -77,11 +77,42 @@ class CheckBrainTest(unittest.TestCase):
             '---\ntype: services\nclient: "X"\nupdated: 2026-11-25\nsources:\n---\n\n# Services\n\nWe offer physio.\n')
         self.assertIn("Services.md: facts without sources", self.check.check_brain(brain))
 
-    def test_overview_missing_link(self):
+    def test_profile_missing_link(self):
         brain = self.make_brain()
-        p = brain / "Overview.md"
-        p.write_text(p.read_text().replace("- [Staff](Staff.md)\n", ""))
-        self.assertIn("Overview.md: missing link to Staff.md", self.check.check_brain(brain))
+        p = brain / "Profile.md"
+        p.write_text(p.read_text().replace("[Staff](Staff.md) · ", ""))
+        self.assertIn("Profile.md: missing link to Staff.md", self.check.check_brain(brain))
+
+    def test_profile_needs_ai_section_and_sources_link(self):
+        brain = self.make_brain()
+        p = brain / "Profile.md"
+        p.write_text(p.read_text().replace("## For the AI", "## Notes").replace("](sources/)", "]"))
+        problems = self.check.check_brain(brain)
+        self.assertIn("Profile.md: missing the For the AI section", problems)
+        self.assertIn("Profile.md: missing link to sources/", problems)
+
+    def test_content_rules_links_ahpra(self):
+        brain = self.make_brain()
+        p = brain / "Content Rules.md"
+        p.write_text(p.read_text().replace("](AHPRA%20Compliance.md)", "]"))
+        self.assertIn("Content Rules.md: missing link to AHPRA Compliance.md", self.check.check_brain(brain))
+
+    def test_new_notes_required(self):
+        brain = self.make_brain()
+        (brain / "How We Treat.md").rename(brain / "x.md")
+        (brain / "Overview.md").write_text("x")  # would look legacy, so add a marker note
+        (brain / "x.md").rename(brain / "How We Treat.md")
+        (brain / "AHPRA Compliance.md").unlink()
+        self.assertIn("AHPRA Compliance.md: missing", self.check.check_brain(brain))
+
+    def test_legacy_brain_checked_against_old_layout(self):
+        brain = self.make_brain()
+        for n in ("How We Treat", "AHPRA Compliance", "To Confirm", "Marketing and Ideas"):
+            (brain / f"{n}.md").unlink()
+        links = " ".join(f"[{n}]({n.replace(' ', '%20')}.md)" for n in self.check.LEGACY_NOTES if n != "Overview")
+        (brain / "Overview.md").write_text(
+            '---\ntype: overview\nclient: "X"\nupdated: 2026-11-25\nsources: []\n---\n\n' + links + "\n")
+        self.assertEqual(self.check.check_brain(brain), [])
 
     def test_exempt_notes_with_facts_and_no_sources(self):
         brain = self.make_brain()

@@ -1,6 +1,6 @@
 # {{client_name}} website
 
-You are an AI assistant. This repo is the website and the knowledge base for {{client_name}}. Read this file, then read `brain/Overview.md`.
+You are an AI assistant. This repo is the website and the knowledge base for {{client_name}}. Read this file, then read `brain/Profile.md`.
 
 ## What is here
 
@@ -32,5 +32,5 @@ Then say "start website". Skills live in `skills/`.
 
 ## Rules
 
-- Read `brain/Overview.md` before any content work, and follow `brain/Content Rules.md` when writing.
+- Read `brain/Profile.md` before any content work, and follow `brain/Content Rules.md` when writing.
 - Never paste passwords or tokens into chat.

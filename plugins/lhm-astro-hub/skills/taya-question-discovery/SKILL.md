@@ -19,7 +19,7 @@ The process combines web research (search trends, competitor content, forums, re
 
 ## Before Starting
 
-1. **Read client context** — read `brain/Overview.md`, `brain/Profile.md` and `brain/Content Rules.md` in the client repo. Use business type, services, location, target audience, and any compliance constraints already captured there. Only ask for what's missing.
+1. **Read client context** — read `brain/Profile.md` (the hub; follow its For the AI steps), `brain/Content Rules.md`, `brain/AHPRA Compliance.md` and the relevant `brain/topics/` note in the client repo. Use business type, services, location, target audience, and any compliance constraints already captured there. Only ask for what's missing.
 2. **Apply earlier learnings** — none are recorded yet; check `LEARNED.md` for new entries.
 
 ---
