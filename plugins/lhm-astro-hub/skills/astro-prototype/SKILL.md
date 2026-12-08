@@ -163,6 +163,7 @@ Write the style guide into the client repo's `brain/Brand.md`, keeping its front
 - **Spacing and layout** — spacing scale, content widths, breakpoints.
 - **Components** — buttons, cards, forms, navigation, FAQ, with the class names used in the prototype.
 - **Do and don't** — including the AHPRA rejections and the anti-patterns UI UX Pro Max listed.
+- **Component library and page recipes** — title the note "Brand Design System". List every prototype block (hero, page hero, cards, team profile, FAQ, CTA...) with its class names and a short purpose, and the section order for each page type. `astro-build` turns each into an Astro component and a `brain/components/` doc; see [Brand Design System and component library](${CLAUDE_PLUGIN_ROOT}/references/design-system-components.md).
 - **Design-system decisions** — the adopt, override and reject table from Step 2.
 
 Set `updated` to today's date and fill `sources` with where this came from: the UI UX Pro Max run (with the query used), the prototype path, and any client brand material. A `Brand.md` with no `> gap:` lines is treated as "brand written" by the stage detector, so do not leave a placeholder behind, and do not remove a gap that you have not filled.

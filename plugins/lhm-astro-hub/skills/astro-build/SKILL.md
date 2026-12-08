@@ -433,6 +433,8 @@ Pull address, phone and booking data from the client overview in the internal va
 
 ## Step 7: Convert Prototype Sections to Components
 
+Follow [Brand Design System and component library](../../references/design-system-components.md). Every block becomes a component in `src/components/sections/` (blocks) or `src/components/ui/` (buttons, dividers), practice details go once in `src/data/site.ts`, and single-use sections are components too. Pages only import and assemble them.
+
 For each prototype section, create `src/components/sections/<SectionName>.astro`.
 
 Work through them in order:
@@ -498,6 +500,10 @@ const { heading, items } = Astro.props
   })
 </script>
 ```
+
+## Step 7b: Document the component library
+
+Write `brain/components/<slug>.md` for every component using the template in [Brand Design System and component library](../../references/design-system-components.md), and update `brain/Brand.md` (Brand Design System) with the Component library table and Page recipes. Read the docs back and check every link resolves. When converting an existing site, run the before/after HTML comparison in the reference and push only when every page matches.
 
 ## Step 8: Build Pages
 
