@@ -122,6 +122,21 @@ class CheckBrainTest(unittest.TestCase):
         p.write_text(p.read_text().replace("(none yet)", "2026-11-25 brain created"))
         self.assertEqual(self.check.check_brain(brain), [])
 
+    def test_bad_citation_timestamp_fails(self):
+        brain = self.make_brain()
+        (brain / "sources" / "2026-01-01 Call.md").write_text("**[0:10]** A: hi\n")
+        p = brain / "Services.md"
+        p.write_text(p.read_text() + "\n- Fact ([C 9:99](sources/2026-01-01%20Call.md))\n- Ok ([C 0:10](sources/2026-01-01%20Call.md))\n")
+        problems = self.check.check_brain(brain)
+        self.assertIn("Services.md: cites 9:99 not found in 2026-01-01 Call.md", problems)
+        self.assertFalse(any("0:10" in x for x in problems))
+
+    def test_length_warnings_are_soft(self):
+        brain = self.make_brain()
+        (brain / "topics" / "Back Pain.md").write_text("---\ntype: topic\n---\n\nshort\n")
+        self.assertEqual(self.check.check_brain(brain), [])
+        self.assertTrue(any("topics/Back Pain.md" in w for w in self.check.length_warnings(brain)))
+
     def test_cli_exit_codes(self):
         import subprocess, sys
         brain = self.make_brain()

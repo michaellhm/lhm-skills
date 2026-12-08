@@ -29,7 +29,7 @@ Record each source as you go: call title and date, "prototype copy", "Brand.md".
 
 ## Step 2: Draft the notes
 
-Fill the notes as mapped in [extraction categories](references/extraction-categories.md). Rules:
+Fill the notes as mapped in [extraction categories](references/extraction-categories.md), and answer every question in [coverage checklists](references/coverage-checklists.md) from the sources or mark it `> gap:`. There is no word target: `check_brain` prints soft length warnings (short usually means unanswered questions, long usually means repetition); never pad to clear one. Every line is a fact, a rule or a real quote with its source. Rules:
 
 - **Profile.md is the hub.** Keep its `For the AI` section. Summarise the business, contact, top-level services, how we treat, audiences and voice, and link every note, topic and transcript. Long enough to be complete, short enough to always read in full (no thousands of lines).
 - **Cite inline.** End each fact with its source: a relative link to the transcript with the timestamp, for example `([F27 29:51](sources/2026-11-27%20Follow-up%20Call.md))`, or the memo or document title and timestamp.
@@ -37,7 +37,7 @@ Fill the notes as mapped in [extraction categories](references/extraction-catego
 - **How We Treat.md** holds the philosophy, what the clinician asks, the first appointment, follow-up and assessment. It is the core of unique copy. Fill what the calls support; leave the rest as gaps for the second (treatment) interview.
 - **topics/** gets one note per main condition (for example `topics/Back Pain.md`): who comes in, the clinician's approach in their words, and that topic's Do not publish items. Each links back to How We Treat.
 - **Content Rules.md, Client in their own words:** pull 8 to 15 short real quotes from the transcripts with timestamps, plus speech patterns. Cut swearing and digs at others.
-- **To Confirm.md:** every conflict between sources (years, addresses, figures, staff names) and every gap the copy needs goes in the table, so the client can confirm it in one batch.
+- **To Confirm.md:** phrase every unanswered checklist question the copy needs as a quick question for the client, plus every conflict between sources (years, addresses, figures, staff names) and every gap the copy needs goes in the table, so the client can confirm it in one batch.
 - **Marketing and Ideas.md:** hooks, campaign ideas, future programmes and prices discussed on calls. Context only.
 
 Also:
@@ -71,7 +71,7 @@ Use today's date. The heading is a fixed marker read by `detect_stage.py` (it ma
 python3 ${CLAUDE_PLUGIN_ROOT}/skills/build-brain/scripts/check_brain.py CLIENT_REPO/brain
 ```
 
-It exits 1 and names each problem as `Note.md: reason`. Fix them and rerun until it prints `brain ok`. Then commit the `brain/` changes and push to `main` (staging uses one branch; no review branches). Read the push result back and report the actual commit; if the push failed, say so.
+It exits 1 and names each problem as `Note.md: reason`, including any transcript timestamp that doesn't exist in the cited file. Lines starting `warn:` are length warnings: review them against the checklist, don't pad. Fix them and rerun until it prints `brain ok`. Then commit the `brain/` changes and push to `main` (staging uses one branch; no review branches). Read the push result back and report the actual commit; if the push failed, say so.
 
 ## Step 5: Link from the internal vault
 
