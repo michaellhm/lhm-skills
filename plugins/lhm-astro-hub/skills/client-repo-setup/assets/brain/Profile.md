@@ -16,7 +16,8 @@ sources: []
 3. **Never assume.** If the brain doesn't answer your question, search the call transcripts in [sources/](sources/) next. If they don't answer it either, add the question to [To Confirm](To%20Confirm.md) and leave it out of the copy.
 4. Everything here can be published in an AHPRA-compliant way **unless it is marked Do not publish.** Check every draft against [AHPRA Compliance](AHPRA%20Compliance.md).
 5. Write in the client's voice using [Content Rules](Content%20Rules.md), which holds their real phrases.
-6. Reuse client-approved site wording where it fits, and don't contradict it.
+6. Statements marked **drafted by LHM** guide direction and tone, but don't present them as the client's own words until they confirm them in To Confirm.
+7. Reuse client-approved site wording where it fits, and don't contradict it.
 
 ## The business
 
@@ -25,6 +26,36 @@ sources: []
 ## Positioning and philosophy
 
 > gap: not yet captured
+
+### Mission
+
+> gap: not yet captured
+
+### Vision
+
+> gap: not yet captured
+
+### Values
+
+> gap: not yet captured
+
+### Target audience
+
+**Primary**
+
+> gap: not yet captured
+
+**Secondary**
+
+> gap: not yet captured
+
+Detail: [Who We Serve](Who%20We%20Serve.md)
+
+### Brand Design System
+
+> gap: not yet captured
+
+Full style guide, component library and page recipes: [Brand Design System](Brand.md)
 
 ## Contact and locations
 
@@ -41,12 +72,6 @@ Detail: [Services](Services.md)
 > gap: not yet captured
 
 Detail: [How We Treat](How%20We%20Treat.md) · Conditions: [topics/](topics/)
-
-## Who we serve (summary)
-
-> gap: not yet captured
-
-Detail: [Who We Serve](Who%20We%20Serve.md)
 
 ## All notes
 
