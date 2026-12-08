@@ -101,7 +101,59 @@ def check_brain(brain_dir: Path) -> list[str]:
         has_gap = any(l.lstrip().startswith("> gap:") for l in body.splitlines())
         if not has_sources(fields["sources"]) and not has_gap:
             problems.append(f"{fname}: facts without sources")
+    if not legacy:
+        problems += citation_problems(brain_dir)
     return problems
+
+
+BANDS = {"Profile": (500, 1200), "How We Treat": (800, 2000), "Who We Serve": (400, 1000),
+         "Content Rules": (400, 1000)}
+TOPIC_BAND = (300, 1200)
+
+
+def _words(text: str) -> int:
+    _, body = parse_frontmatter(text)
+    return len(re.findall(r"[A-Za-z0-9']+", body))
+
+
+def citation_problems(brain_dir: Path) -> list[str]:
+    """Every timestamped link to a transcript in sources/ must point at a timestamp
+    that exists in that transcript (lines start with **[m:ss]**)."""
+    import urllib.parse
+    brain_dir = Path(brain_dir)
+    out, cache = [], {}
+    notes = list(brain_dir.glob("*.md")) + list((brain_dir / "topics").glob("*.md"))
+    for note in notes:
+        text = note.read_text(encoding="utf-8")
+        for stamp, link in re.findall(r"\[[^\]]*?(\d{1,2}:\d{2}(?::\d{2})?)\]\(([^)]*sources/[^)]+\.md)\)", text):
+            target = (note.parent / urllib.parse.unquote(link)).resolve()
+            if target not in cache:
+                cache[target] = set(re.findall(r"\*\*\[([0-9:]+)\]\*\*", target.read_text(encoding="utf-8"))) if target.is_file() else None
+            stamps = cache[target]
+            rel = note.relative_to(brain_dir).as_posix()
+            if stamps is None:
+                out.append(f"{rel}: cites missing transcript {link}")
+            elif stamp not in stamps:
+                out.append(f"{rel}: cites {stamp} not found in {target.name}")
+    return sorted(set(out))
+
+
+def length_warnings(brain_dir: Path) -> list[str]:
+    """Soft warnings only (never failures): short notes usually have unanswered
+    coverage questions, long ones usually repeat. See references/coverage-checklists.md."""
+    brain_dir = Path(brain_dir)
+    out = []
+    items = [(n, BANDS[n], brain_dir / f"{n}.md") for n in BANDS]
+    items += [(f"topics/{p.stem}", TOPIC_BAND, p) for p in sorted((brain_dir / "topics").glob("*.md"))]
+    for name, (lo, hi), path in items:
+        if not path.is_file():
+            continue
+        n = _words(path.read_text(encoding="utf-8"))
+        if n < lo:
+            out.append(f"warn: {name}.md has {n} words (band {lo}-{hi}); check coverage questions")
+        elif n > hi:
+            out.append(f"warn: {name}.md has {n} words (band {lo}-{hi}); check for repetition")
+    return out
 
 
 def main(argv):
@@ -111,6 +163,8 @@ def main(argv):
     problems = check_brain(Path(argv[1]))
     for p in problems:
         print(p)
+    for w in length_warnings(Path(argv[1])):
+        print(w)
     if not problems:
         print("brain ok")
     return 1 if problems else 0
