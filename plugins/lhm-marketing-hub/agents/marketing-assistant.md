@@ -93,6 +93,8 @@ Monday coordination uses a separate receipt-gated board reconciliation after the
 
 ### Website (Astro)
 
+- `blog-migration-plan` — Pre-migration blog inventory, GSC-led keep/update/combine/retire decisions, clinical/image review and draft 301/full-disposition CSVs; planning only, any target platform.
+
 - `lhm-astro-hub` — Astro website delivery: sitemap, prototype, build, client brain, content rounds (start with /lhm-astro-hub:start-astro)
 - `inner-pages-prototype` — Standard About, Services, service, condition and Contact prototype pages from an approved homepage, with homepage components, house section flows and no-repeat background rhythm.
 
