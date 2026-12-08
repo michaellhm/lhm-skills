@@ -32,6 +32,8 @@ For Marlon-sold clients, record Marlon as finance owner and LHM billing as `N/A 
 - Verify the sales handover and Michael's delivery brief.
 - Verify Michael's client introduction was sent.
 - Draft and confirm Kristalyn's welcome email.
+- Confirm the practice-side contact for access, assets and feedback.
+- Ask or confirm the client’s expected website go-live timeline when a website is in scope. Record requested timing separately from prototype-review meetings and agreed delivery dates; assess scope, dependencies and capacity before committing.
 - Kristalyn schedules and coordinates the strategy call; include Michael when strategic decisions require him.
 - Create or reuse the nested `Prepare playbook strategy session` BasicOps task beneath the strategy-call top-level subtask. Assign Michael when he owns strategy/session leadership or Kristalyn when preparation has been explicitly delegated; confirm rather than guess when ownership is unclear.
 - Run `lhm-marketing-hub:playbook-strategy-session` and save/link the tailored themed meeting pack and ChatGPT/Hermes meeting-coach prompt before the call.
