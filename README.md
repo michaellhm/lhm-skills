@@ -268,7 +268,7 @@ plugins/lhm-astro-hub/                # Astro website delivery plugin
     inner-pages-prototype/              # Standard About, Services, service, condition and Contact pages from the homepage prototype
     astro-build/                        # Astro site built from the approved prototype
     astro-form/                         # Contact form on Cloudflare Pages
-    build-brain/                        # Client brain from Fathom calls, prototype copy and style guide
+    build-brain/                        # Sourced client brain; mission/vision/values confirmation in To Confirm
     update-content-brain/               # Brain refresh from approved pages and client edits
     content-rollout/                    # Page content in rounds, from briefs to reviewed copy
     client-review-release/              # Client review release for Codex or Claude Code
@@ -337,7 +337,7 @@ plugins/lhm-system-ops/               # Governed CTO engineering and release ope
 
 ### Astro Hub
 
-**Astro Website Delivery** (21 skills): Canonical `/lhm-astro-hub:start-astro` entry and `astro-lead` Department Lead detect the stage a client's site is at and run one stage at a time, stopping at every approval. Stages: single client GitHub repo setup (`client-repo-setup`), approved sitemap (`astro-sitemap`), UI UX Pro Max-driven static prototype and brand style guide (`astro-prototype`), the standard five inner prototype pages with house section flows and background rhythm (`inner-pages-prototype`), Astro build from the approved prototype (`astro-build`), Cloudflare Pages contact form (`astro-form`), client brain from Fathom calls and approved copy (`build-brain`, `update-content-brain`), content rounds (`content-rollout`) with all writing handed to the `content` agent, client review release (`client-review-release`) and launch QA (`site-launch-qa`, `website-delivery-qa`). Supporting content and SEO skills: `copywriting`, `keyword-research`, `seo-page-brief`, `seo-content-writer`, `seo-delivery-qa`, `content-quality-auditor`, `taya-question-discovery` and `client-update-email`.
+**Astro Website Delivery** (21 skills): Canonical `/lhm-astro-hub:start-astro` entry and `astro-lead` Department Lead detect the stage a client's site is at and run one stage at a time, stopping at every approval. Stages: single client GitHub repo setup (`client-repo-setup`), approved sitemap (`astro-sitemap`), UI UX Pro Max-driven static prototype and brand style guide (`astro-prototype`), the standard five inner prototype pages with house section flows and background rhythm (`inner-pages-prototype`), Astro build from the approved prototype (`astro-build`), Cloudflare Pages contact form (`astro-form`), client brain from Fathom calls and approved copy, with sourced mission/vision/values in Profile and client confirmation tracked in To Confirm (`build-brain`, `update-content-brain`), content rounds (`content-rollout`) with all writing handed to the `content` agent, client review release (`client-review-release`) and launch QA (`site-launch-qa`, `website-delivery-qa`). Supporting content and SEO skills: `copywriting`, `keyword-research`, `seo-page-brief`, `seo-content-writer`, `seo-delivery-qa`, `content-quality-auditor`, `taya-question-discovery` and `client-update-email`.
 
 ### Content Engine
 

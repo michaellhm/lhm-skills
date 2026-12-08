@@ -4,7 +4,7 @@ A note is complete when every question below is answered from a source or marked
 
 Rule for every line: it is a fact, a rule or a real quote, each with its source and timestamp. No filler, no restating the same point in new words.
 
-Exception: mission, vision and value names may be **drafted by LHM** when the client never stated them. Build each draft only from sourced statements, cite those sources under it, label it "drafted by LHM; client to confirm", and add a To Confirm question.
+Exception: LHM may compose mission, vision and value names when the client never stated them. Build each working statement only from sourced material and cite it in Profile. Present the statement directly, without inline draft or client-confirmation labels. Record LHM authorship, source references and the question asking the client to confirm or adjust it in To Confirm. After operator Brain approval, these statements can guide content even while client confirmation is pending. Never turn composed wording into a purported verbatim quote or use this exception to invent facts, clinical claims or promises.
 
 Use these questions as the note's headings (or bold leads) so gaps are easy to see.
 
