@@ -4,7 +4,7 @@ A Claude Code plugin marketplace for structured marketing work sessions. Built b
 
 ## What This Is
 
-227 skills across fourteen Claude Code plugins (5 inbox, 68 marketing, 44 WordPress, 21 Astro, 19 GMB/local SEO, 9 content engine, 1 learn, 6 finance, 3 client updates, 2 skill ops, 30 project hub, 6 knowledge, 12 system operations and 1 loops skill) with a structured orchestration layer. The plugins enforce a consistent workflow: verify the client folder, load client context, route to the right skill, and save outputs in a predictable folder structure.
+228 skills across fourteen Claude Code plugins (5 inbox, 69 marketing, 44 WordPress, 21 Astro, 19 GMB/local SEO, 9 content engine, 1 learn, 6 finance, 3 client updates, 2 skill ops, 30 project hub, 6 knowledge, 12 system operations and 1 loops skill) with a structured orchestration layer. The plugins enforce a consistent workflow: verify the client folder, load client context, route to the right skill, and save outputs in a predictable folder structure.
 
 ## How It Works
 
@@ -34,7 +34,8 @@ plugins/lhm-marketing-hub/             # The plugin
   agents/content.md                     # Direct content specialist entry
   agents/wordpress.md                   # Direct WordPress content specialist entry
   agents/marketing-assistant.md         # (legacy alias) — routes to start agent
-  skills/                              # All 68 skills
+  skills/                              # All 69 skills
+    icon-design/                       # Professional SVG selection, custom adaptation, pinned assets and visual review
     client-onboarding/                 # Client profile setup
     ad-copy-generator/                 # Google Ads RSA generation
     bid-budget-optimizer/              # Budget and bid strategy
@@ -292,6 +293,8 @@ plugins/lhm-system-ops/               # Governed CTO engineering and release ope
 ```
 
 ## Skills Catalog
+
+**Visual Assets** (1 skill): `icon-design` selects coherent SVG sets, adapts custom icons and reviews clinical/audience symbols with pinned Phosphor, Health Icons and Lucide assets, upstream licence notices and an offline comparison-sheet generator.
 
 **Hermes profile assets:** System Ops also governs Lily meeting preparation with bounded research, retry checkpoints and verified email delivery. This deployed profile asset does not add a desktop skill.
 

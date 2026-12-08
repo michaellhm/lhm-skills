@@ -16,6 +16,10 @@ Every client is different. The section library and rules here are a starting kit
 
 Keep the chosen layout's structure and replace every word, colour and photo with the client's own.
 
+## Icon assets
+
+When icons are part of the concept, use the sibling `icon-design` skill at `../icon-design/SKILL.md` for source selection, licensed SVG assets and visual comparison. Prefer a coherent professional family, review actual card sizes and avoid improvised stick-figure drawings or blanket stroke increases as a quality fix.
+
 ## The process
 
 Work through these stages in order. Show Michael (or whoever asked) the brief before building if anything about the audience or structure is uncertain; otherwise keep moving and let them react to a real page.
