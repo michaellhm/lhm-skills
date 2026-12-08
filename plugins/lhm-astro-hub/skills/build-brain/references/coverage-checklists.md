@@ -4,6 +4,8 @@ A note is complete when every question below is answered from a source or marked
 
 Rule for every line: it is a fact, a rule or a real quote, each with its source and timestamp. No filler, no restating the same point in new words.
 
+Exception: mission, vision and value names may be **drafted by LHM** when the client never stated them. Build each draft only from sourced statements, cite those sources under it, label it "drafted by LHM; client to confirm", and add a To Confirm question.
+
 Use these questions as the note's headings (or bold leads) so gaps are easy to see.
 
 ## Profile.md (hub) - about 500 to 1,200 words
@@ -11,6 +13,11 @@ Use these questions as the note's headings (or bold leads) so gaps are easy to s
 - What the business is, where, who runs it, how long it has run
 - Origin story in the clinician's words
 - The goal and positioning line(s) they use
+- Mission statement
+- Vision statement
+- Values, each with a sourced quote
+- Target audience: primary and secondary, each with what they want to get back to
+- Brand Design System overview (feel, key colours, fonts, the component rule) with a link to Brand.md
 - Contact, locations, satellite clinics, hours, booking route
 - One-paragraph summary of each detail note, with links
 - Links to every note, topic and transcript
