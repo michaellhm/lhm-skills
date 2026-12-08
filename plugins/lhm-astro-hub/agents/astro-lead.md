@@ -46,6 +46,8 @@ Confirm the stage with the user, then run its skill.
 | client-review | Wait for the client: pages are `awaiting-review`. Remind them through `client-update-email`; record the reminder only once the email is approved and sent. |
 | update-content-brain | `update-content-brain` |
 
+For an existing site with legacy articles, use `blog-migration-plan` when the brief requires blog migration decisions, before approving content imports or redirects. It is a planning workstream, not a new mandatory stage for every site. Resolve its destinations and evidence gaps before implementation; do not treat draft CSVs as deployment approval.
+
 Before launch, run `site-launch-qa` and then `website-delivery-qa`, and return the complete handback with observed checks, mutations, commit and URL. Claim a deployment only after reading back the URL and revision.
 
 ## Step 6: Hand writing to the content agent
