@@ -17,6 +17,16 @@ Prepare both communications as part of handover, not an optional final offer:
 - Internal email to the verified coordinator and salesperson/partner, with additional team recipients only in authorised scope. Introduce the client, practitioner/business, location and website URL; state purchased work, payment/contact/strategy state, immediate actions, owners and links. Keep it short. Do not assign client sign-off or add retained-approval prose unless actually requested.
 - Client email introducing the coordinator, what happens next, representative prototype and feedback sequence, requested media/permissions/details/access and confirmed timing. Explain tracking in client terms: understand discovery and booking performance. Introduce the technical specialist when relevant. No passwords, fabricated setup or unapproved commitments.
 
+### First client email: coordination and timing
+
+Keep the first email focused on introducing the coordinator, collecting the essentials and explaining the immediate next step. Say what the homepage concept will help the client review, such as messaging and design style. Leave a detailed strategy, design rationale or production explanation for a separate email when useful; do not repeat the full discovery summary by default.
+
+If the practice’s coordination contact is unknown, ask whether a practice manager should be included or whether the client prefers to manage the process themselves. Do not invent a contact or infer that a transcript’s display name identifies the account/access owner.
+
+Ask about the expected go-live timing when it is not already recorded. For example: “What are your expectations for getting the website live? Did you have a particular timeline in mind?” Keep an already discussed prototype-review meeting separate from this question. If the client has already supplied a target, acknowledge and confirm that target rather than asking again.
+
+Record the answer as the client’s requested timeline in the canonical onboarding and website brief. It is not an agreed launch date or authority to set a task deadline. Check scope, access/assets, feedback dependencies and delivery capacity before confirming a schedule. If no answer has arrived, leave the expectation open and name the coordinator’s next step; do not block source gathering or invent a date.
+
 Show editable writing blocks where supported and preserve the latest manual edits. Draft-ready, user-approved, sent and provider-verified are separate states. Read sent history before retrying an uncertain send. If the user says review first, show concrete drafts and proposed tasks before any send, creation, reassignment, completion or move. Sending one email does not approve another. Do not describe a timeout or interrupted request as unsent without checking.
 
 Use basicops-task-manager for all mutations. Show coordinator access/assets work, specialist tracking/configuration work and the website lead's campaign/prototype task together for review when requested. Reuse the seven existing gates and the website overview/personal execution task; do not create a second onboarding tree or one task per page. Preserve linked tasks when authorised moves place them on personal boards. Resolve actual boards/sections, then verify native IDs, owners, status, due dates, discussions and parent links. Do not infer task dates from vague timing or treat client emails as implementation evidence.
@@ -70,6 +80,9 @@ End the execution prompt with:
 - Campaign document unfinished: production remains open; no fabricated whole-onboarding completion.
 - Personal-board moves approved: preserve original IDs/parent links, verify destination and owner.
 - Prototype approved: full build still requires its own scope and publishing/launch boundaries.
+- Prototype-review meeting known but launch expectation unknown: retain the meeting and ask separately about the desired go-live timeline; no launch promise inferred.
+- Client launch target already supplied: acknowledge it, record it as requested timing, and assess feasibility before confirming; do not ask the same question again.
+- Coordination contact unknown or transcript label ambiguous: ask who should coordinate rather than assigning a contact from the label.
 
 ## Marlon finance route
 
