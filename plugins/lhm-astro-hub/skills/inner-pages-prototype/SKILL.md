@@ -2,6 +2,9 @@
 name: inner-pages-prototype
 description: "Build the standard batch of inner prototype pages (About, Services overview, one service page, one condition page and Contact) from a client's approved homepage prototype, reusing the components in the client's brand system (brain/Brand.md, design-system MASTER.md) and homepage, with LHM's standard section flows and background rhythm, then QA and publish them to lhm-prototype. Use this when the user says 'build the inner pages', 'next five pages', 'about, services and contact pages', 'service and condition page prototypes', 'extend the homepage prototype', 'inner page prototypes' or 'build out the prototype pages'. Runs after the homepage prototype exists. Needs interview transcripts for copy; publishing needs explicit approval."
 ---
+
+Reuse the homepage's blocks exactly; never design a variant of an existing block. Record any genuinely new block in the Brand Design System component list (`brain/Brand.md`) so `astro-build` makes it a component. See [Brand Design System and component library](../../references/design-system-components.md).
+
 ## Client file routing
 
 For client-specific work, first read [Client knowledge and working-file routing](../../references/obsidian-context-contract.md). Resolve knowledge records in the shared LHM Knowledge vault and deliverables under the verified Claude Workspace/Current Clients folder.
