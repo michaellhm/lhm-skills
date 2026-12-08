@@ -81,7 +81,7 @@ Kristalyn may work on her welcome and scheduling actions in parallel, but the pa
 
 Immediate owner: Kristalyn.
 
-Draft the welcome email for review. Kristalyn schedules and coordinates the strategy call; include Michael when strategic decisions require him.
+Draft the welcome email for review. Confirm who at the practice will coordinate access, assets and feedback, and ask about the expected website go-live timeline when it is not already established. Keep the client’s requested timing separate from an agreed delivery date; record the answer and assess scope, dependencies and capacity before promising a launch date. A discovery or prototype-review meeting date does not establish a go-live expectation. Kristalyn schedules and coordinates the strategy call; include Michael when strategic decisions require him.
 
 Before the call, create or reuse one nested BasicOps preparation task beneath `Kristalyn welcome email and strategy call completed`:
 
