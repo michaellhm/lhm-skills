@@ -1,6 +1,6 @@
 ---
 name: astro-prototype
-description: "Build the static HTML prototype for an Astro website project, driven by UI UX Pro Max's design-system step, then write the brand style guide into the client repo and publish the prototype for client approval. Use this when the user says 'prototype', 'HTML prototype', 'static prototype', 'mockup', 'homepage prototype', 'preview the design', 'design the site', 'style guide', 'brand guide', or 'prototype the homepage' for an Astro build. Runs after the sitemap is approved. Requires the ui-ux-pro-max design-system run, plain HTML with no inline CSS or JS, a passing check_no_inline.py, a brain/Brand.md style guide, and explicit approval before anything is published to lhm-prototype."
+description: "Build the static HTML prototype for an Astro website project. Single-location clinic homepages start from the bundled Clinic Layout V2 (the Better Backs layout); other projects are driven by UI UX Pro Max's design-system step; then write the brand style guide into the client repo and publish the prototype for client approval. Use this when the user says 'prototype', 'HTML prototype', 'static prototype', 'mockup', 'homepage prototype', 'preview the design', 'design the site', 'style guide', 'brand guide', or 'prototype the homepage' for an Astro build. Runs after the sitemap is approved. Requires a recorded layout source (Clinic Layout V2 or the ui-ux-pro-max design-system run), plain HTML with no inline CSS or JS, a passing check_no_inline.py, a brain/Brand.md style guide, and explicit approval before anything is published to lhm-prototype."
 ---
 ## Client file routing
 
@@ -36,9 +36,20 @@ Options: "Homepage only" (most common), "Homepage plus one service page", "All c
 
 Also ask whether the client already has an established brand (logo, colours, fonts). That decides how Step 2 treats the design-system output.
 
+## Step 1a: Choose the layout source (required)
+
+Decide this before any design work, and record the decision in the handback.
+
+- **Single-location clinic homepage** (one-clinic dental, allied health, chiro, physio, optometry, GP and similar), or whenever Michael asks for "the Better Backs layout", "the Rediscover layout", "clinic layout" or "our new design flow": start from **Clinic Layout V2**. Read [references/clinic-layout-v2.md](references/clinic-layout-v2.md) and [references/anti-ai-design.md](references/anti-ai-design.md), and open [assets/better-backs-homepage-example.html](assets/better-backs-homepage-example.html). Keep its section order and Eyecentric refinements, and replace every word, colour and photo with the client's own. Use [scripts/trace_logo.py](scripts/trace_logo.py) for small PNG logos and [scripts/contrast.py](scripts/contrast.py) for every text and button pair. In Step 2, UI UX Pro Max is input only: run it for the parts the layout does not settle (for example icon style or a palette for a client with no brand), and mark any recommendation that conflicts with the layout or the anti-AI rules `reject`.
+- **Anything else** (multi-location providers, non-clinic businesses, inner pages, or a client who has asked for a new direction): Step 2 drives the design as written.
+
+Never let a design-system recommendation reintroduce what the anti-AI rules ban: a label above every section, decorative numbering, stats bands, tick rows under the hero, triplet headings, or a visible "prototype for review" banner.
+
+If you cannot find a skill or reference by name in the session's skill list, check the installed plugin folders before saying it is not installed.
+
 ## Step 2: Run UI UX Pro Max (required)
 
-This step is not optional. Do not pick colours, fonts or a style from memory.
+This step is not optional. Do not pick colours, fonts or a style from memory. When Step 1a chose Clinic Layout V2, the layout and the client's brand win, and this run only fills gaps.
 
 1. Invoke the `ui-ux-pro-max` skill and use its design-system step: `search.py --design-system "<product type> <industry> <keywords>" -p "<Client Name>"`, run from that skill's own folder, using the exact command form the skill documents. Use the business type, services and audience from the approved sitemap as the query. Add `--persist` only if the skill's `design-system/` output folder is wanted in the working directory.
 2. If the run returns something that does not fit (wrong industry, wrong tone), re-run with different keywords rather than forcing it. Use its `--domain` searches (style, typography, colour, ux) to settle any single dimension you are unsure about.
@@ -229,4 +240,4 @@ If the client has not approved, leave `Brand.md` uncommitted and report the prot
 
 ## Handback
 
-Return the departmental handback per the delivery contract: prototype path, adopt/override/reject table location (`brain/Brand.md`), the `check_no_inline.py` result, the publish commit and URL (or "not published"), the approval status and where it is recorded, and the `Brand.md` commit (or "not pushed: awaiting approval").
+Return the departmental handback per the delivery contract: prototype path, layout source chosen in Step 1a, adopt/override/reject table location (`brain/Brand.md`), the `check_no_inline.py` result, the publish commit and URL (or "not published"), the approval status and where it is recorded, and the `Brand.md` commit (or "not pushed: awaiting approval").

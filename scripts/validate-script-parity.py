@@ -21,6 +21,46 @@ from pathlib import Path
 
 PARITY_GROUPS = [
     {
+        "name": "clinic layout v2 reference",
+        "reason": "homepage-prototype and astro-prototype both start single-clinic homepages from Clinic Layout V2; astro-hub must stay self-contained.",
+        "files": [
+            "plugins/lhm-marketing-hub/skills/homepage-prototype/references/clinic-layout-v2.md",
+            "plugins/lhm-astro-hub/skills/astro-prototype/references/clinic-layout-v2.md",
+        ],
+    },
+    {
+        "name": "anti-AI design reference",
+        "reason": "homepage-prototype and astro-prototype both start single-clinic homepages from Clinic Layout V2; astro-hub must stay self-contained.",
+        "files": [
+            "plugins/lhm-marketing-hub/skills/homepage-prototype/references/anti-ai-design.md",
+            "plugins/lhm-astro-hub/skills/astro-prototype/references/anti-ai-design.md",
+        ],
+    },
+    {
+        "name": "Better Backs homepage example",
+        "reason": "homepage-prototype and astro-prototype both start single-clinic homepages from Clinic Layout V2; astro-hub must stay self-contained.",
+        "files": [
+            "plugins/lhm-marketing-hub/skills/homepage-prototype/assets/better-backs-homepage-example.html",
+            "plugins/lhm-astro-hub/skills/astro-prototype/assets/better-backs-homepage-example.html",
+        ],
+    },
+    {
+        "name": "logo tracer",
+        "reason": "homepage-prototype and astro-prototype both start single-clinic homepages from Clinic Layout V2; astro-hub must stay self-contained.",
+        "files": [
+            "plugins/lhm-marketing-hub/skills/homepage-prototype/scripts/trace_logo.py",
+            "plugins/lhm-astro-hub/skills/astro-prototype/scripts/trace_logo.py",
+        ],
+    },
+    {
+        "name": "contrast checker",
+        "reason": "homepage-prototype and astro-prototype both start single-clinic homepages from Clinic Layout V2; astro-hub must stay self-contained.",
+        "files": [
+            "plugins/lhm-marketing-hub/skills/homepage-prototype/scripts/contrast.py",
+            "plugins/lhm-astro-hub/skills/astro-prototype/scripts/contrast.py",
+        ],
+    },
+    {
         "name": "sitemap HTML generator",
         "reason": "prospect-sitemap-opportunity and client-sitemap-plan ship the same "
                   "generator; the mode is chosen by the JSON, not by the code.",
