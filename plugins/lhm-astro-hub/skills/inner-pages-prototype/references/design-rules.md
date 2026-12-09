@@ -25,7 +25,7 @@ Source: Michael Colman's review of the first inner-page batch built from an appr
 - **Never two consecutive sections with the same background.** Hero counts as navy. *Feedback: "we should never repeat two background colours after the other."*
 - **The first section after the hero is white.** *Feedback: neck page second section "should be white background".*
 - **The section directly before the final CTA is white**, so it blends into the CTA's white-to-navy split. *Feedback: the FAQ (navy) and Keep reading (beige) sections into the CTA "look awkward".*
-- Navy bands carry: the assessment section (dark `.prob` cards) and the FAQ on service and condition pages. Beige carries the condition cards on Services. Mist carries goals and practitioners.
+- Navy bands carry: the assessment section (dark `.prob` cards) and the FAQ on service and condition pages. Beige carries the condition cards on Services. Mist carries the goals split and practitioners.
 - Check with `scripts/check_section_rhythm.py`.
 
 ## 4. Hero
@@ -38,9 +38,18 @@ Source: Michael Colman's review of the first inner-page batch built from an appr
 - Service and condition pages: the offer card sits at the bottom of section 2 ("Sound familiar?"), inside the same white section, and again under "Your care" beside the cost text. *Feedback: "have the $75 offer a bit higher up the page".*
 - Services page: the offer card sits directly under "Where to start", in the same section. Don't add it as a separate section, because that breaks the rhythm.
 
-## 6. Problem section (section 2)
+## 6. Problem section (section 2): ruled columns
 
-- White background with light cards: `.problem-light`, mist cards, navy rounded-square icons. Four cards of recognisable, everyday difficulties in the patient's words from the interview, then one short line of extra context, then the offer card.
+- White background. Section head, then the context line as the **lead under the heading** (not a note under the cards).
+- Four **ruled columns** (`.lines-grid` / `.line-card`): no icons and no filled cards. A rule above the row, thin vertical dividers between columns, large h3 (about 1.3 to 1.6rem) and one sentence each. Four columns at 900px and up, two at 600px, stacked with rules between below that. Then the offer card where the client has one.
+- *Feedback (Michael, 9 Dec 2026, Rediscover Physio): "way better", matched to the Caloundra Movement Lab condition page, `https://staging.caloundra-movement-lab-site.pages.dev/conditions/shoulder-pain/`. Mist icon cards looked heavier.*
+
+## 6a. What we work towards (section 3): goals split
+
+- Mist band, two columns at 960px and up (`goals-split`), centred vertically.
+- Left: section head with lead ("We want you to leave knowing..."); `h3` "What we aim for"; round-tick list (`.tick-list`, brand-colour circle with a white tick) of four functional goals; small note that results vary; optional `h3` "Who we often see" with one paragraph; then, above a thin rule, one urgent line (`.goals-urgent`) linking to the FAQ's "When is it urgent?" answer.
+- Right: one tall clinic photo (4:5 at desktop, 4:3 when stacked), rounded corners and a soft shadow. Never the unlicensed or stock hero.
+- No callout boxes for "who it suits"; it is plain text in the left column. Reference CSS: [assets/inner-pages-additions.css](../assets/inner-pages-additions.css) (ruled columns and goals split block).
 
 ## 7. Navigation
 

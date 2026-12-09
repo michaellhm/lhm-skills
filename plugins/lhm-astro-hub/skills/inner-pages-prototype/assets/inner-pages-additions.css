@@ -154,3 +154,26 @@ header.site nav .sub a:hover{background:var(--mist)}
 .ex-split{align-items:center}
 .split-2 figure.side-figure img{aspect-ratio:auto;height:auto}
 .on-dark .scope{color:var(--white)}
+
+/* ===== Sound familiar? ruled columns and What we work towards goals split (Michael, 9 Dec 2026; Rediscover Physio, matched to Caloundra Movement Lab). Homepage tokens only. ===== */
+.lines-grid{display:grid;border-top:1px solid var(--line)}
+.lines-grid .line-card{padding:28px 0}
+.lines-grid .line-card+.line-card{border-top:1px solid var(--line)}
+.lines-grid h3{font-size:clamp(1.3rem,1.1rem + .6vw,1.6rem);margin-bottom:12px}
+.lines-grid p{color:var(--text-2)}
+@media(min-width:600px){.lines-grid{grid-template-columns:1fr 1fr}.lines-grid .line-card{padding:32px 24px}.lines-grid .line-card+.line-card{border-top:0}.lines-grid .line-card:nth-child(odd){padding-left:0}.lines-grid .line-card:nth-child(even){border-left:1px solid var(--line)}.lines-grid .line-card:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(min-width:900px){.lines-grid{grid-template-columns:repeat(4,1fr)}.lines-grid .line-card:nth-child(n+2){border-left:1px solid var(--line);padding-left:24px}.lines-grid .line-card:nth-child(n+3){border-top:0}}
+.goals-split{display:grid;gap:48px}
+@media(min-width:960px){.goals-split{grid-template-columns:1fr 1fr;align-items:center}}
+.goals-split figure{margin:0;border-radius:22px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+@media(min-width:960px){.goals-split figure{aspect-ratio:4/5}}
+.goals-split figure img{width:100%;height:100%;object-fit:cover}
+.goals-split .head{margin-bottom:0}
+.goals-stack{margin-top:32px;display:grid;gap:32px}
+.goals-stack h3{font-size:1.25rem;margin-bottom:16px}
+.goals-stack p{color:var(--text-2)}
+.tick-list{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:12px}
+.tick-list li{position:relative;padding-left:36px}
+.tick-list li::before{content:"";position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;background:var(--navy-700) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat}
+.small-note{font-size:.875rem;color:var(--text-2)}
+.goals-urgent{margin-top:32px;padding-top:24px;border-top:1px solid var(--line);color:var(--text-2)}

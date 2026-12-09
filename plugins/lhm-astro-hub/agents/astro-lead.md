@@ -41,7 +41,7 @@ Confirm the stage with the user, then run its skill.
 | prototype | Invoke `icon-design` on every prototype run to build or extend the client SVG set, comparison preview and icon register; `astro-prototype`; after the homepage prototype, the standard inner-page batch (About, Services, a service, a condition, Contact) through `inner-pages-prototype` |
 | astro-build | `astro-build` (forms through `astro-form`) |
 | build-brain | `build-brain` |
-| content-round | `content-rollout` |
+| content-round | `content-rollout`. For condition (What we treat) and service pages, also apply `inner-pages-prototype` in Astro mode: its service and condition section flow, ruled-column "Sound familiar?", goals split "What we work towards" and background rhythm, built as site components. |
 | lhm-fixes | `content-rollout` revisions: pages the client marked `needs-lhm` or `changes-underway` (counted as `lhm_owed`). Fix them, then release them again for review. |
 | client-review | Wait for the client: pages are `awaiting-review`. Remind them through `client-update-email`; record the reminder only once the email is approved and sent. |
 | update-content-brain | `update-content-brain` |

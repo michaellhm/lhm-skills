@@ -9,8 +9,8 @@ The flow follows the patient-centred sales mock (problem, goals, who, explanatio
 | # | Section | Background / class | Content |
 |---|---|---|---|
 | 1 | Hero | navy `page-hero` | Breadcrumb, H1 naming the everyday problem, lede, book and phone buttons, photo at low opacity |
-| 2 | Sound familiar? | white `sec problem-light` | 4 mist cards of everyday difficulties in patient language; one context line; **offer card** |
-| 3 | What we work towards | mist `sec sec-alt` (`wrap stack`) | "Our goal is…" plus a checklist of functional goals; results-vary line; then plain text: who it may suit / who we often see / who it isn't for |
+| 2 | Sound familiar? | white `sec problem-light` | Section head with a one-line lead; then 4 **ruled columns** (`.lines-grid`): no icons, no filled cards, a top rule and thin vertical dividers, large h3 and one sentence each, in patient language; **offer card** if the client has one |
+| 3 | What we work towards | mist `sec sec-alt` (`goals-split`) | Two columns. Left: section head with lead; "What we aim for" h3 with a round-tick list (`.tick-list`) of 4 functional goals; small results-vary note; optional "Who we often see" h3 and paragraph; a ruled urgent line (`.goals-urgent`) linking to the FAQ's urgent question. Right: tall photo (4:5 at desktop, 4:3 stacked), rounded, soft shadow |
 | 4 | In plain language | white `sec` (`split-2` when there's a photo, photo on the right) | What it is or what causes it, without diagnosing; for treatments, a neutral "what the research says" paragraph |
 | 5 | Assessment | navy `sec problem on-dark` | Short intro; 2 to 4 dark `.prob` cards (for example phone screening, in-clinic assessment, adjustments, advice); white note line |
 | 6 | First two visits | white `sec outcome` | Homepage first-visit layout: phone call, visit one (history and assessment), visit two (findings, plan, frequency, cost), you decide |
