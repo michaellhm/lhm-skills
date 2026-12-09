@@ -1,3 +1,9 @@
 # Learned
 
 <!-- Auto-maintained by Claude. Max 50 entries. Oldest/unused entries pruned after 3 months. -->
+- (2026-12-01) When cloning a page template, renaming its page-specific section ids silently drops any CSS keyed to them (e.g. `[aria-labelledby="coburg-why"]` left the cloned buttons centred). Before cloning, convert id-keyed selectors to shared class hooks (e.g. `.clinic-why`, `.clinic-faq`).
+- (2026-12-01) For batch rounds, have the content agent return a structured copy.json in a written schema alongside copy.md, and generate pages from the locked template with a script that rejects em/en dashes and missing assets. 17 pages came out structurally identical to the template, verified by comparing section signatures.
+- (2026-12-01) Immediately after a Cloudflare Pages deploy succeeds, new routes return a mix of 404 and 200 for about a minute while the edge updates. Recheck with a cache-busting query string before treating a 404 as a broken page.
+- (2026-12-01) Parallel content agents given the same scratchpad clashed (one overwrote the other's generator and output). Give each dispatched agent its own working folder and make the per-page work-root folder the only shared output.
+- (2026-12-01) A content agent can stop with "waiting for re-reviews" while it has no live background children, because its reviewer subagents finished or were lost. Message it to check for the review outputs, rerun any that are missing in the foreground, and only then return.
+- (2026-12-01) If the sitemap lacks primary_keyword/audience/intent, pull 12 months of Search Console page+query data for each old URL before mapping. Blog posts often own the condition traffic (thousands of clicks against tens for the old service page), so the new page should fold in that post and take its 301, except a top post on a narrower topic, which stays live and is linked.
