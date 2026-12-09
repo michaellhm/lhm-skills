@@ -1,6 +1,6 @@
 ---
 name: inner-pages-prototype
-description: "Build the standard batch of inner prototype pages (About, Services overview, one service page, one condition page and Contact) from a client's approved homepage prototype, reusing the components in the client's brand system (brain/Brand.md, design-system MASTER.md) and homepage, with LHM's standard section flows and background rhythm, then QA and publish them to lhm-prototype. Use this when the user says 'build the inner pages', 'next five pages', 'about, services and contact pages', 'service and condition page prototypes', 'extend the homepage prototype', 'inner page prototypes' or 'build out the prototype pages'. Runs after the homepage prototype exists. Needs interview transcripts for copy; publishing needs explicit approval."
+description: "Build the standard batch of inner prototype pages (About, Services overview, one service page, one condition page and Contact) from a client's approved homepage prototype, reusing the components in the client's brand system (brain/Brand.md, design-system MASTER.md) and homepage, with LHM's standard section flows and background rhythm, then QA and publish them to lhm-prototype. Use this when the user says 'build the inner pages', 'next five pages', 'about, services and contact pages', 'service and condition page prototypes', 'extend the homepage prototype', 'inner page prototypes' 'build out the prototype pages', 'what we treat page', 'condition page layout' or 'service page layout'. Also the section flow and design rules for condition (What we treat) and service pages built directly in a client's Astro site after the prototype stage (Astro mode). Runs after the homepage prototype exists. Needs interview transcripts for copy; publishing needs explicit approval."
 ---
 
 Reuse the homepage's blocks exactly; never design a variant of an existing block. Record any genuinely new block in the Brand Design System component list (`brain/Brand.md`) so `astro-build` makes it a component. See [Brand Design System and component library](../../references/design-system-components.md).
@@ -16,6 +16,17 @@ Turns an approved homepage prototype into five working inner pages that look lik
 **Read first:** the client's brand system (Step 1), [references/design-rules.md](references/design-rules.md) and [references/page-flows.md](references/page-flows.md). Also read `LEARNED.md` in this folder.
 
 Reference implementation: `lhm-prototype/better-backs/` (about, services, spinal-decompression-therapy, conditions/neck-pain, contact-us), live at `https://lhmstaging.net/prototypes/better-backs/<slug>/`.
+
+## Astro mode: condition and service pages in an existing Astro site
+
+When the client's site is already built in Astro (the `astro-build` stage or later), don't make static prototype pages. Apply the same service and condition flow ([references/page-flows.md](references/page-flows.md)) and [references/design-rules.md](references/design-rules.md) inside `site/`, together with `content-rollout`, which owns the brief, copy, review and tracker:
+
+1. Map every section to an existing component in `site/src/components` and `brain/components/`. Where one is missing (page hero with breadcrumb, card band, ruled columns, goals split, prose section), add one Astro component per section, styled only with the site's tokens. Append the matching rules from [assets/inner-pages-additions.css](assets/inner-pages-additions.css) to the site stylesheet with the token names mapped (navy to the brand's dark colour, cyan to its accent).
+2. Record each new component and the page recipe in `brain/Brand.md` (Components and Page recipes) and `brain/components/`. The first condition page and first service page become the template pages for the rest of the rollout.
+3. Run `scripts/check_section_rhythm.py` on the built `dist/<page>/index.html`. Use the inner-pages class vocabulary on section elements (`page-hero`, `problem-light`, `sec-alt`, `problem on-dark`, `faq-dark`, `related-white`) so the checker reads the backgrounds.
+4. Skip Steps 3 and 6 (lhm-prototype assets and publishing). Deployment follows `content-rollout` and the client's Cloudflare route, each with its own approval.
+
+Reference implementation: Rediscover Physio, `lhmorg/rediscover-physio`, `site/src/pages/knee-pain.astro` (condition) and `site/src/pages/exercise_physiology/index.astro` (service), 9 December 2026.
 
 ## Before starting
 

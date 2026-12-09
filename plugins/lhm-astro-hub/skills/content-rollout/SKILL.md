@@ -82,7 +82,7 @@ Every page with an FAQ uses exactly this, or the accordion and FAQPage schema wi
 - a blank line
 - each `**Question?**` followed immediately by its answer on the next line, with no blank line between them
 
-Use the number of questions the template has, with answers grounded only in the page's own text. Add no facts. Confirm the built HTML contains the accordion items and `FAQPage` schema. If the site's own FAQ component differs, copy the template page's format and keep the same checks.
+Condition (What we treat) and service pages follow the section flow and design rules in `${CLAUDE_PLUGIN_ROOT}/skills/inner-pages-prototype/` (Astro mode), including its background rhythm check, unless the client has an approved template page that differs. Use the number of questions the template has, with answers grounded only in the page's own text. Add no facts. Confirm the built HTML contains the accordion items and `FAQPage` schema. If the site's own FAQ component differs, copy the template page's format and keep the same checks.
 
 ## Internal links
 
