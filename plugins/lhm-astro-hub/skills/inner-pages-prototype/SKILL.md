@@ -47,6 +47,12 @@ Design consistency comes from the client's brand system, not from memory. Before
 4. **Never contradict the brand system.** If Brand.md or MASTER.md conflicts with a rule in design-rules.md, follow the brand system for visual tokens (colours, type, radius, spacing) and design-rules.md for layout and flow. List the conflict in the handback.
 5. **Feed the brand system back.** Save the inventory as `component-inventory.md` in the batch folder. List the `reuse+doc` and `new` components (class names, purpose, tokens used) as **proposed Brand.md additions** in the handback. If a client repo exists, update the local `brain/Brand.md` Components section to match, but commit or push it only with explicit approval. Brain updates are an approval point for `astro-lead`, and astro-prototype pushes Brand.md only after prototype approval. If Brand.md is missing or still has gaps, say so in the handback rather than inventing entries.
 
+## Step 1a: Review and extend the icon set (required every run)
+
+Invoke `/lhm-astro-hub:icon-design` and read `${CLAUDE_PLUGIN_ROOT}/skills/icon-design/SKILL.md` for every inner-page batch or revision. Review the homepage icon register and the concepts required by these pages. Reuse the approved set exactly, then create original or adapted SVGs for missing concepts in its established style. Label upstream, adapted and original assets accurately. If coverage is complete, record reuse after the review.
+
+Save the updated SVG set, labelled comparison preview, icon register and required licence notices with the shared prototype assets. Check recognisability, consistency, dimensions and accessibility in the actual desktop and phone layouts. Include icon-system additions and asset paths in the proposed local Brand.md updates and handback; retain the existing publishing and brain approval rules.
+
 ## Step 2: Source map
 
 Before writing, list every material fact (prices, visit process, equipment, exclusions, hours, address, qualifications) against its transcript timestamp or record. Unverified facts become handback questions, not copy. Check them against `brain/To Confirm.md` first, and propose new open questions for it in the handback rather than writing to the brain without approval. Apply `brain/AHPRA Compliance.md` where it exists. Exclude cure, percentage, superiority, surgery or medication scare, and unsupported paediatric or pregnancy claims. Adding "may" doesn't make a claim acceptable. For treatment pages, add a neutral line on the state of the research.
@@ -56,7 +62,7 @@ Before writing, list every material fact (prices, visit process, equipment, excl
 In the fresh lhm-prototype clone (never a working copy with someone else's uncommitted work; deploys rsync `--delete` from the repo root):
 
 1. Copy the homepage `<style>` into `<client>/assets/css/style.css` unchanged, then append [assets/inner-pages-additions.css](assets/inner-pages-additions.css). Map token names if the homepage differs.
-2. Move the homepage SVG `<symbol>`s into `<client>/assets/icons.svg`, referenced as `<use href="../assets/icons.svg#i-name">`. Add `menu`, `close`, `mail`, `alert`, `bed`, `screen` if needed.
+2. Move the homepage SVG `<symbol>`s into `<client>/assets/icons.svg`, referenced as `<use href="../assets/icons.svg#i-name">`. Add missing `menu`, `close`, `mail`, `alert`, `bed`, `screen` concepts through the required `icon-design` workflow, preserving approved geometry and the icon register. Resolve SVG asset URLs relative to each page depth.
 3. Copy [assets/main.js](assets/main.js) to `<client>/assets/js/main.js`.
 4. Version the CSS and JS (`style.css?v=YYYYMMDDx`) and bump it on every publish.
 

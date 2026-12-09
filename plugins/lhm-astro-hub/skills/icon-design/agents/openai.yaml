@@ -1,0 +1,4 @@
+interface:
+  display_name: "Icon Design"
+  short_description: "Select and refine consistent professional SVG icons"
+  default_prompt: "Use /lhm-astro-hub:icon-design to build and preview a client-specific SVG icon set for this prototype, with an icon register and licence notices."
