@@ -49,7 +49,7 @@ Design consistency comes from the client's brand system, not from memory. Before
 
 ## Step 1a: Review and extend the icon set (required every run)
 
-Invoke `/lhm-astro-hub:icon-design` and read `${CLAUDE_PLUGIN_ROOT}/skills/icon-design/SKILL.md` for every inner-page batch or revision. Review the homepage icon register and the concepts required by these pages. Reuse the approved set exactly, then create original or adapted SVGs for missing concepts in its established style. Label upstream, adapted and original assets accurately. If coverage is complete, record reuse after the review.
+Invoke `/lhm-astro-hub:icon-design` and read `${CLAUDE_PLUGIN_ROOT}/skills/icon-design/SKILL.md` for every inner-page batch or revision. Review the homepage icon research, family rules and register against the concepts required by these pages. Search the selected family for missing concepts, then create matching extensions; retain the skill’s solid human silhouette preference. Reuse the approved set exactly, then create original or adapted SVGs for missing concepts in its established style. Label upstream, adapted and original assets accurately. If coverage is complete, record reuse after the review.
 
 Save the updated SVG set, labelled comparison preview, icon register and required licence notices with the shared prototype assets. Check recognisability, consistency, dimensions and accessibility in the actual desktop and phone layouts. Include icon-system additions and asset paths in the proposed local Brand.md updates and handback; retain the existing publishing and brain approval rules.
 

@@ -54,7 +54,7 @@ Rules for the table:
 
 ## Step 2a: Build the client icon set (required every run)
 
-Invoke `/lhm-astro-hub:icon-design` and read `${CLAUDE_PLUGIN_ROOT}/skills/icon-design/SKILL.md` before building any prototype, including alternate versions and revisions. Map the actual page headings, audience, service and condition concepts to a coherent client-specific set using the established brand tokens. Create original or adapted icons where the concepts need them; label upstream, adapted and original artwork accurately.
+Invoke `/lhm-astro-hub:icon-design` and read `${CLAUDE_PLUGIN_ROOT}/skills/icon-design/SKILL.md` before building any prototype, including alternate versions and revisions. Research candidate families against the brand and actual page concepts, record the selected family and construction rules, and prefer solid human silhouettes over thin stick figures. Map the actual page headings, audience, service and condition concepts to that family using the established brand tokens. Create original or adapted icons where the concepts need them; label upstream, adapted and original artwork accurately.
 
 Deliver local SVG assets, a labelled comparison preview and an icon register (concept, filename, family/weight, source revision, licence, adaptation notes and decision) in the verified prototype asset structure. Reuse approved icons on later runs and extend the set for missing concepts rather than replacing it. Even when no new icons are needed, invoke the skill, review coverage and record reuse. Avoid adding decorative icons where they do not help the design.
 

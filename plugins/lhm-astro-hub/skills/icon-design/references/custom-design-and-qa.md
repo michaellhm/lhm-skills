@@ -4,7 +4,9 @@ Use this when the library lacks a suitable concept or a user rejects an existing
 
 ## Construction
 
-Choose a reference family first. Define its grid, safe zone, cap/join treatment, detail level, visual weight and intended display size. Lucide's official guide uses a 24×24 canvas, 1px safe zone and 2px rounded strokes. Those relationships are a useful discipline for new Lucide-style work; retain the original grid when adapting Phosphor or Health Icons.
+Read the selected `icon-family.md` rules and reference assets first. Define its grid, safe zone, cap/join treatment, detail level, visual weight and intended display size. Lucide's official guide uses a 24×24 canvas, 1px safe zone and 2px rounded strokes. Those relationships are a useful discipline for new Lucide-style work; retain the original grid when adapting Phosphor or Health Icons.
+
+For human figures, use the skill’s solid-silhouette default: broad rounded limbs, substantial body mass and minimal internal detail, unless the user or approved client family explicitly requires another treatment. A family labelled Bold can still contain stick-like figures; judge the shapes.
 
 Start with one clear silhouette. Avoid tiny props, floating anatomy, uneven stick limbs and miniature narrative scenes. Recognisability takes precedence over literal coverage of every word in a heading. Use simpler object metaphors where people would become an awkward drawing. Anatomical illustrations need a correct landmark and orientation; avoid inventing an inaccurate joint to satisfy a label.
 
@@ -25,8 +27,16 @@ Use a comparison sheet for early selection, then place the finalists into the ac
 
 Automated checks can detect dimensions, missing assets, invalid XML, overflow and some accessibility defects. They cannot certify that an icon looks professional, that a family is cohesive or that a body-area metaphor is accurate. Save the visual evidence and state any unreviewed limitation.
 
+## Extending a family
+
+Create an explicit gap list after searching the selected family's complete catalogue. For each gap, choose a truthful metaphor and sketch it using the family's native grid, safe zone, proportions, negative space and fill/stroke construction. Do not force a 48px clinical source onto a 24px utility grid or add a blanket outline to filled artwork.
+
+Place every proposed extension beside at least three native family references at 24/32/48px, on light/dark brand surfaces and in the actual component. Check silhouette mass, limb/head proportions, corner radius, cap/join treatment, internal gaps and level of detail. A file that passes SVG parsing can still fail this comparison. Revise or leave it pending if it does not fit or is clinically misleading.
+
+Record whether the result is an adaptation (with the original source and rights) or an original extension in the selected style. Do not label it an official library icon. Do not trace unlicensed previews. Retain original source files, required comments/notices and modification records.
+
 ## Example selection exercise
 
-For a physiotherapy homepage, compare a running figure, desktop, people/group and first-aid kit from Phosphor Bold as a coherent audience set. These are candidate metaphors, not an automatically approved mapping. Compare Health Icons' joints, spine, arm and foot for clinical coverage. A joints icon may cover a joint category but must not be presented as a clinically exact illustration of every named joint.
+For a healthcare homepage, research two or three families against walking, pregnancy, family, workstation and the hardest clinical concept. Compare solid human silhouettes (the bundled Font Awesome Free candidates are one option) with alternatives from Streamline or another official catalogue. Pick the family that fits the brand and concept coverage, document its construction rules, then create any genuinely missing symbols to match it. Do not automatically combine Font Awesome people, Phosphor utilities and Health Icons anatomy simply because all are available.
 
-A custom icon handoff records: concept and label, selected reference family, upstream asset or original status, geometry/colour edits, visual sizes tested, accessibility treatment, licence notice and reviewer decision. Keep client-specific approvals in the project record rather than baking them into this reusable skill.
+A custom icon handoff records: concept and label, selected family and variant, research evidence, family rules, upstream/adapted/original-extension status, geometry/colour edits, visual comparison with native references, sizes tested, accessibility, licence notices and reviewer decision. Keep client-specific approvals in the project record rather than baking them into this reusable skill.
