@@ -7,6 +7,10 @@ description: Select, adapt and review professional SVG icon sets for websites an
 
 Build a recognisable icon system that suits the client's brand and reads clearly at the size it will appear. A heavier stroke cannot repair weak geometry or an ambiguous metaphor.
 
+## Required prototype integration
+
+Astro Hub owns this skill. Invoke `/lhm-astro-hub:icon-design` on every homepage, alternate-version, revision and inner-page prototype run, including marketing `homepage-prototype`. Build a client-specific set from the real page concepts and brand tokens; reuse approved assets and extend missing concepts. Deliver SVG assets, a labelled comparison preview, licence notices and an icon register. Record the set and reuse decisions in the local brand system and prototype handback. Custom sets may include upstream, adapted and original artwork; identify each accurately. Do not redraw an approved icon merely to make a revision appear new.
+
 ## Choose the approach
 
 Read the existing project/design context and inspect the actual headings, card layout and icon sizes. Preserve the current site and established brand. Use the verified output destination; for an existing website, keep its established asset structure rather than creating a duplicate site.

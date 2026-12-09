@@ -11,7 +11,7 @@ Routing you to start now — read `${CLAUDE_PLUGIN_ROOT}/agents/start.md` and fo
 
 ## Skill Catalog
 
-`icon-design` — Select and adapt consistent professional SVG icons, with clinical sources, licence records and visual comparison sheets.
+`lhm-astro-hub:icon-design` — Required during every website prototype run: build or extend a client-specific SVG icon set with licence records and visual comparison sheets.
 
 `playbook-strategy-session` — Prepare and coach theme-led client strategy calls for campaign playbooks.
 

@@ -52,6 +52,14 @@ Rules for the table:
 - **Check contrast and tap targets** against the skill's own UX guidance before adopting a palette. Reject a combination that fails.
 - **Never ship placeholder claims.** The prototype uses real copy from the sitemap and client records, not lorem ipsum, and not invented numbers.
 
+## Step 2a: Build the client icon set (required every run)
+
+Invoke `/lhm-astro-hub:icon-design` and read `${CLAUDE_PLUGIN_ROOT}/skills/icon-design/SKILL.md` before building any prototype, including alternate versions and revisions. Map the actual page headings, audience, service and condition concepts to a coherent client-specific set using the established brand tokens. Create original or adapted icons where the concepts need them; label upstream, adapted and original artwork accurately.
+
+Deliver local SVG assets, a labelled comparison preview and an icon register (concept, filename, family/weight, source revision, licence, adaptation notes and decision) in the verified prototype asset structure. Reuse approved icons on later runs and extend the set for missing concepts rather than replacing it. Even when no new icons are needed, invoke the skill, review coverage and record reuse. Avoid adding decorative icons where they do not help the design.
+
+Integrate the selected set into the prototype and inspect it at actual card sizes on desktop and phone. Keep licence notices with the deliverable. Record the icon system and asset/register/preview paths in `brain/Brand.md` locally with the other design decisions; the existing approval rules still govern publishing.
+
 ## Step 3: Build the plain HTML prototype
 
 Create the prototype in the client working folder (or the client repo's working area), one folder per page:
@@ -136,7 +144,7 @@ Then base styles, layout helpers (`.container`, `.wide`, `.section`, `.section--
 - **Accessible.** Visible focus states, sufficient contrast, labelled controls, `alt` text, `prefers-reduced-motion` respected, semantic headings.
 - **JavaScript is allowed** in `assets/js/main.js` for menus, scroll effects and similar interactions.
 - **FAQ sections use `<details>` and `<summary>`**, not JS-driven accordions.
-- **Prefer CSS pseudo-elements for decorative icons** (for example an arrow via `::after`) over inline SVG markup.
+- **Use the client SVG set produced by `icon-design`** for content icons, with explicit dimensions and accessible treatment. CSS pseudo-elements may handle simple decorative arrows; do not substitute improvised CSS drawings for the icon set.
 - **Class names are descriptive and stable.** The Astro build reuses the prototype's CSS and class names, so choose clear names (`.hero-section`, `.card-grid`) and do not rename them after approval.
 - **Multi-version navigator.** When there are several versions, add a floating `<nav class="version-nav">` before `</body>`, with its styling in `style.css` and an `aria-current="page"` on the current pill. Never style it with a `style` attribute.
 
@@ -164,6 +172,7 @@ Write the style guide into the client repo's `brain/Brand.md`, keeping its front
 - **Components** — buttons, cards, forms, navigation, FAQ, with the class names used in the prototype.
 - **Do and don't** — including the AHPRA rejections and the anti-patterns UI UX Pro Max listed.
 - **Component library and page recipes** — title the note "Brand Design System". List every prototype block (hero, page hero, cards, team profile, FAQ, CTA...) with its class names and a short purpose, and the section order for each page type. `astro-build` turns each into an Astro component and a `brain/components/` doc; see [Brand Design System and component library](${CLAUDE_PLUGIN_ROOT}/references/design-system-components.md).
+- **Icon system** — the client SVG set, family/weight, usage and sizing rules, original/adapted/upstream labels, licence notices, and paths to the icon register and comparison preview.
 - **Design-system decisions** — the adopt, override and reject table from Step 2.
 
 Set `updated` to today's date and fill `sources` with where this came from: the UI UX Pro Max run (with the query used), the prototype path, and any client brand material. A `Brand.md` with no `> gap:` lines is treated as "brand written" by the stage detector, so do not leave a placeholder behind, and do not remove a gap that you have not filled.

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Icon Design"
-  short_description: "Select and refine consistent professional SVG icons"
-  default_prompt: "Use $icon-design to select and preview a coherent icon set for this website."

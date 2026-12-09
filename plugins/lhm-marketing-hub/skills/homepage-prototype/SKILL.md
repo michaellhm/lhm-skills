@@ -18,7 +18,7 @@ Keep the chosen layout's structure and replace every word, colour and photo with
 
 ## Icon assets
 
-When icons are part of the concept, use the sibling `icon-design` skill at `../icon-design/SKILL.md` for source selection, licensed SVG assets and visual comparison. Prefer a coherent professional family, review actual card sizes and avoid improvised stick-figure drawings or blanket stroke increases as a quality fix.
+On every prototype run, invoke `/lhm-astro-hub:icon-design` before building the page to create or extend a client-specific icon set. Load that skill from Astro Hub; do not resolve it as a marketing sibling. Deliver the SVG assets, labelled comparison preview and icon register, then integrate the set into the prototype. Reuse approved icons and extend only for missing concepts. Use its source selection, licensed SVG assets and visual comparison workflow. Prefer a coherent professional family, review actual card sizes and avoid improvised stick-figure drawings or blanket stroke increases as a quality fix.
 
 ## The process
 
