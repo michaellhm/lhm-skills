@@ -10,10 +10,11 @@ spec.loader.exec_module(sheet)
 class IconSheetTest(unittest.TestCase):
     def test_all_bundled_assets_render_with_notices(self):
         result = sheet.render(None, '#003899', '#EBF3FA')
-        self.assertEqual(result.count('<article>'), 24)
-        self.assertEqual(result.count('<svg '), 72)
+        self.assertEqual(result.count('<article>'), 29)
+        self.assertEqual(result.count('<svg '), 87)
         self.assertIn('Creative Commons Legal Code', result)
         self.assertIn('ISC License', result)
+        self.assertIn('Font Awesome Free', result)
         self.assertIn('Copyright (c) 2023 Phosphor Icons', result)
         self.assertNotIn('src="http', result)
 

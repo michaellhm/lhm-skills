@@ -1,4 +1,4 @@
 interface:
   display_name: "Icon Design"
-  short_description: "Select and refine consistent professional SVG icons"
-  default_prompt: "Use /lhm-astro-hub:icon-design to build and preview a client-specific SVG icon set for this prototype, with an icon register and licence notices."
+  short_description: "Research brand-fit families and create matching icons"
+  default_prompt: "Use /lhm-astro-hub:icon-design to research brand-fit icon families, prefer solid human silhouettes, select and document one family, then create matching missing icons and preview the complete set with source/licence records."

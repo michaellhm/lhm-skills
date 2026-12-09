@@ -65,6 +65,7 @@ def svg_for_sheet(root, prefix):
         for name in ['fill', 'stroke']:
             if node.get(name, '').lower() in {'black', '#000', '#000000'}:
                 node.set(name, 'currentColor')
+    root.set('fill', root.get('fill', 'currentColor'))
     root.set('aria-hidden', 'true')
     root.set('focusable', 'false')
     return ET.tostring(root, encoding='unicode')
