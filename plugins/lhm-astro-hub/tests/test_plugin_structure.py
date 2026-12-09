@@ -16,7 +16,7 @@ PLUGIN_NAME = "lhm-astro-hub"
 FORBIDDEN = ["lhm-marketing-hub", "lhm-wordpress-hub", "lhm-project-hub", "lhm-client-updates-hub"]
 
 REQUIRED_MENTIONS: dict = {
-    "skills/astro-prototype/SKILL.md": ["ui-ux-pro-max", "brain/Brand.md", "lhm-prototype", "check_no_inline.py"],
+    "skills/astro-prototype/SKILL.md": ["ui-ux-pro-max", "brain/Brand.md", "lhm-prototype", "check_no_inline.py", "references/clinic-layout-v2.md", "Step 1a", "Single-location clinic homepage"],
     "skills/astro-build/SKILL.md": ["site/", "astro-build-standard.md", "astro-form"],
     "skills/astro-form/SKILL.md": ["GoHighLevel", "D1", "Turnstile"],
     "skills/astro-form/references/gohighlevel.md": ["GHL_WEBHOOK_URL", "never commit"],
