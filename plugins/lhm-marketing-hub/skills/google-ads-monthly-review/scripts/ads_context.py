@@ -140,7 +140,7 @@ def load_refreshed_evidence(client, vault=REFRESHED_VAULT, status_path=REFRESH_S
         receipt = {'source': 'lhm-knowledge:', 'knowledge_root': str(root),
                    'refreshed_at': refreshed, 'max_age_seconds': 900,
                    'canonical_files': paths, 'history': 'Recent Ads records; latest task close-outs first',
-                   'limitations': 'Bounded snapshot. Missing history is not proof no changes occurred. ' 
+                   'limitations': 'Bounded snapshot. Missing history is not proof no changes occurred. '
                                   'Task snapshots do not update automatically after launch.'}
         body = json.dumps(receipt, sort_keys=True)
         evidence.append({'path': 'host:obsidian-source-coverage',
