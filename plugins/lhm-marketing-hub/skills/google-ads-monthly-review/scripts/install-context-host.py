@@ -18,7 +18,7 @@ def patched_dispatcher(original, module):
         raise ValueError('Scheduled Ads predecessor changed; reconcile before installation')
     start, end = original.index(START), original.index(END) + len(END)
     old = original[start:end]
-    if len(old.splitlines()) != 7 or 'history_spec' not in old:
+    if len(old.splitlines()) != 6 or 'history_spec' not in old:
         raise ValueError('Unexpected scheduled Ads integration; refusing broad replacement')
     new = ("            import importlib.util\n"
            "            context_spec = importlib.util.spec_from_file_location('ads_context', " + repr(str(module)) + ")\n"

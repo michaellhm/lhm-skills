@@ -91,7 +91,7 @@ class ContextTests(unittest.TestCase):
         original = "VAULT = 'legacy'\nif profile == 'google_ads_readonly':\n" + installer.START + "\n" + "\n".join([
             '            import importlib.util', '            history_spec = something',
             '            history_module = something', '            history_spec.loader.exec_module(history_module)',
-            '            # prior history', installer.END]) + "\nelse:\n    deliver(VAULT)\n"
+            installer.END]) + "\nelse:\n    deliver(VAULT)\n"
         updated = installer.patched_dispatcher(original, Path('/immutable/ads_context.py'))
         self.assertIn("VAULT = 'legacy'", updated)
         self.assertIn('deliver(VAULT)', updated)
