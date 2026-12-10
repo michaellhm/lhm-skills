@@ -39,6 +39,8 @@ Read `${CLAUDE_PLUGIN_ROOT}/references/google-ads-zone-action-library.md` before
 
 Use the canonical Obsidian context envelope supplied by Hermes. It must cover objectives, conversion definitions, service area, budget/targets, campaign strategy, open issues, prior decisions and commitments, Drive destination and any existing BasicOps task. Do not create blank local context files. Report precise gaps.
 
+Read `references/learning-commentary.md`. Add the short **What we learned since last review** recap immediately after Highlights in the report and after Performance summary in the BasicOps Discussion. Explain the previous change, expected outcome, what worked, what did not, what remains unclear and how that informs this review. A detailed table alone is not the recap.
+
 ### Step 2: Data access and comparison
 
 **Option A: Google Ads MCP (Preferred)**
@@ -245,6 +247,9 @@ Measurement confidence: [High/Medium/Low] — [one-line reason]
 ### Highlights
 - [Evidence-backed result or change, with the comparison period]
 - [Main issue or opportunity, preserving measurement uncertainty]
+
+### What we learned since last review
+[60–120 words: what we changed and expected; what worked; what did not; not applied/too early/cannot assess; implication for this review. Detailed evidence follows later.]
 
 ### Start here
 [First concrete action or exact approval needed]
