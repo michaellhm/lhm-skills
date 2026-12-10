@@ -1,0 +1,10 @@
+[Unit]
+Description=Check one-off Ads follow-ups every minute
+[Timer]
+OnBootSec=45
+OnUnitActiveSec=60
+AccuracySec=1
+Persistent=true
+Unit=lhm-ads-followups-tick.service
+[Install]
+WantedBy=timers.target

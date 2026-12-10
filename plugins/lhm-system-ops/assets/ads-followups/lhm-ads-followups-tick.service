@@ -1,0 +1,17 @@
+[Unit]
+Description=Run due Hermes Ads follow-ups and reconcile email receipts
+After=docker.service
+Requires=docker.service
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/bin/python3 -B /usr/local/libexec/lhm-ads-followups/host.py tick
+TimeoutStartSec=240
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/lib/lhm-ads-followups /home/hermes/.hermes/profiles/lhm_brain/dispatch/claude/incoming
+PrivateTmp=true
+PrivateDevices=true
+RestrictAddressFamilies=AF_UNIX

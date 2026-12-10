@@ -1,0 +1,24 @@
+[Unit]
+Description=Task-bound Claude to Hermes Ads follow-up broker
+After=docker.service
+Requires=docker.service
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/bin/python3 -B /usr/local/libexec/lhm-ads-followups/host.py serve
+Restart=on-failure
+RestartSec=5
+StateDirectory=lhm-ads-followups
+StateDirectoryMode=0700
+RuntimeDirectory=lhm-ads-followups
+RuntimeDirectoryMode=0755
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/lib/lhm-ads-followups /run/lhm-ads-followups
+PrivateTmp=true
+PrivateDevices=true
+RestrictAddressFamilies=AF_UNIX
+[Install]
+WantedBy=multi-user.target
