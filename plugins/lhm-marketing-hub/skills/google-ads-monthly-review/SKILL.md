@@ -37,6 +37,8 @@ Read `${CLAUDE_PLUGIN_ROOT}/references/google-ads-zone-action-library.md` before
 
 ### Step 1: Load canonical context
 
+Read `references/obsidian-inputs.md` for the scheduled Hermes source contract. Scheduled reviews must use the same fresh shared-Drive cache as TED’s Claude tasks, including `Goals.md` and recent Ads task close-outs. Require the source/freshness coverage receipt; stop on stale or missing required context rather than falling back to the legacy vault.
+
 Use the canonical Obsidian context envelope supplied by Hermes. It must cover objectives, conversion definitions, service area, budget/targets, campaign strategy, open issues, prior decisions and commitments, Drive destination and any existing BasicOps task. Do not create blank local context files. Report precise gaps.
 
 ### Step 2: Data access and comparison
