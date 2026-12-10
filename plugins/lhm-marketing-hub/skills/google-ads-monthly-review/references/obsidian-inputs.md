@@ -9,7 +9,7 @@ and other existing consumers; this patch does not merge trees or alter sync sett
 The host adapter `scripts/ads_context.py` reads under the refresh service's shared lock, requires a
 successful `lhm-knowledge:` refresh within 15 minutes, and supplies the registered profile, Current
 Projects and Ads service files plus required `Goals.md` and the canonical overview when present.
-Missing or oversized required records fail before an analyst starts. Workers receive bounded,
+Missing registered records fail before an analyst starts. Canonical sources up to 512KB use TED-style bounded head/tail extracts, with omissions disclosed. An absent additional Goals.md (for example LHM’s internal account) is a named evidence gap, never a fabricated file or inferred goal. Workers receive bounded,
 SHA-256-labelled snapshots rather than filesystem or sync credentials.
 
 Collect up to ten recent Ads-related records from `project-management/` and `Task Close-outs/`,

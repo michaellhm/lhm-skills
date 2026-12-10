@@ -8,7 +8,7 @@ import shutil
 import sys
 import time
 
-EXPECTED = '19cc05bb8a9cdc50a4c806f8b3c703fc6ae50a4eab296ddd968cdb341a8b98f1'
+EXPECTED = '420f77182ee434bf1aa4b4a5525b92106d2b1732666acc59871b555d7eea215d'
 START = "            prompt['evidence_pack'] = load_google_ads_evidence(client)"
 END = "            prompt['evidence_pack'].extend(history_module.recent_change_evidence(VAULT, client))"
 
@@ -39,7 +39,12 @@ def install(release, commit):
     original = dispatcher.read_bytes()
     if hashlib.sha256(original).hexdigest() != EXPECTED:
         raise ValueError('Dispatcher hash changed; inspect rather than overwrite')
-    updated = patched_dispatcher(original.decode(), module)
+    # Upgrade the first scoped adapter without touching any other dispatcher code.
+    prior = '/opt/lhm-plugin-releases/ads-context-1ff7232b38555f9d89043eab550e6bb6bbfa51ec/plugins/lhm-marketing-hub/skills/google-ads-monthly-review/scripts/ads_context.py'
+    if original.decode().count(prior) != 1:
+        raise ValueError('Prior scoped adapter changed; inspect before installation')
+    updated = original.decode().replace(prior, str(module), 1)
+    compile(updated, str(dispatcher), 'exec')
     backup = Path('/var/lib/lhm-task-router') / ('ads-context-backup-' + commit[:12])
     backup.mkdir(mode=0o700)  # Existing backup means stop; never overwrite rollback evidence.
     shutil.copy2(dispatcher, backup / dispatcher.name)

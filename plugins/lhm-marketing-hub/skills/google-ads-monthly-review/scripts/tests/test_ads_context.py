@@ -61,9 +61,24 @@ class ContextTests(unittest.TestCase):
         with self.lock.open('rb') as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
             with self.assertRaisesRegex(ValueError, 'in progress'): self.pack()
-    def test_goals_missing_is_an_explicit_failure(self):
+    def test_unregistered_goals_missing_is_an_explicit_gap(self):
         (self.home / 'Goals.md').unlink()
-        with self.assertRaisesRegex(ValueError, 'Goals.md'): self.pack()
+        pack = self.pack()
+        receipt = json.loads(pack[-1]['content'])
+        self.assertEqual(receipt['missing_context'], ['20 Clients/Example/Goals.md'])
+        self.assertNotIn('20 Clients/Example/Goals.md', receipt['canonical_files'])
+    def test_explicitly_registered_missing_record_stops(self):
+        (self.home / 'Current Projects.md').unlink()
+        with self.assertRaisesRegex(ValueError, 'Current Projects.md'): self.pack()
+    def test_large_canonical_record_matches_ted_bounded_snapshot(self):
+        p = self.home / 'Current Projects.md'
+        p.write_text('# Context\n' + 'x' * 50000 + '\n## Latest decision\nNew budget verified')
+        pack = self.pack()
+        row = next(r for r in pack if r['path'].endswith('/Current Projects.md'))
+        self.assertIn('New budget verified', row['content'])
+        self.assertIn('Bounded extract', row['content'])
+        self.assertLess(len(row['content'].encode()), 32000)
+        self.assertIn(row['path'], json.loads(pack[-1]['content'])['excerpted'])
     def test_cross_client_and_linked_inputs_rejected(self):
         self.client['evidence_files'].append('20 Clients/Other/Goals.md')
         with self.assertRaises(ValueError): self.pack()

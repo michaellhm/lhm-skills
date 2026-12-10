@@ -121,27 +121,38 @@ def load_refreshed_evidence(client, vault=REFRESHED_VAULT, status_path=REFRESH_S
         overview = prefix / (prefix.name + '.md')
         if confined(root, overview, prefix).is_file() and overview.as_posix() not in paths:
             paths.append(overview.as_posix())
-        evidence, used = [], 0
+        evidence, used, missing, excerpted = [], 0, [], []
         for relative in paths:
             path = confined(root, relative, prefix)
             if path.suffix != '.md' or not path.is_file():
+                if str(relative) not in client['evidence_files'] and path.name == 'Goals.md':
+                    missing.append(str(relative))
+                    continue  # Some internal accounts have no separate goals record; disclose, never invent.
                 raise ValueError('Required shared Obsidian record missing: ' + str(relative))
-            if path.stat().st_size > 40000:
-                raise ValueError('Required shared Obsidian record exceeds 40KB: ' + str(relative))
+            if path.stat().st_size > 512000:
+                raise ValueError('Required shared Obsidian record exceeds bounded source limit: ' + str(relative))
             data = path.read_bytes()
-            used += len(data)
+            content = data.decode('utf-8')
+            if len(data) > 32000:
+                content = (data[:8000].decode('utf-8', errors='ignore') +
+                           '\n[Bounded extract: middle omitted; not evidence of no work.]\n' +
+                           data[-23000:].decode('utf-8', errors='ignore'))
+                excerpted.append(str(relative))
+            used += len(content.encode('utf-8'))
             if used > 120000:
                 raise ValueError('Canonical shared Obsidian pack exceeds 120KB')
             evidence.append({'path': str(relative), 'sha256': hashlib.sha256(data).hexdigest(),
-                             'content': data.decode('utf-8')})
+                             'content': content})
         history_client = {**client, 'evidence_files': paths}
         evidence.extend(recent_change_evidence(root, history_client,
                         now=datetime.fromtimestamp(observed, timezone.utc)))
         receipt = {'source': 'lhm-knowledge:', 'knowledge_root': str(root),
                    'refreshed_at': refreshed, 'max_age_seconds': 900,
-                   'canonical_files': paths, 'history': 'Recent Ads records; latest task close-outs first',
+                   'canonical_files': [p for p in paths if p not in missing],
+                   'missing_context': missing, 'excerpted': excerpted, 'history': 'Recent Ads records; latest task close-outs first',
                    'limitations': 'Bounded snapshot. Missing history is not proof no changes occurred. '
-                                  'Task snapshots do not update automatically after launch.'}
+                                  'Task snapshots do not update automatically after launch. Missing goals must be '
+                                  'reported as an evidence gap, not assumed from outdated records.'}
         body = json.dumps(receipt, sort_keys=True)
         evidence.append({'path': 'host:obsidian-source-coverage',
                          'sha256': hashlib.sha256(body.encode()).hexdigest(), 'content': body})
