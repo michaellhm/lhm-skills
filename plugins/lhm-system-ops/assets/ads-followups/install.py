@@ -44,11 +44,38 @@ def atomic_existing(path, content):
     shutil.copystat(path,tmp);s=path.stat();os.chown(tmp,s.st_uid,s.st_gid);os.replace(tmp,path)
 
 
+def upgrade_empty_install(source, commit):
+    dispatcher=Path('/usr/local/libexec/lhm-claude-dispatcher')
+    link=Path('/usr/local/libexec/lhm-ads-followups')
+    if hashlib.sha256(dispatcher.read_bytes()).hexdigest()!='0db4ecf3286e8ba26e91fbcaf3346c473ef76438f9f3d99937884f7872ee6ec6':
+        raise ValueError('Installed dispatcher changed; inspect before upgrade')
+    if list(Path('/var/lib/lhm-ads-followups').glob('ads-followup-*.json')):
+        raise ValueError('Nonempty follow-up state requires explicit migration review')
+    old=link.resolve();backup=Path('/var/lib/lhm-ads-followup-install')/commit
+    backup.mkdir(mode=0o700)
+    (backup/'previous-source.txt').write_text(str(old)+'\n')
+    subprocess.run(['systemctl','stop','lhm-ads-followups-tick.timer','lhm-ads-followups-tick.service','lhm-ads-followups.service'],check=True)
+    try:
+        temporary=link.with_name(link.name+'.upgrade');temporary.symlink_to(source,target_is_directory=True);os.replace(temporary,link)
+        subprocess.run(['systemctl','start','lhm-ads-followups.service','lhm-ads-followups-tick.timer'],check=True)
+        subprocess.run(['systemctl','is-active','--quiet','lhm-ads-followups.service','lhm-ads-followups-tick.timer'],check=True)
+        receipt={'source_commit':commit,'source':str(source),'previous_source':str(old),'schedule_count':0,'email_sent':False,
+                 'backup':str(backup),'dispatcher_sha256':hashlib.sha256(dispatcher.read_bytes()).hexdigest(),
+                 'source_hashes':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in source.iterdir() if p.is_file()}}
+        (backup/'installation-receipt.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(receipt))
+    except BaseException:
+        temporary=link.with_name(link.name+'.rollback');temporary.symlink_to(old,target_is_directory=True);os.replace(temporary,link)
+        subprocess.run(['systemctl','start','lhm-ads-followups.service','lhm-ads-followups-tick.timer'],capture_output=True)
+        raise
+
+
 def install(release, commit):
     if os.geteuid()!=0 or len(commit)!=40 or any(c not in '0123456789abcdef' for c in commit):
         raise ValueError('Root and a verified full source commit required')
     source=release/'plugins/lhm-system-ops/assets/ads-followups'
     for p in source.glob('*.py'):compile(p.read_text(),str(p),'exec')
+    if Path('/usr/local/libexec/lhm-ads-followups').is_symlink():
+        return upgrade_empty_install(source,commit)
     dispatcher=Path('/usr/local/libexec/lhm-claude-dispatcher')
     instructions=Path('/home/claudeworker/.claude/CLAUDE.md')
     if hashlib.sha256(dispatcher.read_bytes()).hexdigest()!=DISPATCH_SHA:raise ValueError('Dispatcher predecessor changed')

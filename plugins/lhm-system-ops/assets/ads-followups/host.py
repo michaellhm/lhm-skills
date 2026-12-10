@@ -23,6 +23,7 @@ BRAIN = Path('/home/hermes/.hermes/profiles/lhm_brain')
 WORK = Path('/var/lib/lhm-task-router')
 QUEUE = BRAIN / 'dispatch/claude'
 REGISTRY = BRAIN / 'config/google-ads-clients.json'
+PROJECTS = Path('/home/claudeworker/.claude/projects')
 OPS = {'get_followup_context', 'preview_ads_followup', 'schedule_ads_followup',
        'list_ads_followups', 'cancel_ads_followup'}
 REQUEST = re.compile(r'ted-route-[1-9][0-9]*-dm[1-9][0-9]*')
@@ -40,9 +41,10 @@ def bound(request_id, session):
     if not REQUEST.fullmatch(request_id) or not UUID.fullmatch(session):
         raise ValueError('Exact task/session binding required')
     run = WORK / request_id
-    source = run / 'request.json'
-    if source.stat().st_uid != 0 or source.stat().st_mode & 0o022:
-        raise ValueError('Root-admitted request required')
+    # Provider workspaces are worker-owned. Verify the protected Hermes intake ledger instead.
+    source = BRAIN / 'dispatch/task-router/processed' / (request_id + '.json')
+    if source.stat().st_uid not in {0, 10000} or source.stat().st_mode & 0o022:
+        raise ValueError('Protected Hermes-admitted request required')
     request = json.loads(read(source))
     receipt = json.loads(read(run / 'receipt.json'))
     if request.get('provider') != 'claude' or request.get('request_id') != request_id or receipt.get('thread_id') != session:
@@ -59,7 +61,7 @@ def bound(request_id, session):
     binding = {'request_id': request_id, 'session_id': session, 'client_id': request['client_id'],
                'client_name': client['name'], 'customer_id': client['customer_id'],
                'manager_id': client['manager_id'], 'task_id': request['task_id'], 'task_url': task_url}
-    matches = list(Path('/home/claudeworker/.claude/projects').glob('*/' + session + '.jsonl'))
+    matches = list(PROJECTS.glob('*/' + session + '.jsonl'))
     if len(matches) != 1:
         raise ValueError('Exactly one saved native conversation required')
     transcript = matches[0]

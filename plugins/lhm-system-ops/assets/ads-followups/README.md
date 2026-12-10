@@ -36,7 +36,7 @@ Anthropic-cloud session or an environment whose name merely resembles the VPS.
 ## Engineering and authority boundary
 
 - The MCP facade holds no credentials. It reuses the existing close-out helper to discover the
-  task and native session UUID; a root broker independently checks the immutable root-admitted
+  task and native session UUID; a root broker independently checks the protected Hermes-admitted intake
   request, worker receipt, registered client/account and saved native conversation.
 - Only uid 10002 can connect. Workers already share that UID; like LHMCloseout, this is not a new
   kernel isolation boundary between workers. No arbitrary task, account, path, command, recipient,

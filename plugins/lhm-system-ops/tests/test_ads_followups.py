@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import sys
@@ -133,6 +134,31 @@ class FollowupTests(unittest.TestCase):
         self.assertNotIn('update_task',names)
         value=mcp.dispatch({'method':'tools/call','params':{'name':'execute_command','arguments':{}}})
         self.assertTrue(value['isError'])
+    def test_binding_uses_protected_intake_not_worker_owned_request(self):
+        base=Path(self.tmp.name);brain=base/'brain';work=base/'work';projects=base/'projects'
+        intake=brain/'dispatch/task-router/processed'/(BIND['request_id']+'.json')
+        intake.parent.mkdir(parents=True)
+        request={**BIND,'provider':'claude','reviewer_id':36398,'client':{'vault_prefix':'20 Clients/Example/'}}
+        intake.write_text(json.dumps(request));intake.chmod(0o644)
+        run=work/BIND['request_id'];run.mkdir(parents=True)
+        (run/'request.json').write_text('{}')  # Deliberately not the authoritative source.
+        (run/'receipt.json').write_text(json.dumps({'thread_id':BIND['session_id']}))
+        native=projects/'task'/(BIND['session_id']+'.jsonl');native.parent.mkdir(parents=True)
+        native.write_text(json.dumps(human())+'\n')
+        registry=base/'registry.json';registry.write_text(json.dumps({'clients':{'example':{
+            'name':'Example','customer_id':BIND['customer_id'],'manager_id':BIND['manager_id'],'evidence_prefix':'20 Clients/Example/'}}}))
+        original_stat=Path.stat
+        def trusted_stat(path,*args,**kwargs):
+            result=original_stat(path,*args,**kwargs)
+            if path==intake:
+                values=list(result);values[4]=10000;return os.stat_result(values)
+            return result
+        with patch.object(host,'BRAIN',brain),patch.object(host,'WORK',work),patch.object(host,'REGISTRY',registry),patch.object(host,'PROJECTS',projects),patch.object(Path,'stat',trusted_stat):
+            binding,messages=host.bound(BIND['request_id'],BIND['session_id'])
+            self.assertEqual(binding['customer_id'],BIND['customer_id']);self.assertEqual(messages[0]['uuid'],'human-1')
+            intake.chmod(0o666)
+            with self.assertRaisesRegex(ValueError,'Protected Hermes'):host.bound(BIND['request_id'],BIND['session_id'])
+
     def test_account_binding_change_blocks_launch(self):
         p=Path(self.tmp.name)/'registry.json';p.write_text(json.dumps({'clients':{'example':{'customer_id':'other','manager_id':BIND['manager_id']}}}))
         with patch.object(host,'REGISTRY',p),self.assertRaises(ValueError):host.Adapter().enqueue(core.request_for(self.job()),BIND)
