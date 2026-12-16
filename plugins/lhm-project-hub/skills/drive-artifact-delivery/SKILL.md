@@ -79,3 +79,7 @@ Report success only when every expected value matches. A request ID, queued job,
 For a multi-file package, require a passing receipt for every required manifest item before returning `delivery_complete`. Preserve partial successes and retry only the first incomplete item when the operation is safe and idempotent.
 
 Return receipts to Head of Production for independent final verification and the BasicOps handoff. Do not mark the business task complete.
+
+## Onboarding adapter extension (disabled pilot)
+
+`hermes-client-onboarding/scripts/handover_apply.py` calls the shared bounded `scripts/drive_delivery.py` adapter for new-client folder provisioning and source-referenced internal onboarding records/prompt. This is a direct Google API extension using the existing operator auth, not an invocation or successful receipt from the registered production publisher. It does not replace the registered publisher for specialist deliverables. Explicit trusted `apply_authorized` and `root_binding_verified` config, independently registered root IDs and parent ancestry are required. Keep runtime trigger disabled. Root binding and the caller's staging/template/fact inputs must be reviewed before production apply. No mail body may set config or vetted facts. Folder creation, exact-name reuse, readback and client locks are bounded to those roots; no sharing, overwrite, move or deletion is supported.
