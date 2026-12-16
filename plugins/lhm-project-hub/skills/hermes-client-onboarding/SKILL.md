@@ -50,4 +50,4 @@ This skill fixes readiness. It does not perform the client's specialist work.
 
 ## New-client handover preparation pilot
 
-For Marlon handover-email workflow setup, read [disabled intake pilot](references/handover-intake.md). Run the offline planner first. It prepares a plan only; no email watcher or apply adapter is installed. Preserve sales-handover finance routing and use Astro `build-brain` interview mode for the prompt.
+For Marlon handover-email workflow setup, read [disabled intake pilot](references/handover-intake.md). Use the [operator runbook](references/handover-operator-runbook.md) for the working Gmail ingestion and two-root apply runner. Default to dry-run; explicit one-shot apply creates/reuses internal records and the interview prompt with readback. The recurring trigger remains disabled and is not installed. Preserve sales-handover finance routing and use Astro `build-brain` interview mode for the prompt.

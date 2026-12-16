@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "marlon-new-client-handover",
+  "enabled": false,
+  "cadence": null,
+  "timezone": "Australia/Melbourne",
+  "mode": "dry-run",
+  "sender": "marlon@enzango.com",
+  "query": "from:marlon@enzango.com",
+  "state_directory": null,
+  "registry_file": null,
+  "apply_config_file": null,
+  "activation_approval": null,
+  "codex_project_creation": "manual",
+  "codex_chat_dispatch": "pending_verified_project_and_supported_connector"
+}

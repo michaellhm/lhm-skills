@@ -413,4 +413,4 @@ Monday coordination uses a separate receipt-gated board reconciliation after the
 | --- | --- |
 | `website-project-loop` | Read-only evidence snapshot, report dependency gate and one verified weekly summary per mapped project overview. |
 
-Hermes client onboarding includes an offline Marlon handover planner and disabled intake contract; production ingestion and apply adapters require verified runtime integration.
+Hermes client onboarding includes authenticated Marlon handover ingestion, a dry-run/one-shot runner, shared bounded Drive folder provisioning, canonical knowledge/prompt creation with readback and restart handling. The recurring trigger ships disabled; Codex project creation remains a manual handoff.
