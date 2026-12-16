@@ -60,3 +60,19 @@ Use these exact keys, replacing placeholder identifiers with verified operator v
 ```
 
 Allowed sourced fact keys: `website`, `contact_name`, `contact_email`, `phone`, `location`, `reported_services`, `reported_scope`. No credentials, private pricing, patient stories or arbitrary instructions. New identities require registry verification before any write; an ambiguous or unregistered email produces a visible identity gap. The runner does not grant specialist capabilities: use the normal capability preflight for subsequent client delivery.
+
+## Hermes host/container bridge
+
+On Hermes use `handover_hermes.py` as the root operator entry: Gmail executes under the existing codexworker identity, while Drive apply uses the existing container auth. No credential files are copied. Set `container_scripts_path` to the exact installed immutable release's onboarding scripts folder and `state_dir` to its container-visible durable state directory.
+
+```sh
+python3 handover_hermes.py --config /etc/lhm-onboarding/config.json --registry /etc/lhm-onboarding/clients.json --self-test
+python3 handover_hermes.py --config /etc/lhm-onboarding/config.json --registry /etc/lhm-onboarding/clients.json
+python3 handover_hermes.py --config /etc/lhm-onboarding/config.json --registry /etc/lhm-onboarding/clients.json --apply
+```
+
+Self-test is always read-only even if `--apply` is also supplied. `self_test.roots_verified: true` proves Drive transport/ancestry/parent names; returned `needs_identity` rows mean the mail route works but client registration remains pending. These incomplete business rows intentionally yield a nonzero exit status and must not be mistaken for a transport failure. Scheduled execution still requires separately approved activation settings.
+
+## Hermes installed command
+
+`lhm-onboarding --self-test` verifies host Gmail and container Drive access read-only. `lhm-onboarding` is dry-run; `lhm-onboarding --apply` performs one explicit run. The root-owned bridge uses the existing codexworker Gmail route and Hermes container Drive route, passing bounded JSON via stdin without copying credentials. Runtime config and registry stay in `/etc/lhm-onboarding/`; the immutable release is under `/opt/lhm-plugin-releases/onboarding/`. Trigger remains disabled; no scheduler is installed.
