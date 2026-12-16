@@ -47,3 +47,7 @@ Before Research or another specialist starts, require the JSON and check every c
 - Evidence mismatch after work: return to Production and Verifier.
 
 This skill fixes readiness. It does not perform the client's specialist work.
+
+## New-client handover preparation pilot
+
+For Marlon handover-email workflow setup, read [disabled intake pilot](references/handover-intake.md). Run the offline planner first. It prepares a plan only; no email watcher or apply adapter is installed. Preserve sales-handover finance routing and use Astro `build-brain` interview mode for the prompt.

@@ -1,10 +1,14 @@
 ---
 name: build-brain
-description: "Fill the client's brain notes from their Fathom calls, the approved prototype copy and the brand style guide, with every fact sourced and every unknown left as a gap. Use this when the user says 'build the brain', 'fill the brain', 'brain draft', 'populate brain notes', 'extract client info from calls', or when the prototype is approved and the client repo needs its knowledge notes written before page copy rounds begin."
+description: "Fill the client's brain notes from their Fathom calls, the approved prototype copy and the brand style guide, with every fact sourced and every unknown left as a gap. Use this when the user says 'website onboarding interview', 'prepare the Brain interview', 'coach the discovery call', 'build the brain', 'fill the brain', 'brain draft', 'populate brain notes', 'extract client info from calls', or when the prototype is approved and the client repo needs its knowledge notes written before page copy rounds begin."
 ---
 # Build Brain
 
 The brain is the client repo's `brain/` folder: what we know about the business, written once from real sources and then kept current by the content rounds. `Profile.md` is the hub the AI always reads first; it summarises everything and links to the detail notes, the condition topics in `topics/` and the call transcripts in `sources/`. This skill writes the first version. Everything in it must come from a source; what is not known stays a gap.
+
+## Interview preparation and live coaching
+
+For website onboarding or a Brain interview, read [interview mode](references/interview-mode.md) and prepare the prompt before running the extraction workflow below. This mode needs verified client context, not an approved prototype or an existing repo. It produces an internal sourced brief, not an approved Brain. General campaign/playbook interviews remain owned by `lhm-marketing-hub:playbook-strategy-session`.
 
 ## Before Starting
 

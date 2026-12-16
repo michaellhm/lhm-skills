@@ -10,6 +10,8 @@ For client-specific work, first read [Client knowledge and working-file routing]
 
 Detect the stage, report it, then hand to the right skill. The orchestration lives in `${CLAUDE_PLUGIN_ROOT}/agents/astro-lead.md`; this skill is the entry and the stage detector.
 
+For website onboarding/interview preparation, route directly to `build-brain` interview mode before stage detection; a repo or prototype is not required for preparation.
+
 ## Steps
 
 1. **Resolve the client and the repo.** Confirm the client name and the client repo path. Read the internal project file (`20 Clients/<client>/project-management/` and `Current Projects.md` in LHM Knowledge) and `brain/Project.md`.

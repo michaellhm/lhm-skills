@@ -79,3 +79,5 @@ Never advance past these without an explicit yes from the user in chat. Ask, wai
 - Australian English. No em or en dashes in customer copy.
 - Client delays move dependent dates day for day. Never compress QA or launch to recover client delay.
 - If a required skill is missing, return `route_unavailable` rather than improvising.
+
+Website onboarding interviews route to `build-brain` interview mode before repo/prototype prerequisites. General playbook interviews use Marketing Hub `playbook-strategy-session`.

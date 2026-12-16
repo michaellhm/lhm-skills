@@ -107,3 +107,5 @@ Monday coordination uses a separate receipt-gated board reconciliation after the
 `lhm-project-hub:client-onboarding` — Reviewed website handover, practice-side coordination and go-live expectations, Marlon-managed finance routing, campaign master, required UI UX Pro Max design system and prototype execution prompt.
 
 `lhm-wordpress-hub:post-launch-redirect-review` — Analyse post-launch GSC/GA4 and HTTP evidence, auto-fix uniquely evidenced exact redirects under site-bound release authority, ask Jaimee about uncertain matches, verify live and start daily monitoring after a24-hour pilot.
+
+Astro website discovery: `lhm-astro-hub:build-brain` — Website onboarding interview preparation, live coaching and sourced Brain handoff. General playbook strategy retains `playbook-strategy-session`.
