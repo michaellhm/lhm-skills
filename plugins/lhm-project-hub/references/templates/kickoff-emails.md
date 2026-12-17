@@ -1,7 +1,7 @@
 # Service Kickoff Email Templates
 
 One parameterised email per service. Parameters: `[Client]`, `[First name]`,
-`[milestone date]`. All route the client to KP as their contact.
+`[milestone date]`. Route to the verified coordinator (normally KP). Include an applicable specialist and partner only when evidenced/requested. Reuse completed discovery, sitemap and design work rather than promising to restart it. Only state “underway” when kickoff is verified. Keep tentative targets tentative; omit unsupported milestone dates. Use welcome-access-email.md for the internal handover and client introduction before kickoff.
 
 ## Website
 

@@ -46,15 +46,15 @@ Use `*Client Onboarding` (project ID `68921`). Find the client-level card and it
 
 The parent card must:
 
-- Be titled `[Client] — Client Onboarding`.
-- Be assigned to the owner of the immediate next gate while Kristalyn remains overall onboarding owner in Obsidian and the description.
+- Follow basicops-task-manager title and Description/Discussion rules for the client-level onboarding outcome.
+- Be assigned to the owner of the immediate next gate while Kristalyn remains overall onboarding owner in Obsidian and the governed metadata/Discussion.
 - Sit in the section matching the canonical Obsidian phase.
 - Contain one next action, one blocker or `none`, the Obsidian onboarding path and Google Drive client folder.
 
 Create or reuse exactly seven top-level subtasks:
 
 1. Michael handover and client introduction completed.
-2. Invoice and payment setup completed.
+2. Applicable payment/clearance check completed (invoicing N/A when confirmed outside LHM).
 3. Kristalyn welcome email and strategy call completed.
 4. Required access and assets confirmed.
 5. Tracking and configuration confirmed.
@@ -69,13 +69,13 @@ Use the first incomplete canonical phase:
 
 ### 1 — Payment & Billing
 
-Immediate owner: Josephine.
+Immediate owner: verified billing/clearance owner; Josephine for applicable direct-LHM billing, Kristalyn for partner coordination when LHM does no invoicing.
 
 Resolve whether this is a direct LHM or partner/Marlon sale from supplied sales evidence; ask one question if unclear. For a Marlon client, check whether he collected upfront. Explicit human confirmation of receipt can satisfy the payment check; record who confirmed and when without claiming bank verification. Do not send a duplicate invoice or collection request, force GoCardless, or leave Josephine blocking a paid deal.
 
-Work the applicable billing checks in Obsidian. GoCardless is conditional, not universal. Michael's handover/introduction check runs in parallel but is also required to leave Phase 1. Advance only when both top-level checks are verified, or an explicit Michael-approved exception is recorded.
+Work the applicable billing checks in Obsidian. GoCardless is conditional, not universal. Michael's handover/introduction check runs in parallel but is also required to leave Phase 1. When no LHM invoicing is required, mark invoice/collection setup N/A and obtain any outstanding payment/clearance confirmation through the partner, coordinated by Kristalyn unless explicitly assigned otherwise. Advance only when both top-level checks are verified, or an explicit Michael-approved exception is recorded.
 
-Kristalyn may work on her welcome and scheduling actions in parallel, but the parent card remains assigned to Josephine while billing is the immediate blocking gate.
+Kristalyn may coordinate welcome and scheduling in parallel. Keep the parent with the actual next owner. If LHM invoicing is N/A, do not leave Josephine assigned as a default blocker. Unknown partner payment remains an open confirmation, not an unpaid assertion or implicit clearance.
 
 ### 2 — Client Contact & Strategy
 
@@ -141,6 +141,14 @@ For each detailed Obsidian item:
 
 Prepare editable internal handover and client introduction/next-steps emails for review using `lhm-inbox-hub:email-drafts` where available. Use a writing block when supported, otherwise show the full draft. Keep edits exact; verify recipients, especially the actual partner and coordinator. An explicit send instruction authorises the approved latest text through a supported sending tool; verify SENT and recipients before completing the introduction check. Draft approval does not authorise unrelated emails or task changes. A review-first instruction freezes those mutations until separately approved.
 
+## Keep one current state
+
+Read existing source evidence before asking questions. Skip known answers and reuse completed interviews and preparation assets. Follow an explicit “use the sources” instruction by recording remaining gaps rather than restarting discovery. A missing Brain/repo/prototype is a production dependency, not evidence that the interview did not happen; link the verified existing draft without inventing completion or forcing a new duplicate.
+
+Apply ownership and billing corrections to current operational fields, actionable checklists, BasicOps assignments and unsent drafts together. Move superseded instructions to dated decision history; do not leave several competing “current” instructions. Verify the actual deliverable folder before linking, and reconcile moved folders without creating a replacement. Sharing and access changes require their own authority; a link alone does not prove access.
+
+Prepare the internal team handover first, with named owners and dot-point actions, then the client introduction. Use the [email templates](../../references/templates/welcome-access-email.md), actual coordinator/specialist/partner recipients, known availability and qualified timing. Do not introduce Josephine when billing is out of scope. Verify the sent email and recipients before completing only its corresponding gate.
+
 ## 5. Mirror only top-level operational state
 
 After a verified gate change:
@@ -149,7 +157,7 @@ After a verified gate change:
 2. Update the matching BasicOps top-level subtask.
 3. Move the parent card to the new section.
 4. Reassign the parent to the immediate next owner.
-5. Update the parent description with the new phase, next action and blocker.
+5. Update governed metadata and Discussion with phase, next action and blocker, following basicops-task-manager; keep working URLs in Description.
 
 If the BasicOps update fails, keep the canonical Obsidian state, record the pending reconciliation and tell Kristalyn.
 
@@ -166,3 +174,8 @@ If the BasicOps update fails, keep the canonical Obsidian state, record the pend
 ## Shared-board accountability
 
 Kristalyn owns Client Onboarding board accuracy and unresolved handoffs; the immediate assignee still owns the current action. During a weekly reconciliation, use the [Monday reconciliation contract](../weekly-web-project-brief/references/board-reconciliation.md). Require independent live onboarding coverage and verified evidence before stage changes. Summarise on the enduring onboarding overview, not every child task; verify all authorised writes.
+
+
+### Partner route precedence
+
+For Marlon-managed sales, finance remains with Marlon and LHM billing is N/A. Unknown receipt may be recorded and referred to Marlon, but must not become an LHM payment gate or a Josephine assignment. Start/resume Client Contact & Strategy with Kristalyn or the evidenced later phase. This partner exception overrides generic payment-check wording above; retain only applicable tasks and preserve omitted-gate reasons in Obsidian.

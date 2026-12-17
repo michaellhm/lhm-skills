@@ -9,7 +9,7 @@ Save as: `20 Clients/<Client>/project-management/Handover YYYY-MM-DD.md`
     retains (e.g. strategy, final review, major decisions).
 
     ## Package & Commercials
-    Package sold, monthly fee, add-ons, billing status. (Values from the
+    Package sold, one-off versus recurring fee, add-ons, direct/partner billing route, applicable owner and evidenced payment status. Mark LHM invoice/collection setup N/A when confirmed outside its remit; keep unknown payment unconfirmed. (Values from the
     sales call / GHL deal — cite team-roster.md canonical pricing.)
 
     ## Per-project blocks (repeat per active project)
@@ -29,6 +29,11 @@ Save as: `20 Clients/<Client>/project-management/Handover YYYY-MM-DD.md`
 
     ## Access & credentials
     By reference only: password-manager entry names, never actual secrets.
+
+    ## Current state and history
+    Keep one current set of owners, next actions and instructions. Apply operator corrections
+    to active records, BasicOps and drafts; retain superseded decisions in a dated log.
+    Link the actual current Brain/work folder, source coverage and unresolved gaps.
 
     ## First actions
     The first three concrete actions for the new owner, with dates.

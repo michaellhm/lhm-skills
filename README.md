@@ -226,7 +226,7 @@ plugins/lhm-project-hub/              # Agency process hub — sales handover th
     hermes-production-plan/             # Match an Obsidian SOP, plan and verify a BasicOps outcome; includes the Hermes PM dispatch source asset
     drive-artifact-delivery/             # Deliver approved production files to client Drive with exact create/readback evidence
     staff-weekly-flow/                  # Verified Monday brief, role-informed commitments, weekly-board cleanup and immediate follow-ups
-    sales-handover/                     # Sales handover with Marlon-managed finance routing
+    sales-handover/                     # Evidence-first sales handover, partner finance routing and reviewed emails
     client-onboarding/                  # Scope-aware onboarding, client coordination/timeline expectations, Marlon finance routing and reviewed website production
     website-kickoff/                    # New website build kickoff (WordPress or Astro) → handoff to WordPress hub
     existing-client-website-handover/   # Michael → Kristalyn website brief for an existing client
