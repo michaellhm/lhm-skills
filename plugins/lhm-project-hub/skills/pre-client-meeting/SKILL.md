@@ -57,17 +57,46 @@ Use only the workstreams relevant to this client: for example website delivery, 
 
 ## Build the speaking notes
 
-Group by the client's actual priorities, not by source system or staff board. Put the most material progress and decisions first. For each topic, use only the labels that add information:
+Group by the client's actual priorities, not by source system or staff board. Put the most material progress and decisions first. Use a topic heading, then bold labels on separate lines with a blank line before a flat bullet list. Group all related bullets under each label once; do not repeat “We've done” or “Next” on every bullet. Use only labels that add information:
 
-- **You sent us:** [Feedback, request or supplied input.]
-- **You approved:** [Established decision, where relevant.]
-- **We've done:** [Evidenced completed work.]
-- **We're working on:** [Work actually underway. Use “Next” for accepted but unstarted tasks.]
-- **Next:** [Immediate agreed or proposed work; distinguish a proposal when it is not committed.]
-- **We need from you:** [Specific delivery input.]
-- **Today:** [Decision to resolve in the meeting.]
-- **Win:** [Dated positive result.]
-- **Watch-out:** [Dated decline, uncertainty or material constraint.]
+- **Request:** Feedback, request or supplied input. A single short request may follow this label on the same line; multiple inputs use bullets below it.
+- **Already approved:** Established decisions; do not reopen approvals.
+- **We've done:** Evidenced completed work.
+- **We're working on:** Work actually underway. Use “Next” for accepted but unstarted tasks.
+- **We need from you:** Specific client delivery inputs.
+- **Next:** Immediate agreed or proposed work; distinguish proposals from commitments.
+- **Today:** Decisions to resolve in the meeting.
+- **Win:** Dated positive results.
+- **Watch-out:** Dated declines, uncertainties or material constraints.
+
+### Show who owns each action
+
+Start each task/action bullet with the verified person's name in bold: `- **Owner name:** Action.` Apply this to completed work, underway work, next actions, client inputs and meeting decisions. Discover names from current client records, task assignments and implementation evidence; never hard-code an example client's team. Use the host's familiar display names consistently (for example, Michael, Kristalyn or Jaimee Lee when those are the verified people).
+
+Distinguish execution, coordination, review and client input. For completed work, credit the evidenced responsible person; do not infer that an assignee executed it. For next work, identify the immediate action owner. Split a handoff into separate bullets when different people have different actions. Name a reviewer separately where useful. Shared ownership is appropriate only when the evidence supports a joint action. If ownership is missing or conflicting, write **Owner to confirm:** and record the precise evidence gap internally; do not invent an assignment or mutate BasicOps. Metrics and factual watch-outs do not need artificial owners unless they include an action.
+
+Example layout (replace placeholders with verified names and evidence):
+
+```markdown
+## Current website
+
+**Request:** Client corrections and follow-up.
+
+**We've done:**
+
+- **Verified delivery owner:** Corrected the supplied opening hours.
+- **Verified communication owner:** Sent the completion update.
+
+**We need from you:**
+
+- **Verified client contact:** Supply the remaining booking details.
+
+**Next:**
+
+- **Verified action owner:** Check form delivery.
+```
+
+Use this same grouped format and ownership detail in the initial chat notes, saved canonical agenda and final Google Doc. Formatting feedback alone does not signal that host feedback is finished or authorise sharing.
 
 Use Australian English, one idea per bullet and short sentences. Split multi-part feedback into separate bullets. No narrative scripts, tables, long nested lists or internal task IDs in the speaking section. Avoid mechanically using every label, repeating the same action under several labels or presenting an exhaustive backlog. Keep paused/low-priority work brief and include it only when a decision is useful. Do not revive cancelled tasks or turn client-owned operations into LHM commitments.
 
