@@ -1,6 +1,6 @@
 # Persistent website content state
 
-Keep the internal source of truth in the registered client work root (never in the client repo, `site/` or any public output). Use Markdown for human context and JSON for page state. The client-facing checklist is `brain/Project.md` in the client repo, rendered by `review_release.py` and grouped by `## Round <release id>`; do not edit it by hand. Voice and client preferences live in `brain/Content Rules.md`, not in the work root.
+Keep the internal source of truth in the registered client work root (never in the client repo, `site/` or any public output). Use Markdown for human context and JSON for page state. The client-facing checklist is `brain/Project.md` in the client repo, rendered by `review_release.mjs` and grouped by `## Round <release id>`; do not edit it by hand. Voice and client preferences live in `brain/Content Rules.md`, not in the work root.
 
 ## Files
 

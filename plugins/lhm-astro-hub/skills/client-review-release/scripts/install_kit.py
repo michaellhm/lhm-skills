@@ -10,7 +10,7 @@ BASE = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('review_release', BASE / 'scripts/review_release.py')
 r = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(r)
-VERSION = '3'
+VERSION = '4'
 GEMINI = 'GEMINI.md'
 GEMINI_START = '<!-- lhm-review-skills:start -->'
 GEMINI_END = '<!-- lhm-review-skills:end -->'
@@ -56,7 +56,7 @@ def install(root, approval_evidence):
         raise ValueError('Actual operator installation approval evidence is required')
     files = {
         '.lhm-review/workflows.md': (BASE / 'references/client-workflows.md').read_bytes(),
-        '.lhm-review/review_release.py': (BASE / 'scripts/review_release.py').read_bytes(),
+        '.lhm-review/review_release.mjs': (BASE / 'scripts/review_release.mjs').read_bytes(),
     }
     for skill in sorted((BASE / 'assets/skills').iterdir()):
         # Canonical client skills live in skills/<name>/; the tool folders only point at them.
@@ -66,6 +66,11 @@ def install(root, approval_evidence):
     with r.locked(root):
         manifest_path = r.safe(root, '.lhm-review/manifest.json')
         old = json.loads(manifest_path.read_text()) if manifest_path.exists() else {'files': {}}
+        legacy = '.lhm-review/review_release.py'
+        legacy_path = r.safe(root, legacy)
+        remove_legacy = legacy_path.exists()
+        if remove_legacy and old.get('files', {}).get(legacy) != hashlib.sha256(legacy_path.read_bytes()).hexdigest():
+            raise ValueError(f'Existing or edited client file needs review: {legacy}')
         for rel, data in files.items():
             path = r.safe(root, rel)
             if path.exists() and path.read_bytes() != data:
@@ -89,6 +94,8 @@ def install(root, approval_evidence):
             r.atomic_write(path, data.decode('utf-8'))
         if new_gemini is not None:
             r.atomic_write(gemini_path, new_gemini)
+        if remove_legacy:
+            legacy_path.unlink()
         manifest = {'toolkit_version': VERSION, 'approval_evidence': approval_evidence,
                     'files': {rel: hashlib.sha256(data).hexdigest() for rel, data in files.items()},
                     'managed_blocks': {GEMINI: hashlib.sha256(block.encode()).hexdigest()}}

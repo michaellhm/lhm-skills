@@ -7,7 +7,7 @@ Check the working directory, Git remote/branch and local changes. If unfinished 
 
 Check the commit identity before any edit. Run `git config user.email` in the repository and compare it, case-insensitively, with `client_identity.commit_emails` in `.lhm-review/client-config.json`. If it matches, carry on. If it does not, or it is unset, explain that LHM recognises the client's own edits only by this email, and ask the client before changing anything. Suggest their GitHub noreply address (`ID+username@users.noreply.github.com`, shown in GitHub's email settings) and, only with their yes, set it for this repository alone with `git config user.email "ADDRESS"`. Never change the global Git configuration and never set an address the client did not confirm. If the address they choose is not in `commit_emails`, include it in the next email to LHM so LHM can record it.
 
-The Astro site lives in `site/`. Inspect `site/package.json`, its `packageManager` field, the lockfile and the Node `engines` field. Use the declared package manager and frozen/locked install appropriate to that manager. Missing Node/Git/Python or authentication: give OS-specific steps, never install system tools or change permissions silently. Start the documented dev script and confirm the actual localhost URL responds before opening it. Use a browser chosen by the client when available, otherwise return the URL. Do not assume a browser tool or editor exists. If installation or preview fails, report the actual error and next step. Never call a server started until verified.
+The Astro site lives in `site/`. Inspect `site/package.json`, its `packageManager` field, the lockfile and the Node `engines` field. Use the declared package manager and frozen/locked install appropriate to that manager. Missing Node/Git or authentication: give OS-specific steps, never install system tools or change permissions silently. Start the documented dev script and confirm the actual localhost URL responds before opening it. Use a browser chosen by the client when available, otherwise return the URL. Do not assume a browser tool or editor exists. If installation or preview fails, report the actual error and next step. Never call a server started until verified.
 
 ## review-website
 Offer the current release or all pending pages if multiple releases exist. Read `brain/Project.md` first, then `.lhm-review/client-review.json`, and use its verified config as authoritative; `.lhm-review/client-config.json` is its installed configuration view. An example-only configuration is incomplete setup. Show one pending page at its actual route; preserve unanswered questions from earlier releases. Ask the configured questions together where they concern the same page. Offer:
@@ -17,15 +17,15 @@ Offer the current release or all pending pages if multiple releases exist. Read 
 
 Do not invent facts, service claims, fees or practitioner information. Verify source mapping before editing; an Astro page may have content in Markdown, JSON or the component itself. If the editor cannot open the file, give its full path and how to open it. Wait for manual saves, check changes and show the refreshed local page. Ask for an explicit approval of current content. Do not infer it from “next”, editing, an answer or silence.
 
-Use the bundled `.lhm-review/review_release.py` utility. For a revised page:
+Use the bundled `.lhm-review/review_release.mjs` utility. For a revised page:
 ```sh
-python3 .lhm-review/review_release.py fingerprint --root . --page-id PAGE_ID
+node .lhm-review/review_release.mjs fingerprint --root . --page-id PAGE_ID
 ```
 Preview the content, obtain the decision, prepare an answers JSON file from the actual answers and record it:
 ```sh
-python3 .lhm-review/review_release.py review --root . --page-id PAGE_ID --status approved --person CLIENT_NAME --evidence ACTUAL_DECISION_REFERENCE --answers ANSWERS_JSON --fingerprint REVIEWED_HASH
+node .lhm-review/review_release.mjs review --root . --page-id PAGE_ID --status approved --person CLIENT_NAME --evidence ACTUAL_DECISION_REFERENCE --answers ANSWERS_JSON --fingerprint REVIEWED_HASH
 ```
-Use the verified Python command for this machine; quote arguments correctly and never interpolate client wording into shell code. Prefer structured arguments or a temporary data file. Read back the register and `brain/Project.md`. If any unanswered question remains, resolve it or record needs-lhm. The tool refuses stale fingerprints. Do not manually tick the checkboxes in `brain/Project.md` as a substitute for register decisions.
+Use Node 22 or later, already required by the website; do not ask the client to install Python; quote arguments correctly and never interpolate client wording into shell code. Prefer structured arguments or a temporary data file. Read back the register and `brain/Project.md`. If any unanswered question remains, resolve it or record needs-lhm. The tool refuses stale fingerprints. Do not manually tick the checkboxes in `brain/Project.md` as a substitute for register decisions.
 
 ## share-preview
 While the site is in staging, sharing a preview means committing and pushing to `main`; there are no review branches and no pull requests. Explain the exact changed files and obtain the client's go-ahead to commit and push. Keep unrelated or unfinished client changes out of the commit. Fetch first and stop if `main` has diverged; never reset, clean, force-push or pull over conflicting changes. Inspect the complete diff and run the `site/` package scripts for build, type and content checks. Keep forms, bookings and analytics verification honest.
