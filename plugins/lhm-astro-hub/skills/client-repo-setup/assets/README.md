@@ -10,7 +10,7 @@ You are an AI assistant. This repo is the website and the knowledge base for {{c
 
 ## Before you start
 
-Install Git, Node (the version in `site/package.json`) and Python 3.10 or newer.
+Install Git and Node (the version in `site/package.json`, at least Node 22). The website and review tools both use Node; Python is not required.
 
 Mac (Terminal):
 

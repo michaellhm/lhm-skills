@@ -102,7 +102,7 @@ Monday coordination uses a separate receipt-gated board reconciliation after the
 
 ### Client website review releases (`lhm-wordpress-hub`)
 
-- `client-review-release` — Install portable client review skills, scan new/changed/pending pages, propose release questions for operator approval, preserve explicit client approvals and prepare staged GitHub-access, local-setup and review emails with verified sharing routes.
+- `client-review-release` — Install portable Node-only client review skills without client Python setup, scan new/changed/pending pages, propose release questions for operator approval, preserve explicit client approvals and prepare staged GitHub-access, local-setup and review emails with verified sharing routes.
 
 `lhm-project-hub:client-onboarding` — Evidence-first handover, specialist tracking, tailored emails and practice-side coordination and go-live expectations, Marlon-managed finance routing, campaign master, required UI UX Pro Max design system and prototype execution prompt.
 

@@ -93,7 +93,7 @@ python3 ${CLAUDE_PLUGIN_ROOT}/skills/client-review-release/scripts/install_kit.p
   --approval-evidence "<the recorded setup approval from Step 2>"
 ```
 
-It writes `skills/<name>/SKILL.md` for each client skill (start-website, review-website, share-preview, finish-review), short pointers in `.claude/skills/` and `.agents/skills/`, a marked skill list in `GEMINI.md` for Gemini CLI, and `.lhm-review/` (workflows, `review_release.py`, an example `client-config.json` and `manifest.json`). It never touches `README.md` or `brain/`. If it stops on a conflicting file, report the exact message and stop; never delete or overwrite the file to get past it. Read back `.lhm-review/manifest.json`. The example config is replaced by the verified one at the first review release (`client-review-release`).
+It writes `skills/<name>/SKILL.md` for each client skill (start-website, review-website, share-preview, finish-review), short pointers in `.claude/skills/` and `.agents/skills/`, a marked skill list in `GEMINI.md` for Gemini CLI, and `.lhm-review/` (workflows, `review_release.mjs`, an example `client-config.json` and `manifest.json`). It never touches `README.md` or `brain/`. If it stops on a conflicting file, report the exact message and stop; never delete or overwrite the file to get past it. Read back `.lhm-review/manifest.json`. The example config is replaced by the verified one at the first review release (`client-review-release`).
 
 ## Step 7: Commit and push to `main`
 

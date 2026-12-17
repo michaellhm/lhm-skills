@@ -345,7 +345,42 @@ class InstallationTests(unittest.TestCase):
                     pointer = (root / f'{tool}/skills/{name}/SKILL.md').read_text()
                     self.assertIn(f'skills/{name}/SKILL.md', pointer)
                     self.assertLessEqual(len(pointer.splitlines()), 8)
-            self.assertTrue((root / '.lhm-review/review_release.py').exists())
+            self.assertTrue((root / '.lhm-review/review_release.mjs').exists())
+            self.assertFalse((root / '.lhm-review/review_release.py').exists())
+
+    def test_upgrade_removes_only_unchanged_manifest_tracked_python(self):
+        import hashlib
+        mod = load_installer()
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            mod.install(root, 'fixture initial install')
+            legacy = root / '.lhm-review/review_release.py'
+            legacy.write_text('# old runtime')
+            manifest_path = root / '.lhm-review/manifest.json'
+            manifest = json.loads(manifest_path.read_text())
+            manifest['toolkit_version'] = '3'
+            manifest['files']['.lhm-review/review_release.py'] = hashlib.sha256(legacy.read_bytes()).hexdigest()
+            manifest_path.write_text(json.dumps(manifest))
+            (root / 'brain').mkdir()
+            (root / 'brain/Project.md').write_text('Client progress stays unchanged')
+            (root / '.lhm-review/client-review.json').write_text('{"fixture":"existing decisions"}')
+            mod.install(root, 'Michael authorises no-Python upgrade')
+            self.assertFalse(legacy.exists())
+            self.assertTrue((root / '.lhm-review/review_release.mjs').exists())
+            self.assertEqual((root / 'brain/Project.md').read_text(), 'Client progress stays unchanged')
+            self.assertEqual((root / '.lhm-review/client-review.json').read_text(), '{"fixture":"existing decisions"}')
+
+    def test_upgrade_refuses_edited_legacy_before_any_write(self):
+        mod = load_installer()
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            mod.install(root, 'fixture initial install')
+            (root / '.lhm-review/review_release.py').write_text('untracked client edit')
+            before = {str(p.relative_to(root)): p.read_bytes() for p in root.rglob('*') if p.is_file()}
+            with self.assertRaisesRegex(ValueError, 'edited client file'):
+                mod.install(root, 'fixture upgrade')
+            after = {str(p.relative_to(root)): p.read_bytes() for p in root.rglob('*') if p.is_file()}
+            self.assertEqual(before, after)
 
     def test_install_keeps_existing_project_md(self):
         mod = load_installer()
