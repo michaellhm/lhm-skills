@@ -55,6 +55,21 @@ Use only the workstreams relevant to this client: for example website delivery, 
 - Do not attribute a full month's improvement to changes made at month-end. A short post-change window is an early signal; allow for conversion lag and volume before drawing conclusions.
 - End with the next monitoring/check action and any decision genuinely needed. Do not change campaigns, bidding, tracking, budgets or live assets during preparation.
 
+### Google Ads: top-level work, results and next steps
+
+When Google Ads is an active client priority, include one compact Google Ads summary in the speaking notes. Read the canonical Obsidian Ads project note and follow its links to saved monthly reviews, implementation logs and close-outs under the verified work root. Do not rely on an old summary or board status alone. Reconcile newer approvals and execution evidence before presenting recommendations, budgets or completion.
+
+State the latest **verified reporting month**, report preparation date and covered period near the section heading. The month in a folder or filename is not enough: distinguish calendar-month reports from rolling windows and from work performed in another month. If the host is unsure whether November or December is complete, inspect the records and state which review was actually found. Say “December review completion not verified” when appropriate; absence in the inspected records does not prove no work occurred. Keep exact comparison windows, currency, conversion definitions and source links in internal evidence; make the reporting period and any historical-data limitation clear in the speaking notes.
+
+Use this order, with standalone bold labels and short flat bullets:
+
+1. **We've done:** Two to four material, evidenced completed actions, each prefixed with its verified owner. Give implementation dates where they explain the sequence. A completed review is analysis; proposed fixes inside it remain recommendations until execution is evidenced.
+2. **Wins:** One or two supported improvements from comparable periods, or a clearly described delivery milestone when outcome evidence is unavailable. Do not manufacture a win, credit a change for results preceding implementation, or label blended/fractional conversions as confirmed patients. If no defensible performance win exists, say so briefly rather than force a positive claim.
+3. **Watch-outs:** The material declines, cost/booking concerns and measurement or reporting limitations needed to balance the wins. Historical results must not sound current. A saved report's obsolete budget baseline must not override later approved budgets or create a false overspend claim.
+4. **Next:** A few immediate owner-led checks or actions arising from the work and results, including the next review checkpoint where evidenced. Separate proposed changes from agreed work and preserve approvals already given. Inspect newer execution evidence before repeating a recommendation as unfinished.
+
+Use the same summary in chat, the canonical agenda and the final Google Doc. Apply the ownership rules below to each action; pure result bullets need no invented owner. Prefer fresh relevant metrics when available, but keep this a meeting summary, not a full audit or authority for live changes. If current metrics or a newer review cannot be verified, use explicitly dated saved evidence and record the precise coverage gap internally.
+
 ## Build the speaking notes
 
 Group by the client's actual priorities, not by source system or staff board. Put the most material progress and decisions first. Use a topic heading, then bold labels on separate lines with a blank line before a flat bullet list. Group all related bullets under each label once; do not repeat “We've done” or “Next” on every bullet. Use only labels that add information:
