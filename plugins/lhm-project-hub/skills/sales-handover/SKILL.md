@@ -1,6 +1,6 @@
 ---
 name: sales-handover
-description: "Hand a newly closed client from Michael or Marlon into LHM delivery. Use after a sale closes or when the user says 'sales handover', 'handover to KP', 'we signed a client', 'closed a deal', 'new client handover', or 'hand this client over'. Captures sales context in canonical Obsidian records, drafts Michael's client introduction, creates one client-level card on the BasicOps *Client Onboarding board assigned first to Josephine, adds seven top-level checks, and hands the detailed workflow to client-onboarding."
+description: "Hand a newly closed client from Michael or Marlon into LHM delivery. Use after a sale closes or when the user says 'sales handover', 'handover to KP', 'we signed a client', 'closed a deal', 'new client handover', or 'hand this client over'. Captures sales context in canonical Obsidian records, drafts Michael's client introduction, creates one client-level card on the BasicOps *Client Onboarding board assigned to the verified immediate owner, adds seven top-level checks, and hands the detailed workflow to client-onboarding."
 ---
 ## Client file routing
 
@@ -11,13 +11,19 @@ For client-specific work, first read [Client knowledge and working-file routing]
 
 Route every BasicOps creation or mutation through `lhm-project-hub:basicops-task-manager`. This skill prepares the handover-specific payload; the shared skill owns wording, approval, deduplication, mutation and verification.
 
-Capture what sales knows and start the approved Obsidian-first client-onboarding flow. Ask interview questions one at a time.
+Capture what sales knows and start the approved Obsidian-first client-onboarding flow. Read the supplied sales email, sales and strategy transcripts, existing Brain and canonical records before asking questions. Build a known / partial / missing evidence map; ask only material unanswered questions, one at a time. If the operator says “use those sources” or “go ahead”, continue from available evidence and record gaps rather than restarting a fixed interview. An inaccessible source is a gap, not a reason to ask for facts already supplied elsewhere.
 
 ## 1. Confirm the sale
 
 Confirm the client name, purchased services, fee, add-ons, payment arrangement and whether the client is genuinely new to LHM. Validate standard recurring pricing against `references/team-roster.md`; preserve explicitly agreed exceptions and flag contradictions rather than silently correcting them.
 
 If an existing client has bought a new project, do not run new-client onboarding. Create an internal project handover and route to the applicable service kickoff.
+
+## Commercial route and ownership
+
+Resolve direct LHM versus partner/Marlon work from the evidence. For direct LHM billing, Josephine handles applicable invoice/payment setup. When the operator confirms no LHM invoicing for a partner sale, mark invoice issuance and LHM collection setup N/A; do not issue a duplicate invoice or force GoCardless/Xero setup. Record any remaining payment-status check with the partner, coordinated by Kristalyn unless another owner is explicitly retained. Keep unknown payment unconfirmed; human receipt confirmation must identify who confirmed it, without claiming bank verification.
+
+Resolve ownership once and propagate corrections to Current Projects, Onboarding, handover, BasicOps parent/checks and email recipients. “KP coordinates everything” replaces stale operational ownership; do not merely append a contradictory note. Retain source/decision history in a dated log. Preserve genuine unresolved conflicts rather than silently choosing one. No paid status, phase advancement or broad production clearance follows from an N/A invoice branch.
 
 ## 2. Create or locate canonical Obsidian records
 
@@ -35,7 +41,7 @@ Google Drive remains the asset, working-file and deliverable store. Never copy c
 
 Pull the recent sales call from Fathom when available and obtain the proposal or GHL deal notes. If the call cannot be retrieved, ask the salesperson for the notes and state the gap.
 
-Interview the salesperson, one question at a time:
+Ask the salesperson only the remaining material questions, one at a time; skip answers already established in the evidence:
 
 1. What exact promises or commitments were made?
 2. What client communication preferences or quirks matter?
@@ -54,7 +60,7 @@ Use `references/templates/handover-doc.md`. Record:
 - Promises, risks, preferences and failed prior approaches.
 - Access references without secrets.
 - The first three dated actions.
-- Kristalyn as overall onboarding owner, Josephine as the first operational owner, and Michael's retained decisions.
+- Kristalyn as overall onboarding owner, the verified immediate owner from the commercial route, and Michael's retained decisions. Josephine owns applicable direct-LHM billing, not every partner handover.
 
 Merge confirmed facts into the client overview and Goals without overwriting conflicting existing content. Record unresolved contradictions explicitly.
 
@@ -65,10 +71,10 @@ Create or update `project-management/Onboarding.md` from `references/checklists/
 - Include all universal checks.
 - Include only service-specific access, configuration and kickoff checks that apply to the purchased scope.
 - Mark confirmed non-applicable branches with the reason; never silently omit uncertainty.
-- Record the five top-level phases and the seven top-level gates separately from the detailed checklist. Treat Michael's handover/introduction and Josephine's payment setup as the two parallel checks required to leave Phase 1.
-- Set the current phase to `1 — Payment & Billing`, overall owner to Kristalyn and immediate owner to Josephine.
+- Record the five top-level phases and the seven top-level gates separately from the detailed checklist. Treat Michael's handover/introduction and the applicable payment/clearance check as the two parallel checks required to leave Phase 1. Mark invoicing N/A when it does not apply; keep any unresolved payment check open.
+- Start at `1 — Payment & Billing`; Kristalyn is overall owner. Resolve the immediate owner from the commercial route above. No invoicing required does not imply paid or clearance granted.
 
-Update `Current Projects.md` with separate `Overall owner: Kristalyn` and `Immediate owner: Josephine` fields, plus the current phase, next action and onboarding-note link.
+Update `Current Projects.md` with separate `Overall owner: Kristalyn` and `Immediate owner: <verified immediate owner>` fields, plus the current phase, next action and onboarding-note link.
 
 ## 6. Create or migrate the BasicOps onboarding card
 
@@ -76,15 +82,15 @@ Use the BasicOps project `*Client Onboarding` (project ID `68921`), not `*Client
 
 1. Find a matching onboarding card on `*Client Onboarding` and search older client-flow tasks before creating anything.
 2. Reuse or migrate the existing client-level task when one exists; never create a duplicate.
-3. Title the parent card `[Client] — Client Onboarding`.
-4. Place it in `1 — Payment & Billing`, assign it to Josephine and record Kristalyn as overall owner in the description.
+3. Use the title and Description/Discussion rules from basicops-task-manager; record the client-level onboarding outcome without creating a competing format.
+4. Place it in the first unresolved phase, assign the verified immediate owner and record Kristalyn as overall owner in the governed metadata/Discussion. Do not leave a non-applicable billing assignment blocking the coordinator.
 5. Link the canonical Obsidian onboarding path and Google Drive client folder.
 6. State one immediate next action and exact blocker or `none`.
 
 Create or reuse exactly these top-level subtasks:
 
 - Michael handover and client introduction completed — Michael.
-- Invoice and payment setup completed — Josephine.
+- Applicable payment/clearance check completed — verified owner (Josephine for direct LHM billing; Kristalyn coordinates partner confirmation where billing is not LHM-owned).
 - Kristalyn welcome email and strategy call completed — Kristalyn.
 - Required access and assets confirmed — Kristalyn.
 - Tracking and configuration confirmed — Jaimee or the applicable specialist.
@@ -99,15 +105,17 @@ If BasicOps is unavailable, print the exact parent card and seven subtasks as ma
 
 Prepare but do not send:
 
-- Michael's client introduction email introducing Kristalyn and Josephine.
-- Internal handover email to Kristalyn and Josephine, copied to Michael.
+- First, an internal handover email to the verified coordinator and salesperson/partner, with the applicable specialist (for example Jaimee for analytics). List each owner's actions in dot points. Include Josephine only when her work applies.
+- Then Michael's client introduction email introducing Kristalyn and the applicable specialist. Copy the actual partner when appropriate; do not introduce billing staff by default. Use the shared email templates below.
 - Human-sent WhatsApp team notification.
 
-Do not mark `Michael handover and client introduction completed` until the introduction email is explicitly confirmed sent.
+Use [welcome and handover email templates](../../references/templates/welcome-access-email.md) and preserve the latest approved text, recipients and availability/timing. Distinguish tentative targets from commitments. Keep internal commercial discussion out of the client introduction unless requested. Resolve actual deliverable links and existing access; do not broaden sharing without authorisation.
+
+Draft-ready, approved, sent and provider-verified are separate states. Explicit approval to send the exact reviewed email authorises that send only. Verify SENT and recipients, record its link, then complete only the corresponding check. Do not mark `Michael handover and client introduction completed` from an internal email, draft or task assignment.
 
 ## 8. Hand off
 
-Finish with: `Handover complete. Next: run lhm-project-hub:client-onboarding — it will resume at Payment & Billing.`
+Finish with actual saved/sent/pending status and verified links. Name the first unresolved phase for `lhm-project-hub:client-onboarding`; do not always claim Payment & Billing or handover completion when work remains blocked.
 
 ## Rules
 

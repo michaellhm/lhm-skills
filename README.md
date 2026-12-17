@@ -210,8 +210,8 @@ plugins/lhm-project-hub/              # Agency process hub — sales handover th
     hermes-production-plan/             # Match an Obsidian SOP, plan and verify a BasicOps outcome; includes the Hermes PM dispatch source asset
     drive-artifact-delivery/             # Deliver approved production files to client Drive with exact create/readback evidence
     staff-weekly-flow/                  # Chosen commitments, item-by-item BasicOps reconciliation and Tuesday web meeting document
-    sales-handover/                     # Hand a newly-closed client from sales to delivery
-    client-onboarding/                  # Scope-aware onboarding, reviewed handovers and campaign master → UI UX Pro Max → website prototype
+    sales-handover/                     # Evidence-first handover, conditional billing and reviewed team/client emails
+    client-onboarding/                  # Scope-aware owners, access/tracking checks and reviewed website handoffs
     website-kickoff/                    # New website build kickoff (WordPress or Astro) → handoff to WordPress hub
     existing-client-website-handover/   # Michael → Kristalyn website brief for an existing client
     landing-page-kickoff/               # New PPC landing page campaign kickoff → handoff to WordPress hub
