@@ -16,6 +16,12 @@ status: active
 updated: ISO timestamp
 ---
 # Daily flow
+## Current snapshot
+As of: verified local timestamp. Current phase/item and exact next action.
+Running elsewhere: task, owner, chat/turn link or ID and reported/verified state.
+Pending approvals: exact text/action scope and draft/output reference.
+Parked items: reason and revisit condition. Return point after any detour.
+Recovery gaps: checked sources, missing evidence and bounded restart step.
 ## Capacity and chosen outcomes
 ## Coverage
 Source, time window, checked-at time, remaining cursor or gap; task discussion/reply-chain and sent-thread coverage per candidate.
@@ -30,7 +36,9 @@ Wins, unfinished restart steps and tomorrow's proposed first action.
 Source range; corrections and accepted/edited/rejected suggestions; distinguish confirmed client decisions from reusable interaction preferences; each observation's disposition, destination and verified write result.
 ```
 
-States: proposed, active, draft-ready, sent, user-reported-done, verified-done, delegated, waiting, deferred, skipped. Add a reason and revisit condition where useful. Sending a message completes the reply action, not necessarily the underlying client work. An archived task alone does not prove its outcome. Never save credentials, raw transcripts or private data in team-facing notes.
+Refresh the snapshot in place after every material decision and read it back with the checkpoint. Keep the chronological evidence log below it; preserve unrelated content and resolve later explicit decisions without erasing earlier evidence. On resume, verify participant/account scope before reading the snapshot. A failed write leaves both snapshot and saved coverage unverified under the normal persistence rules.
+
+States: proposed, selected, prompt-ready, dispatched, resumed, user-reported-running, provider-verified-running, active, draft-ready, sent, user-reported-done, verified-done, delegated, waiting, deferred, skipped. Add a reason and revisit condition where useful. Sending a message completes the reply action, not necessarily the underlying client work. An archived task alone does not prove its outcome. Never save credentials, raw transcripts or private data in team-facing notes.
 
 ## Behavioural acceptance cases
 
@@ -65,7 +73,7 @@ Review these against the candidate instructions before publishing changes:
 25. Waiting date unknown, second reminder already sent, or Michael deferred it: recover evidence or propose a deliberate next step; no guessed clock, endless loop or background sending.
 
 26. Team decisions are clear and routine emails await: review Michael's BasicOps tasks and help choose two or three before processing inbox items.
-27. A task is selected: produce a self-contained prompt with verified context, sources, constraints, authority, deliverable/checks and handback; Michael chooses ChatGPT or Claude. Do not create another chat or dispatch an agent.
+27. A task is selected: produce a self-contained prompt with verified context, sources, constraints, authority, deliverable/checks and handback; Michael chooses ChatGPT or Claude. Do not create another chat or dispatch an agent unless explicitly requested within a verified destination and scope.
 28. Prompts are ready but no task was launched: record prompt-ready, not running. Michael confirms two tasks are running: move to emails without waiting for results or demanding a third task.
 29. An external model cannot access BasicOps or the vault: prompt supplies the relevant summary and links, records the gap and requires evidence; never invent inherited access or credentials.
 30. A result arrives during email work: preserve current email/draft return point, reconcile result evidence and authorised handoff, then resume. No blind task completion or unsent draft labelled Waiting On.
@@ -102,3 +110,16 @@ Review these against the candidate instructions before publishing changes:
 ## Printable agenda acceptance
 
 Use the manual acceptance checks in [printable agenda](printable-agenda.md) when changing daily-agenda output. Record the PDF path, one-page A4 verification, rendered visual review and actual preview/open result in the participant’s private checkpoint. Michael’s default PDF preference must not leak to other participants or turn carryovers into commitments.
+
+## Monthly learning acceptance cases
+
+1. User requests “send this to the existing project chat and pin it”: read relevant existing history, send the bounded prompt once, verify dispatch and pin separately, preserve owner and approval limits, and save IDs plus return point. Dispatch is not a completed task.
+2. User only selects a task: provide a portable prompt; no chat creation, dispatch or pin. A destination is ambiguous: clarify that destination before sending. A dispatch result is uncertain: inspect the destination before retrying.
+3. User requests a dedicated chat but suitable work is already running in that project: reconcile/reuse the existing task chat within the request; do not start a duplicate executor. Missing chat tools: return prompt-ready and report the unperformed handoff.
+4. User says Diana and Caloundra are already running and asks for other attention: checkpoint user-reported-running, preserve owners, and advance immediately. No remaining-steps interview, required link, duplicate prompt or completion gate.
+5. User says this month's Ads work is done while the task has an old recommendation: remove the repeat proposal immediately, match the correct period and perform the bounded read-only recovery pass. Recovered prior-month execution cannot verify current-month completion; no campaign action is repeated.
+6. Exact execution handback is recovered: record actual action IDs, checks, held actions and next owner. Live settings alone do not establish actor/date. Recovery finds no closeout after its bounded pass: retain user-reported-done plus coverage gap/restart step and continue the queue; expand only on new evidence or explicit request.
+7. Michael asks for a draft: show editable To/CC/Subject/Body in chat or the full plain-text fallback, save the authorised work-folder Markdown record, and accept edits in chat. No external editor. Missing work routing is reported without hiding the review text or claiming a saved copy; Gmail alone does not fulfil review.
+8. Another participant requests an email: use their own verified review preferences, accounts and logging destination; do not impose Michael's private preferences or write to his work records.
+9. A long checkpoint contains an earlier failed payment and a later scheduled payment: update the top snapshot to scheduled, not settled, retain the history, and resume the actual current item. Running chats, pending approvals and parked items remain visible without becoming new tasks.
+10. Snapshot update fails: report the unsaved delta and exact return point; do not claim persistence or advance coverage. A later session verifies participant scope and reconciles snapshot/log contradictions before acting.
