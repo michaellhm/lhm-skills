@@ -70,3 +70,19 @@ from execution environment and session URL from runtime attestation. Use install
 CLI help alongside current official docs: Claude --environment selects a
 self-hosted ccpool in the inspected release, and --cloud refuses non-TTY launch.
 Existing unrelated LEARNED.md entries were reviewed and preserved outside scope.
+
+## Scoped installation preparation readback
+prepare_cloud_repair.py accepts only the two observed SHA256 preimages.
+Both candidates parse and pass bounded-prohibition/Cloud-target checks.
+It preserves the profile's existing scoped_approval and feedback_authority work;
+the two live copies differ materially. This is source drift, not evidence of a
+new concurrently running CTO repair. Candidate generation never installs files.
+Profile candidate SHA256: 0409c9a84ad74493814caf79b1756feb737ec4a483d7efaa43b9190a7d7432d3.
+
+Pilot attempts: non-TTY --cloud refused; terminal launch refused because the
+isolated repository had no revision. Worker HTTPS fetch then failed for lack of
+an existing GitHub login; operator SSH GitHub route failed host-key verification.
+No hosted session was created, and no Cloud GSC query ran. Do not alter known_hosts,
+transfer tokens or claim local/VPS results as Cloud evidence. Next setup owner
+must connect the registered repository through the provider's supported account
+route and approve any new scoped GSC credential/connector grant.
