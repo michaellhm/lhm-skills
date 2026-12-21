@@ -12,6 +12,21 @@ spec.loader.exec_module(module)
 
 
 class RoutingTests(unittest.TestCase):
+    def test_bounded_site_prohibition_is_admitted(self):
+        self.messages[0]['message'] = '@Ted investigate the migration. Do not make site changes.'
+        self.assertEqual(self.router.contract(123, 'dm123')[1]['provider'], 'claude')
+
+    def test_cloud_never_falls_back(self):
+        self.messages[0]['message'] = '@Ted use Anthropic-hosted Claude Cloud to investigate. Do not make site changes.'
+        with self.assertRaisesRegex(ValueError, 'claude_cloud.*no VPS substitution'):
+            self.router.contract(123, 'dm123')
+
+    def test_stop_and_negated_work_remain_denied(self):
+        for text in ['@Ted stop investigating', '@Ted do not investigate', '@Ted pause work']:
+            self.messages[0]['message'] = text
+            with self.assertRaises(ValueError):
+                self.router.contract(123, 'dm123')
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)

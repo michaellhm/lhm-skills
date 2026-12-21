@@ -67,6 +67,28 @@ def contains_link(message, url):
     return url in links.urls
 
 
+def admission_text(instruction):
+    """Ignore bounded prohibitions on side effects, never prohibitions on work."""
+    return re.sub(
+        r"\b(?:do not|don't|never)\s+(?:make site changes|edit the site|modify the site|"
+        r"deploy|publish|delete|send emails?)\b[^.;!?]*(?:[.;!?]|$)",
+        "", instruction, flags=re.I)
+
+
+def execution_target(instruction):
+    targets = []
+    for pattern, target in [
+        (r"\b(?:anthropic[- ]hosted\s+claude(?:\s+cloud)?|claude\s+cloud)\b", "claude_cloud"),
+        (r"\bcodex\s+cloud\b", "codex_cloud"),
+        (r"\b(?:google\s+)?antigravity\b", "antigravity"),
+    ]:
+        if re.search(pattern, instruction, re.I):
+            targets.append(target)
+    if len(targets) > 1:
+        raise ValueError("Conflicting execution environments require clarification")
+    return targets[0] if targets else None
+
+
 def explicit_provider(instruction):
     """Provider changes require a positive, personal routing instruction."""
     pattern = (r'\b(?:use|(?:send|push|switch|move|reroute)\s+(?:(?:this|it|the task)\s+)?to|'
@@ -189,16 +211,21 @@ class Router:
         messages = response if isinstance(response, list) else response.get('data', [])
         msg = next((m for m in messages if m.get('id') == instruction_message_id), None)
         instruction = plain(msg.get('message', '')) if msg else ''
+        authority_text = admission_text(instruction)
         if (not msg or actor(msg) != self.config['reviewer_id']
                 or re.search(r'AI authorship\s*:', instruction, re.I)
                 or not (re.search(r'\b(work on|run|execute|prepare|write|draft|research|investigate|update|revise|implement|go ahead|proceed|approve)\b', instruction, re.I) or explicit_provider(instruction))
-                or re.search(r"\b(do not|don't|never|stop|cancel|hold|pause)\b", instruction, re.I)):
+                or re.search(r"\b(do not|don't|never|stop|cancel|hold|pause)\b", authority_text, re.I)):
             raise ValueError('A direct personal work request is required; assignment, relay or a stop is not permission')
         if task.get('status') in {'Complete', 'Cancelled', 'Decline'}:
             raise ValueError('Task is closed')
         if any(actor(m) == self.config['reviewer_id'] and m.get('created', 0) > msg.get('created', 0)
                and re.search(r'\b(stop|cancel|hold|pause)\b', plain(m.get('message', '')), re.I) for m in messages):
             raise ValueError('A later human stop/hold supersedes this instruction')
+        target_environment = execution_target(instruction)
+        if target_environment:
+            raise ValueError("Explicit execution target " + target_environment
+                             + " requires a verified hosted adapter; not submitted; no VPS substitution")
         self.check_freshness()
         context_messages = [{'id': m['id'], 'author': actor(m), 'text': plain(m.get('message', ''))}
                             for m in messages if m.get('id') != instruction_message_id

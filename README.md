@@ -391,3 +391,5 @@ Registered RTB routes can use direct human task intake without a mandatory TED p
 Approved Claude implementation handoff: exact human approval plus task/source context reaches a connected Remote Control conversation; TED forwards it without an extra plan gate. Native tool approval remains with Claude. Existing draft-only receipts are not silently upgraded.
 
 CTO visible repair handoff: investigation packages findings into one `*The Intervention` task and a persistent paired Codex chat. Michael continues feedback and approvals there; scoped source preparation, publishing, merge and deployment remain distinct. No new skill was added.
+
+TED hosted routing repair: bounded “Do not make site changes” restrictions no longer reject direct work authority. Explicit Claude Cloud, Codex Cloud and Antigravity requests fail closed before VPS dispatch until hosted prerequisites are verified. Hosted launch plans and provider gaps are recorded in the task-router CLOUD-ROUTING.md contract. Skill count is unchanged.

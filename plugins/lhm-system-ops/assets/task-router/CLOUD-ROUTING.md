@@ -1,0 +1,72 @@
+# Hosted routing repair — task2227075 / dm2712798
+
+## Research pass
+Direct human instruction is independently recovered from BasicOps, author 36398.
+Both nested reply threads were read; Ted reports an escalation but no incident ID.
+No incoming CTO repair was found in the existing CTO queue. Do not invent a parent
+run ID or resume token. Original return point:
+https://app.basicops.com/481630853364967730?l=_805_31C_1BQF762B836
+
+Root cause: admission rejects every “do not” anywhere in a work request.
+Repair removes only a bounded vocabulary of prohibited side effects from the
+stop check. The complete original instruction and hash remain intact.
+AI-authored relay and identity checks remain unchanged. Assistant handoffs are
+still denied until a separate authenticated user-approval contract exists.
+
+| Target | Official route | Observed host capability | Remaining gap |
+| --- | --- | --- | --- |
+| Anthropic-hosted Claude | claude --cloud in a terminal | CLI 2.1.351; existing first-party account; non-TTY attempt refused before launch | Cloud repository/environment and connector readback; session/result reconciliation |
+| Codex Cloud | installed codex cloud exec --env ID | CLI 0.147.0 has exec/status/list | Verified environment ID, repository binding, Cloud GSC connector |
+| Google Antigravity | agy --remote-agent, remote project resources | agy not found on host PATH | Install/authenticate official CLI and project; verify headless + hosted combination before automation |
+
+Sources checked:
+https://code.claude.com/docs/en/claude-code-on-the-web
+https://learn.chatgpt.com/docs/developer-commands?surface=cli
+https://antigravity.google/docs/remote-agents/
+https://antigravity.google/docs/cli/headless/
+
+## Engineering pass
+Explicit target detection runs before default VPS selection. Until there is a
+verified hosted supervisor, intake fails closed with the exact target and no VPS
+substitution. cloud_adapters.py builds supported Claude and installed-version
+Codex launch argv. Antigravity returns a concrete hosted project handoff rather
+than guessing that two separately documented flags work together.
+These are launch plans, NOT a completed integrated hosted supervisor.
+A submitted session URL is not runtime proof, successful GSC access or completion.
+Do not auto-retry launch_unknown: reconcile provider sessions first.
+
+## QA pass
+36 router tests pass, including bounded prohibition, explicit Cloud refusal,
+stop/negated-work denial, duplicate/restart and existing callback tests.
+4 adapter tests pass: no self-hosted override, exact Codex environment required,
+Antigravity unattended gap, URL receipt is not runtime proof.
+Run with PYTHONPATH=plugins/lhm-system-ops/assets/task-router.
+Version and script-parity checks pass. Same runtime performed all passes;
+there is no independent review.
+
+## Security pass
+No credentials copied, read or committed. No provider permissions broadened.
+GSC remains https://www.mhealth.com.au/ with webmasters.readonly scope.
+Host-only stdio MCP cannot be treated as Cloud access. A new Cloud credential
+transfer/Google grant is an approval boundary, not covered by the pilot.
+Do not expose a new unauthenticated bridge or upload founder/private context.
+
+## Release and installation
+Feature branch cto/ted-cloud-admission. No merge or installation implied.
+IMPORTANT: live router policy_version=4; candidate baseline policy_version=5
+contains other changes. Do not run the broad install.py or overwrite live router
+with this whole file. Prepare a scoped, preimage-hash-checked delta for BOTH
+Ted profile task-router/router.py and /usr/local/libexec/lhm-task-router/router.py.
+Back up exact files, ownership and mode. Deploy only an approved immutable commit.
+No service restart is needed for a new short-lived MCP process; preserve active
+processes and workers. Reverify dm2712798 via Ted's authenticated BasicOps bridge,
+then verify actual target runtime before claiming restored capability.
+Rollback restores the exact two backups; do not change queue/session state.
+Source/live drift and remaining hosted supervisor prevent a restoration claim.
+
+## Learning handback
+Do not treat safety restrictions as a global cancellation. Distinguish provider
+from execution environment and session URL from runtime attestation. Use installed
+CLI help alongside current official docs: Claude --environment selects a
+self-hosted ccpool in the inspected release, and --cloud refuses non-TTY launch.
+Existing unrelated LEARNED.md entries were reviewed and preserved outside scope.
