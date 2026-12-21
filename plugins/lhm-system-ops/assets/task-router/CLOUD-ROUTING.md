@@ -203,3 +203,62 @@ actual grant/config checks and one returned mhealth Search Analytics row.
 All sixteen GSC tests and version/parity/diff checks pass. Same-runtime QA/security
 passes; no independent review claimed. Rollback retains adfafd8 source and leaves
 its new unexposed bridge unit stopped. Existing Ted router hashes remain intact.
+
+## Verified Cloud query and hosted tracking candidate
+Current state supersedes the historical pending entries above: Michael approved
+4d9e52b, its exact five-file bridge package is installed, and the authenticated
+Funnel is active. The SAME saved Anthropic-hosted session returned HTTP 200 and
+one row from the exact task/property-bound bridge. Expanded command output was
+read independently: final web/page data, 2026-12-11 to 2026-12-17, row_limit 1.
+The clean source checkout remained unchanged. Completed task capability disabled;
+Composio project key never left the host. Metrics are client evidence retained in
+the protected operational receipt and canonical client note, not this source repo.
+
+Research: Codex environment discovery returns only a runnable default environment
+with no repository attached. Do not reuse that identifier as proof of a VPS CLI
+Cloud environment/repository binding. No Codex Cloud task was started. Antigravity
+still requires its supported interactive remote-project handoff, not --print.
+
+Engineering: hosted_dispatch.py now integrates exact registered existing-session
+adoption with router admission, durable reservation, dispatcher polling and normal
+Ted status/handback. Bind instruction hash, task, client, provider/runtime, source
+commit and session URL. Unregistered requests remain fail-closed. There is NO new
+unattended launch claim: Claude's already-verified session is adopted; Codex and
+Antigravity still need their own repository/runtime/connector evidence. Provider
+result text alone cannot attest runtime. Only bounded root-owned evidence files
+are accepted; this is an operator evidence import, not an unauthenticated callback.
+Hosted requests cannot enter prepare()/launch() for a local worker. Hosted polling
+has no local systemd worker timeout; evidence/authority failures retain the saved
+session and return blocked_on_evidence without terminating unrelated work.
+
+QA: exact-session admission, restart/progress/result tracking, fixed identity,
+missing runtime/result evidence, client mismatch, provider-writable/symlink refusal,
+existing-local-executor refusal, later human stop and idempotent BasicOps handback
+are tested. Same runtime executes separate research/engineering/QA/security passes;
+no independent review claimed.
+
+Security: task-scoped configured adoption does not enable arbitrary Cloud launch
+or change OAuth scopes. No project credentials or private vault snapshots enter
+hosted session bindings. Existing root-controlled task-router.json gains one exact
+binding; new evidence files live under /var/lib/lhm-task-router/hosted-evidence/.
+Live profile's scoped-approval and prototype-feedback policies must survive the
+scoped delta. Never replace the profile with the canonical whole router.
+
+Release: prepare_hosted_repair.py accepts only the observed two router preimages
+and installed dispatcher preimage, produces candidates without installing, and
+preserves unrelated feedback-completion logic. Install modules hosted_dispatch.py
+and hosted_state.py in both module roots, the exact generated router candidates
+in their two destinations, and the generated host dispatcher candidate. Root-owned
+binding/evidence registration is separate from source. No active worker restart,
+main merge or automatic task claim is implied. The current BasicOps task is
+Accepted and owned by Michael; preview is read-only. Dispatch requires normal Ted
+ownership/In Progress authority and must not overwrite a human handoff silently.
+Rollback restores exact backed-up files/config and retains queues and saved Cloud
+session. The new tracking candidate still requires exact-commit deployment approval.
+
+Final QA/security: 66 focused regressions pass. A staged generated profile router
+successfully previewed the live task via Ted's authenticated BasicOps API without
+mutation. Target-mismatched local receipts cannot masquerade as hosted sessions.
+Version/parity/diff checks pass. Exact preimages, generated hashes, registration,
+rollout and rollback are recorded in HOSTED-TRACKING-INSTALL.md. No candidate files
+were installed by the staged QA. Existing task ownership remains with Michael.

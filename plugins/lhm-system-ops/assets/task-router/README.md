@@ -146,3 +146,15 @@ The handover allowlist includes the official Fathom connector (`https://api.fath
 Verification must use the handover settings and worker identity. Check Fathom with `claude mcp list`. For the local GA4 server, test MCP initialize, tools/list and the read-only `get_account_summaries` call; the Claude connector-status list may omit local servers supplied through the launch flag. Report authentication failures separately from allowlist omissions. Existing sessions need a fresh handover or reconnection before newly available tools can be assumed.
 
 Live verification on 2026-11-07 (Australia/Melbourne): Fathom reported Connected; GA4 initialization, tool discovery and account-summary read passed under claudeworker. No client reports or transcripts were retrieved for this check.
+
+## Registered hosted-session tracking
+
+Explicit hosted requests can adopt an existing independently verified session via
+an exact root-controlled `hosted_bindings` entry. See `hosted_dispatch.py` for its
+binding fields. Evidence is read only from the supervisor's root-owned
+`hosted-evidence/<request_id>.json`; providers have no callback write access.
+The durable reservation prevents duplicate executors across restarts. Ted uses the
+same status and idempotent handback machinery, with the genuine hosted session URL.
+Unregistered Cloud requests and unsupported Antigravity session URLs remain gated;
+this adoption path does not claim unattended launch or connector provisioning.
+Use `prepare_hosted_repair.py` for the observed drifted installation, not install.py.

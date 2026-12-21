@@ -30,6 +30,13 @@ def atomic(path, value):
 
 
 def session_link(provider, thread_id, config, receipt):
+    if receipt.get('execution_target'):
+        from hosted_dispatch import validate_session
+        try:
+            validate_session(receipt)
+        except (ValueError, TypeError):
+            return None
+        return receipt['chat_url']
     if provider == 'codex':
         try:
             thread_id = str(uuid.UUID(thread_id or ''))
@@ -224,9 +231,12 @@ class Router:
                and re.search(r'\b(stop|cancel|hold|pause)\b', plain(m.get('message', '')), re.I) for m in messages):
             raise ValueError('A later human stop/hold supersedes this instruction')
         target_environment = execution_target(instruction)
+        hosted = None
         if target_environment:
-            raise ValueError("Explicit execution target " + target_environment
-                             + " requires a verified hosted adapter; not submitted; no VPS substitution")
+            from hosted_dispatch import binding
+            hosted = binding(self.config, task_id=task_id, instruction_id=instruction_message_id,
+                             instruction_sha256=hashlib.sha256(msg['message'].encode()).hexdigest(),
+                             target=target_environment)
         self.check_freshness()
         context_messages = [{'id': m['id'], 'author': actor(m), 'text': plain(m.get('message', ''))}
                             for m in messages if m.get('id') != instruction_message_id
@@ -237,9 +247,18 @@ class Router:
         discussion = '\n'.join(m['text'] for m in context_messages)
         client = resolve_client(task, self.config['clients'], discussion)
         provider, reason = choose(plain(task['title']), plain(task.get('description', '')) + '\n' + discussion, instruction)
+        if hosted:
+            from hosted_dispatch import PROVIDERS
+            if hosted['client_id'] != client:
+                raise ValueError('Hosted client binding conflicts with canonical lookup')
+            provider, reason = PROVIDERS[target_environment], 'Explicit verified hosted session'
         existing = self.state / f'{task_id}.json'
         resume = None
         handoff = None
+        if hosted and existing.exists():
+            old = json.loads(existing.read_text())['request']
+            if old.get('hosted_binding') != hosted:
+                raise ValueError('Existing executor differs; reconcile before hosted handoff')
         if existing.exists():
             old = json.loads(existing.read_text())['request']
             if old['instruction_message_id'] == instruction_message_id:
@@ -273,6 +292,8 @@ class Router:
                    'client_id': client, 'client': target, 'provider': provider, 'reason': reason,
                    'reviewer_id': self.config['reviewer_id'],
                    'permission_ceiling': 'prepare_for_review', 'context_messages': context_messages}
+        if hosted:
+            request.update(execution_target=target_environment, hosted_binding=hosted)
         if provider == 'claude':
             request['handoff_mode'] = 'provider_conversation'
         links = Links()
@@ -283,6 +304,8 @@ class Router:
         request['source_links'] = sorted(set(u for u in links.urls if u.startswith('https://')))[:40]
         if execution_handoff(provider, instruction):
             request.update(handoff_mode='provider_execution', permission_ceiling='provider_tool_approval')
+        if hosted:
+            request.update(handoff_mode='hosted_review', permission_ceiling='prepare_for_review')
         if provider == 'claude':
             from capabilities import contract
             request.update(contract(request))
@@ -323,7 +346,7 @@ class Router:
     def preview(self, task_id, instruction_message_id):
         _, request = self.contract(task_id, instruction_message_id)
         return {k: request[k] for k in ['task_id', 'task_url', 'client_id', 'provider', 'reason', 'permission_ceiling',
-                'agent', 'entry_skill', 'required_skills', 'required_connectors', 'optional_skills', 'optional_connectors'] if k in request}
+                'execution_target', 'agent', 'entry_skill', 'required_skills', 'required_connectors', 'optional_skills', 'optional_connectors'] if k in request}
 
     def submit(self, task_id, instruction_message_id):
         task, request = self.contract(task_id, instruction_message_id)
@@ -370,6 +393,8 @@ class Router:
         request = saved['request']
         run = self.queue / 'runs' / request['request_id']
         receipt = json.loads((run / 'receipt.json').read_text()) if (run / 'receipt.json').exists() else {'status': 'queued'}
+        if request.get('execution_target') != receipt.get('execution_target'):
+            receipt = {'status': 'failed', 'error': 'Execution target receipt mismatch'}
         result = {k: request[k] for k in ['task_id', 'task_url', 'request_id', 'provider', 'reason', 'client_id', 'title']}
         result.update(receipt)
         delivery_path = run / 'delivery.json'

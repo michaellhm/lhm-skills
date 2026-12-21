@@ -110,6 +110,8 @@ def copy_prior(request, workspace):
 
 
 def prepare(request):
+    if request.get('execution_target'):
+        raise ValueError('Hosted request cannot enter a local provider worker')
     request_id, provider = request['request_id'], request['provider']
     if provider not in {'codex', 'claude'}:
         raise ValueError('Invalid provider')
@@ -190,6 +192,8 @@ def prepare(request):
 
 
 def launch(request, run, client_root):
+    if request.get('execution_target'):
+        raise ValueError('Hosted request cannot enter a local provider worker')
     provider, request_id = request['provider'], request['request_id']
     uid = 10001 if provider == 'codex' else 10002
     home = '/home/' + ('codexworker' if provider == 'codex' else 'claudeworker')
@@ -273,7 +277,13 @@ def tick():
             # Save a durable admission receipt BEFORE starting a provider. A restart never duplicates it.
             atomic(run / 'receipt.json', {'status': 'starting', 'provider': request['provider'], 'request_id': request_id,
                                          'started_at': int(time.time())})
-            prepare(request)
+            if request.get('execution_target'):
+                from hosted_dispatch import track
+                current = track(request, WORK / 'hosted-evidence', WORK / 'hosted-reservations')
+                current['started_at'] = int(time.time())
+                atomic(run / 'receipt.json', current)
+            else:
+                prepare(request)
         except Exception as exc:
             atomic(run / 'receipt.json', {'status': 'failed', 'error': str(exc)[:1200]})
         path.rename(BASE / 'processed' / path.name)
@@ -283,6 +293,17 @@ def tick():
         receipt = json.loads(read(run / 'receipt.json'))
         if receipt['status'] in {'needs_review', 'failed'}:
             continue
+        if receipt.get('execution_target'):
+            from hosted_dispatch import track
+            try:
+                request = verified(run.name)  # Recheck human authority/stops before polling.
+                current = track(request, WORK / 'hosted-evidence', WORK / 'hosted-reservations')
+                current['started_at'] = receipt.get('started_at', int(time.time()))
+            except Exception:
+                current = {**receipt, 'status': 'blocked_on_evidence',
+                           'error': 'Hosted authority/evidence recheck failed; preserve saved session, no relaunch'}
+            atomic(run / 'receipt.json', current)
+            continue  # Hosted sessions have no local worker unit or local timeout.
         work = WORK / run.name
         provider_receipt = work / 'receipt.json'
         if provider_receipt.exists():

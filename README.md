@@ -395,3 +395,5 @@ CTO visible repair handoff: investigation packages findings into one `*The Inter
 TED hosted routing repair: bounded “Do not make site changes” restrictions no longer reject direct work authority. Explicit Claude Cloud, Codex Cloud and Antigravity requests fail closed before VPS dispatch until hosted prerequisites are verified. Hosted launch plans and provider gaps are recorded in the task-router CLOUD-ROUTING.md contract. Skill count is unchanged.
 
 The GSC Cloud bridge supports explicit per-client property/account registry bindings, multiple verified identities, read-only scope checks and cross-client isolation. Pending identities and unregistered properties remain blocked.
+
+Ted can adopt an operator-verified hosted session bound to the exact human instruction, client and source commit. Root-controlled evidence supplies progress/results; restart retains the same session. New hosted launches remain gated on provider setup. The mhealth pilot verified a real Anthropic Cloud GSC query through the scoped bridge.

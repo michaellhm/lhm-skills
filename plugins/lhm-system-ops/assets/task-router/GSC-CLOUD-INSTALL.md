@@ -1,6 +1,8 @@
 # Scoped Cloud transport candidate
 
-Status: prepared, not installed or publicly exposed.
+Status: bridge 4d9e52b installed and Funnel activated with explicit approval.
+The existing Anthropic Cloud session returned HTTP 200 and one mhealth row.
+Its completed task capability is disabled. The steps below document the rollout.
 
 The primary connection's actual grant is exactly webmasters.readonly and its
 exact mhealth Search Analytics query succeeded in the VPS preflight.
@@ -29,7 +31,7 @@ in Git, task discussions or a model prompt.
 The server binds ONLY 127.0.0.1:8743. To reach it from the Anthropic-managed VM,
 the proposed HTTPS proxy is Tailscale Funnel on
 hermes-vps.tail84f48c.ts.net:443 to loopback port 8743.
-No Serve/Funnel configuration currently exists. Enabling this creates a NEW
+At initial preparation no Serve/Funnel configuration existed. Enabling creates a NEW
 internet-reachable authenticated endpoint and needs explicit approval.
 Do not change tailnet policy, DNS or existing service ports automatically.
 
