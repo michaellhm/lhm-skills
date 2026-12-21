@@ -1,15 +1,13 @@
 """Account-bound Composio driver behind the property facade; never expose directly."""
 import json
 import os
+import re
 import stat
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 from gsc_cloud_readonly import ReadOnlyGSC, SCOPE, QUERY, INSPECT
 
-ACCOUNT = 'ca_YGvxE2ji9qlM'
-AUTH_CONFIG = 'ac_GfY6Jku4-0SK'
-USER = 'pg-test-6e45232f-2c16-4e16-96ee-f8cf6ad981e7'
 BASE = 'https://backend.composio.dev/api/v3.1'
 
 
@@ -19,7 +17,15 @@ class NoRedirect(HTTPRedirectHandler):
 
 
 class Transport:
-    def __init__(self, secret_path, request=None):
+    def __init__(self, secret_path, request=None, *, binding):
+        self.binding = dict(binding)
+        if set(self.binding) != {'account_id','auth_config_id','user_id','property_url'}:
+            raise ValueError('Exact registry binding required')
+        self.account_id = self.binding['account_id']
+        self.auth_config_id = self.binding['auth_config_id']
+        self.user_id = self.binding['user_id']
+        if any(not re.fullmatch(r'[A-Za-z0-9_-]{1,180}',str(value)) for value in [self.account_id,self.auth_config_id,self.user_id]):
+            raise ValueError('Invalid provider binding identifier')
         self.secret_path = Path(secret_path)
         self.request = request or self._request
         self.verified = False
@@ -46,10 +52,10 @@ class Transport:
             raise RuntimeError('Composio request failed with HTTP '+str(exc.code)) from None
 
     def facade(self):
-        account=self.request('GET','/connected_accounts/'+ACCOUNT)
-        auth=self.request('GET','/auth_configs/'+AUTH_CONFIG)
-        if (account.get('id') != ACCOUNT or account.get('status','').upper() != 'ACTIVE'
-                or account.get('auth_config',{}).get('id') != AUTH_CONFIG):
+        account=self.request('GET','/connected_accounts/'+self.account_id)
+        auth=self.request('GET','/auth_configs/'+self.auth_config_id)
+        if (account.get('id') != self.account_id or account.get('status','').upper() != 'ACTIVE'
+                or account.get('auth_config',{}).get('id') != self.auth_config_id):
             raise ValueError('Active account/auth-config binding differs')
         # Exact grant evidence is mandatory. Configured/requested scopes alone
         # do not prove what an existing Google token can access.
@@ -63,13 +69,13 @@ class Transport:
         if configured != [SCOPE]:
             raise ValueError('Configured scope differs from verified grant')
         self.verified=True
-        return ReadOnlyGSC(self.execute,account_id=ACCOUNT,granted_scopes=scopes,scope_verified=True)
+        return ReadOnlyGSC(self.execute,account_id=self.account_id,granted_scopes=scopes,scope_verified=True,property_url=self.binding['property_url'])
 
     def execute(self,tool,arguments,*,account_id):
-        if not self.verified or account_id != ACCOUNT or tool not in {QUERY,INSPECT}:
+        if not self.verified or account_id != self.account_id or tool not in {QUERY,INSPECT}:
             raise ValueError('Verified bounded transport required')
         result=self.request('POST','/tools/execute/'+tool,
-                            {'connected_account_id':ACCOUNT,'user_id':USER,'arguments':arguments})
+                            {'connected_account_id':self.account_id,'user_id':self.user_id,'arguments':arguments})
         if result.get('successful') is not True:
             raise RuntimeError('Read-only GSC query failed; provider detail retained upstream')
         return result.get('data',{})

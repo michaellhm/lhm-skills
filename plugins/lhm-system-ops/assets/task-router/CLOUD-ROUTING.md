@@ -134,3 +134,25 @@ Antigravity official Remote Agents limitations explicitly exclude --print:
 https://antigravity.google/docs/remote-agents/#current-limitations
 Use its supported interactive hosted project handoff; never claim unattended
 print-mode hosted dispatch. No Antigravity session has been launched.
+
+## Reusable multi-client bridge
+Michael authorised a reusable bridge and an additional agency analytics identity.
+gsc_registry.py requires an explicit approved client/property/identity mapping.
+The generalised facade validates the exact bound property and inspection prefix
+before outbound calls. Transport now requires a registry binding; no production
+account ID/user is embedded as a default in the driver. Identities marked pending
+cannot be selected. Unregistered properties and cross-client queries fail closed.
+Ten GSC tests pass, including reuse and cross-client isolation.
+
+Shared records conflict on analytics identity: verified sign-ins and explicit
+prior confirmations identify lhmktganalytics@gmail.com; onboarding templates also
+record lhmanalytics@gmail.com. User clarification requested before a second
+Google connection. Email text alone never establishes access.
+Do not mark all properties approved or enumerate unrelated accounts merely
+because the bridge supports multiple clients. Preserve one task-bound property.
+
+Native Antigravity app is installed and has an existing running execution.
+No interactions were made with that execution; do not restart or interrupt it.
+Native app activity is not proof of a Google-hosted Remote Agents runtime.
+The bridge key creation/provisioning and exact-commit deployment of follow-up
+source remain pending; no GSC query has run and hosted dispatch is incomplete.

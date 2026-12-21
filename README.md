@@ -393,3 +393,5 @@ Approved Claude implementation handoff: exact human approval plus task/source co
 CTO visible repair handoff: investigation packages findings into one `*The Intervention` task and a persistent paired Codex chat. Michael continues feedback and approvals there; scoped source preparation, publishing, merge and deployment remain distinct. No new skill was added.
 
 TED hosted routing repair: bounded “Do not make site changes” restrictions no longer reject direct work authority. Explicit Claude Cloud, Codex Cloud and Antigravity requests fail closed before VPS dispatch until hosted prerequisites are verified. Hosted launch plans and provider gaps are recorded in the task-router CLOUD-ROUTING.md contract. Skill count is unchanged.
+
+The GSC Cloud bridge supports explicit per-client property/account registry bindings, multiple verified identities, read-only scope checks and cross-client isolation. Pending identities and unregistered properties remain blocked.

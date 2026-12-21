@@ -9,17 +9,24 @@ INSPECT = 'GOOGLE_SEARCH_CONSOLE_INSPECT_URL'
 
 
 class ReadOnlyGSC:
-    def __init__(self, execute, *, account_id, granted_scopes, scope_verified=False):
+    def __init__(self, execute, *, account_id, granted_scopes, scope_verified=False, property_url=PROPERTY):
         if not scope_verified or set(granted_scopes) != {SCOPE}:
             raise ValueError('Verified exact read-only Google grant required')
         if not isinstance(account_id, str) or not account_id.strip():
             raise ValueError('Exact active account binding required')
+        parsed = urlsplit(property_url)
+        if (parsed.scheme != 'https' or not parsed.hostname or parsed.netloc != parsed.hostname
+                or parsed.query or parsed.fragment or not property_url.endswith('/')):
+            raise ValueError('Exact HTTPS URL-prefix property required')
+        self.property_url = property_url
+        self.property_host = parsed.hostname
+        self.property_path = parsed.path
         self.execute = execute
         self.account_id = account_id
 
     def call(self, tool, arguments):
-        if not isinstance(arguments, dict) or arguments.get('site_url') != PROPERTY:
-            raise ValueError('Only exact mhealth URL-prefix property is allowed')
+        if not isinstance(arguments, dict) or arguments.get('site_url') != self.property_url:
+            raise ValueError('Only the task-bound URL-prefix property is allowed')
         if tool == QUERY:
             allowed = {'site_url','start_date','end_date','row_limit','start_row',
                        'dimensions','search_type','data_state','aggregation_type',
@@ -39,8 +46,8 @@ class ReadOnlyGSC:
             if set(arguments) - {'site_url','inspection_url','language_code'}:
                 raise ValueError('Unknown inspection arguments')
             u = urlsplit(arguments.get('inspection_url',''))
-            if u.scheme != 'https' or u.netloc != 'www.mhealth.com.au' or u.username or u.password or u.fragment:
-                raise ValueError('Inspection URL must be under exact mhealth host')
+            if u.scheme != 'https' or u.netloc != self.property_host or not u.path.startswith(self.property_path) or u.username or u.password or u.fragment:
+                raise ValueError('Inspection URL must be under the task-bound property')
         else:
             # In particular: no ADD_SITE, sitemap submission, generic proxy,
             # list_sites (unrelated property disclosure), account or OAuth tools.
