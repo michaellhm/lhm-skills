@@ -1,6 +1,5 @@
 """Supported hosted launch plans. No credentials, shell interpolation or local fallback."""
 import re
-from urllib.parse import urlparse
 
 TARGETS = {
     'claude_cloud': {

@@ -22,7 +22,7 @@ class RoutingTests(unittest.TestCase):
             self.router.contract(123, 'dm123')
 
     def test_stop_and_negated_work_remain_denied(self):
-        for text in ['@Ted stop investigating', '@Ted do not investigate', '@Ted pause work']:
+        for text in ['@Ted stop investigating', '@Ted do not investigate', '@Ted pause work', '@Ted investigate. Do not publish and stop work.']:
             self.messages[0]['message'] = text
             with self.assertRaises(ValueError):
                 self.router.contract(123, 'dm123')

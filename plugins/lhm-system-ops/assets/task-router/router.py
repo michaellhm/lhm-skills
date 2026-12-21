@@ -72,7 +72,8 @@ def admission_text(instruction):
     return re.sub(
         r"\b(?:do not|don't|never)\s+(?:make site changes|edit the site|modify the site|"
         r"deploy|publish|delete|send emails?)\b[^.;!?]*(?:[.;!?]|$)",
-        "", instruction, flags=re.I)
+        lambda match: match.group(0) if re.search(r"\b(stop|cancel|hold|pause)\b", match.group(0), re.I) else "",
+        instruction, flags=re.I)
 
 
 def execution_target(instruction):

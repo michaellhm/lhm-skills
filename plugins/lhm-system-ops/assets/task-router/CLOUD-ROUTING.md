@@ -86,3 +86,17 @@ No hosted session was created, and no Cloud GSC query ran. Do not alter known_ho
 transfer tokens or claim local/VPS results as Cloud evidence. Next setup owner
 must connect the registered repository through the provider's supported account
 route and approve any new scoped GSC credential/connector grant.
+
+## Follow-up implementation (not installed)
+gsc_cloud_readonly.py binds one active account and requires a verified exact
+webmasters.readonly grant before calls. It permits only Search Analytics and
+URL inspection on the exact mhealth URL-prefix property; rejects write tools,
+generic proxies, list-sites and property variants. This facade is tested source,
+not yet a Cloud-exposed endpoint: enabling generic Composio tools would bypass it.
+OAuth connection alias mhealth-readonly-cloud was initiated at Michael's explicit
+request; consent and granted-scope readback remain pending. No GSC query ran.
+hosted_state.py persists launch_unknown before submission, retains the existing
+receipt on replay/restart, and rejects a competing instruction/provider. It is
+a tested component, not a completed Ted supervisor or trusted callback endpoint.
+A regression now preserves stop/cancel/hold/pause within a prohibited-side-effect
+clause. This new candidate is not part of ce7c39f's installation approval.
