@@ -100,3 +100,37 @@ receipt on replay/restart, and rejects a competing instruction/provider. It is
 a tested component, not a completed Ted supervisor or trusted callback endpoint.
 A regression now preserves stop/cancel/hold/pause within a prohibited-side-effect
 clause. This new candidate is not part of ce7c39f's installation approval.
+
+## Corrected Platform account and driver
+Browser readback confirms corrected auth config ac_GfY6Jku4-0SK has only
+webmasters.readonly, with active account ca_YGvxE2ji9qlM bound to generated
+Platform user pg-test-6e45232f-2c16-4e16-96ee-f8cf6ad981e7.
+Saved/reloaded execution allowlist contains only Search Analytics Query and
+Inspect URL. This verifies configured scopes and active binding, not the actual
+token's granted scopes. The Connect MCP's separate session lists no account;
+do not confuse the Platform connection with the default Connect account.
+
+gsc_composio_transport.py is the account-bound driver behind ReadOnlyGSC.
+It reads an owner-only runtime key file, refuses redirects and sensitive error
+bodies, checks active account/config binding and exact actual grant evidence,
+and sends only the fixed account/user plus validated query to Composio.
+Its response-field assumptions are covered by mocked tests, not a real API
+readback; fail closed if scope metadata is absent or differs. No provider token
+is extracted. The driver is source only, not installed or Cloud-exposed.
+
+No project API key exists. Prepared key name ted-mhealth-gsc-readonly-bridge:
+Connected accounts READ, Auth configs READ, Tool execution (Legacy) WRITE only.
+“WRITE” here means permission to invoke tools, while the Google token and
+saved tool allowlist restrict invocation to the two read operations. No proxy,
+account/config writes, generic MCP or session-management access is selected.
+Key creation and secure host provisioning must be completed without a secret
+in chat. The key must remain server-side behind the property facade; exposing
+the raw project key or unrestricted Composio connection to Cloud would bypass
+the mhealth property boundary.
+
+Codex Cloud list endpoint is reachable under existing ChatGPT login (no tasks).
+An environment/repository binding is still required before any authorised pilot.
+Antigravity official Remote Agents limitations explicitly exclude --print:
+https://antigravity.google/docs/remote-agents/#current-limitations
+Use its supported interactive hosted project handoff; never claim unattended
+print-mode hosted dispatch. No Antigravity session has been launched.
