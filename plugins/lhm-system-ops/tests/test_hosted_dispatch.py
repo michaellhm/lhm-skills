@@ -40,6 +40,15 @@ class HostedDispatchTests(unittest.TestCase):
             evidence['client_id']='other'
             with self.assertRaises(ValueError):h.track(request,d,Path(d)/'reservations')
 
+    def test_current_and_legacy_codex_links_require_exact_identity(self):
+        for thread,path in [('task_saved','/codex/tasks/task_saved'),
+                            ('00000000-1111-2222-3333-444444444444','/local/00000000-1111-2222-3333-444444444444')]:
+            value={'execution_target':'codex_cloud','thread_id':thread,'chat_url':'https://chatgpt.com'+path}
+            h.validate_session(value)
+            for url in ['https://chatgpt.com'+path+'?hostId=other','https://evil.test'+path,
+                        'https://chatgpt.com/local/00000000-1111-2222-3333-555555555555']:
+                with self.assertRaises(ValueError):h.validate_session({**value,'chat_url':url})
+
     def test_runtime_and_result_evidence_cannot_be_assumed(self):
         b=fixture();request={**b,'provider':'claude','hosted_binding':b}
         for e in [{**b,'status':'needs_review','result':'x'}, {**b,'status':'needs_review','runtime_verified':True}]:
@@ -82,6 +91,16 @@ class HostedRouterTests(unittest.TestCase):
         count=len(self.messages);self.router.reconcile(123);self.assertEqual(count,len(self.messages))
         self.messages.append({'id':'dm124','user':36398,'created':2,'message':'Stop work'})
         with self.assertRaises(ValueError):self.router.contract(123,'dm123')
+
+    def test_hosted_queue_transition_does_not_report_a_failure(self):
+        self.messages[0]['message']='@Ted use Claude Cloud to investigate. Do not make site changes.'
+        b=fixture();self.router.config['hosted_bindings']={b['request_id']:b}
+        state=self.router.submit(123,'dm123');self.assertEqual(state['status'],'queued')
+        run=self.queue/'runs'/state['request_id'];run.mkdir(parents=True)
+        (run/'receipt.json').write_text(json.dumps({'status':'starting','provider':'claude'}))
+        self.assertEqual(self.router.status(123)['status'],'starting')
+        (run/'receipt.json').write_text(json.dumps({'status':'running','provider':'claude'}))
+        self.assertEqual(self.router.status(123)['status'],'failed')
 
     def test_local_receipt_cannot_claim_a_hosted_session(self):
         state=self.router.submit(123,'dm123')

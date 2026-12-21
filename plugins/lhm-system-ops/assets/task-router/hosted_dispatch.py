@@ -41,8 +41,10 @@ def validate_session(value):
         valid = (re.fullmatch(r'session_[A-Za-z0-9]+', thread) and url.scheme == 'https'
                  and url.netloc == 'claude.ai' and url.path == '/code/' + thread)
     elif target == 'codex_cloud':
-        valid = (re.fullmatch(r'task_[A-Za-z0-9]+', thread) and url.scheme == 'https'
-                 and url.netloc == 'chatgpt.com' and url.path == '/codex/tasks/' + thread)
+        legacy = re.fullmatch(r'task_[A-Za-z0-9]+', thread) and url.path == '/codex/tasks/' + thread
+        current = (re.fullmatch(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}', thread)
+                   and url.path == '/local/' + thread)
+        valid = url.scheme == 'https' and url.netloc == 'chatgpt.com' and (legacy or current)
     else:
         # No verified Antigravity session URL contract yet; never invent it.
         valid = False

@@ -397,3 +397,5 @@ TED hosted routing repair: bounded “Do not make site changes” restrictions n
 The GSC Cloud bridge supports explicit per-client property/account registry bindings, multiple verified identities, read-only scope checks and cross-client isolation. Pending identities and unregistered properties remain blocked.
 
 Ted can adopt an operator-verified hosted session bound to the exact human instruction, client and source commit. Root-controlled evidence supplies progress/results; restart retains the same session. New hosted launches remain gated on provider setup. The mhealth pilot verified a real Anthropic Cloud GSC query through the scoped bridge.
+
+Hosted tracking recognises independently verified current Codex Cloud chat URLs as well as legacy task URLs. Queued/starting hosted requests remain pending until the first target-bound receipt; mismatched running receipts fail closed.

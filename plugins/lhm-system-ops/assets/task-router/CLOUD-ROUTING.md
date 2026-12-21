@@ -262,3 +262,38 @@ mutation. Target-mismatched local receipts cannot masquerade as hosted sessions.
 Version/parity/diff checks pass. Exact preimages, generated hashes, registration,
 rollout and rollback are recorded in HOSTED-TRACKING-INSTALL.md. No candidate files
 were installed by the staged QA. Existing task ownership remains with Michael.
+
+
+## Installed fcbb39a and current-provider follow-up
+Michael approved fcbb39a and Ted/In Progress. Installation verified nine exact
+files/config/evidence records under the normal dispatcher lock. The normal route
+adopted the same Anthropic session, reached needs_review, and posted one genuine
+session link plus one result under Ted's identity. Queue entry is processed and
+there is no local provider workspace. Source changes were not merged to main.
+
+Research: current official Codex Cloud documentation distinguishes its current
+workspace runtime from Legacy Cloud. A neutral browser probe selected Cloud Default
+environment and executed five read-only commands; command receipts were expanded.
+Current chatgpt.com/local/<UUID> session URLs are genuine Cloud chats when runtime
+attestation confirms it; the word local in the URL is not host proof. The installed
+legacy CLI's cloud list does not enumerate this current browser session. Never
+claim that cloud-exec controls it or use a running ccarenv ID as a reusable config ID.
+Source: https://learn.chatgpt.com/docs/environments/cloud-environments
+
+Antigravity hosted sign-in succeeded. A neutral empty-resource project/probe was
+created without client code or GitHub grants. The provider stopped before commands
+with organization prepaid credits empty. This is a billing prerequisite, not a
+verified runtime or permission to purchase credits. Its GitHub OAuth requested
+repo and read:user; that grant was not accepted.
+
+Engineering/QA: current source accepts both exact legacy and current Codex URLs
+behind the same independent runtime/source binding. A reproduced first-status race
+is repaired: only queued/starting hosted receipts may omit a target. A running or
+terminal mismatch still fails. 68 focused regressions pass. New scoped generator
+accepts only installed fcbb39a router hashes. No new code is installed by these
+tests; the working fcbb39a handback remains intact.
+
+Security/release: new candidate changes no scopes, keys, networking or task claims.
+Publication and any approved installation follow the same immutable-commit route.
+The four-file follow-up rollout/rollback is in HOSTED-TRACKING-INSTALL.md. Same
+runtime performed separate recorded passes; no independent review claimed.

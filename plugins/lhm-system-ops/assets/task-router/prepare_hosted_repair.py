@@ -51,7 +51,9 @@ def prepare(source, kind):
         anchor="            request.update(handoff_mode='provider_execution', permission_ceiling='provider_tool_approval')\n"
         source=replace(source,anchor,anchor+"        if hosted:\n            request.update(handoff_mode='hosted_review', permission_ceiling='prepare_for_review')\n")
         anchor="        result = {k: request[k] for k in ['task_id', 'task_url', 'request_id', 'provider', 'reason', 'client_id', 'title']}\n"
-        source=replace(source,anchor,"        if request.get('execution_target') != receipt.get('execution_target'):\n            receipt = {'status': 'failed', 'error': 'Execution target receipt mismatch'}\n"+anchor)
+        start=canonical.index('        pending_hosted = ')
+        end=canonical.index(anchor,start)
+        source=replace(source,anchor,canonical[start:end]+anchor)
         # Preserve either live preview shape; add only explicit execution target.
         anchor="'provider', 'reason', 'permission_ceiling'"
         if source.count(anchor)!=1:raise ValueError('Preview shape changed')

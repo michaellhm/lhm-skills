@@ -393,7 +393,9 @@ class Router:
         request = saved['request']
         run = self.queue / 'runs' / request['request_id']
         receipt = json.loads((run / 'receipt.json').read_text()) if (run / 'receipt.json').exists() else {'status': 'queued'}
-        if request.get('execution_target') != receipt.get('execution_target'):
+        pending_hosted = (request.get('execution_target') and receipt.get('execution_target') is None
+                          and receipt.get('status') in {'queued', 'starting'})
+        if request.get('execution_target') != receipt.get('execution_target') and not pending_hosted:
             receipt = {'status': 'failed', 'error': 'Execution target receipt mismatch'}
         result = {k: request[k] for k in ['task_id', 'task_url', 'request_id', 'provider', 'reason', 'client_id', 'title']}
         result.update(receipt)

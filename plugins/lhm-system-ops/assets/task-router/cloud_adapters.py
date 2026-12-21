@@ -10,8 +10,8 @@ TARGETS = {
     },
     'codex_cloud': {
         'provider': 'codex', 'runtime': 'openai_hosted',
-        'handoff_url': 'https://chatgpt.com/codex',
-        'requirements': ['ChatGPT login', 'explicit Cloud environment ID',
+        'handoff_url': 'https://chatgpt.com/',
+        'requirements': ['ChatGPT login', 'verified saved Cloud configuration (not runtime ID)',
                          'repository connection', 'cloud-scoped connectors'],
     },
     'antigravity': {
@@ -38,6 +38,8 @@ def plan(target, prompt, *, executable, environment_id=None, project=None,
     if target == 'codex_cloud':
         if not environment_id or not re.fullmatch(r'[A-Za-z0-9_-]{1,160}', environment_id):
             raise ValueError('Verified Codex Cloud environment ID required')
+        # This installed CLI family targets Legacy Cloud. Browser Cloud proof
+        # does not establish a callable legacy environment or task namespace.
         if cli_family == 'cloud-exec':
             return [executable, 'cloud', 'exec', '--env', environment_id, prompt]
         raise ValueError('Installed Codex Cloud CLI family must be verified')
