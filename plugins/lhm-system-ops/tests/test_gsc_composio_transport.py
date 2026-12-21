@@ -16,7 +16,7 @@ class DriverTests(unittest.TestCase):
             if path.startswith('/connected_accounts/'):
                 return {'id':ACCOUNT,'status':'ACTIVE','auth_config':{'id':AUTH_CONFIG},
                         'state':{'val':{'scope':m.SCOPE}}}
-            if path.startswith('/auth_configs/'):return {'scopes':[m.SCOPE]}
+            if path.startswith('/auth_configs/'):return {'credentials':{'scopes':[m.SCOPE]},'tool_access_config':{'tools_available_for_execution':[m.QUERY,m.INSPECT]}}
             return {'successful':True,'data':{'rows':[]}}
         g=m.Transport('/unused',request=req,binding=BINDING).facade()
         with self.assertRaises(ValueError):g.call(m.QUERY,{'site_url':'https://other.example/'})
@@ -28,6 +28,6 @@ class DriverTests(unittest.TestCase):
         def req(method,path,payload=None):
             if path.startswith('/connected_accounts/'):
                 return {'id':ACCOUNT,'status':'ACTIVE','auth_config':{'id':AUTH_CONFIG},'state':{'val':{}}}
-            return {'scopes':[m.SCOPE]}
+            return {'credentials':{'scopes':[m.SCOPE]},'tool_access_config':{'tools_available_for_execution':[m.QUERY,m.INSPECT]}}
         with self.assertRaisesRegex(ValueError,'Granted'):
             m.Transport('/unused',request=req,binding=BINDING).facade()

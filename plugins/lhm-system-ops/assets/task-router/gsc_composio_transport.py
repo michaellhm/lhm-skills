@@ -64,10 +64,13 @@ class Transport:
         if isinstance(scopes,str):scopes=scopes.replace(',',' ').split()
         if not isinstance(scopes,list) or set(scopes)!={SCOPE}:
             raise ValueError('Granted read-only scope unavailable or broader than approved')
-        configured=auth.get('scopes')
+        configured=auth.get('credentials',{}).get('scopes')
         if isinstance(configured,str):configured=configured.replace(',',' ').split()
         if configured != [SCOPE]:
             raise ValueError('Configured scope differs from verified grant')
+        allowed=auth.get('tool_access_config',{}).get('tools_available_for_execution')
+        if not isinstance(allowed,list) or set(allowed)!={QUERY,INSPECT}:
+            raise ValueError('Composio execution allowlist differs')
         self.verified=True
         return ReadOnlyGSC(self.execute,account_id=self.account_id,granted_scopes=scopes,scope_verified=True,property_url=self.binding['property_url'])
 

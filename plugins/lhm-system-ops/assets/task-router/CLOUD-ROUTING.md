@@ -156,3 +156,28 @@ No interactions were made with that execution; do not restart or interrupt it.
 Native app activity is not proof of a Google-hosted Remote Agents runtime.
 The bridge key creation/provisioning and exact-commit deployment of follow-up
 source remain pending; no GSC query has run and hosted dispatch is incomplete.
+
+## Live account/preflight reconciliation
+Bridge key is provisioned root:root 0600; its contents were never displayed.
+Both actual account grants and configured scopes are exactly webmasters.readonly.
+Live API readback locates configured scopes under credentials.scopes and the
+execution restriction under tool_access_config.tools_available_for_execution;
+the driver and tests now use these observed fields.
+
+Agency analytics ca_Odt2HTZmvAGp is active but has insufficient mhealth property
+permission (Google 403). Primary ca_YGvxE2ji9qlM succeeds: final web/page query,
+2026-12-11 through 2026-12-17, row_limit=1, one row, 22 clicks/417 impressions.
+This is a VPS backend preflight only, NOT Cloud query evidence.
+No site permission grants or unrelated property reads were made.
+
+Engineering: gsc_http_bridge.py provides loopback-only POST facade, task-bound
+hashed bearer with expiry and fixed property injected server-side. Project key
+stays in systemd credentials, outside the Cloud VM. Candidate unit uses
+DynamicUser and filesystem/process hardening.
+QA: fourteen GSC tests pass, including invalid bearer, expiry, fixed-property,
+unknown write route, registry isolation and actual-grant fail-closed fixtures.
+Security: no nginx/Caddy or existing Tailscale Serve/Funnel config is active.
+Proposed new public transport requires explicit network-boundary approval.
+Release: exact scoped install, acceptance and rollback are in GSC-CLOUD-INSTALL.md.
+Same runtime performed these recorded passes; no independent review claimed.
+Cloud pilot and Ted hosted supervisor remain incomplete.

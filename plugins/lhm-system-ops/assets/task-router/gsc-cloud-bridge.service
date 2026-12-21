@@ -1,0 +1,24 @@
+[Unit]
+Description=Task-bound read-only GSC Cloud facade
+After=network-online.target
+[Service]
+Type=simple
+DynamicUser=yes
+WorkingDirectory=/opt/lhm-gsc-cloud/APPROVED_COMMIT
+ExecStart=/usr/bin/python3 /opt/lhm-gsc-cloud/APPROVED_COMMIT/gsc_http_bridge.py
+LoadCredential=composio.key:/etc/lhm-bridge/composio-gsc-readonly.key
+LoadCredential=bridge.json:/etc/lhm-bridge/gsc-cloud-bridge.json
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+UMask=0077
+Restart=on-failure
+[Install]
+WantedBy=multi-user.target
