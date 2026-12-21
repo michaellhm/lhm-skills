@@ -31,3 +31,30 @@ class DriverTests(unittest.TestCase):
             return {'credentials':{'scopes':[m.SCOPE]},'tool_access_config':{'tools_available_for_execution':[m.QUERY,m.INSPECT]}}
         with self.assertRaisesRegex(ValueError,'Granted'):
             m.Transport('/unused',request=req,binding=BINDING).facade()
+
+class CredentialFileTests(unittest.TestCase):
+    def test_group_readable_ordinary_file_is_rejected(self):
+        import tempfile,os
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'key';p.write_text('test-key');p.chmod(0o440)
+            with self.assertRaises(ValueError):
+                m.Transport(p,binding=BINDING)._request('GET','/test')
+
+    def test_protected_systemd_credential_is_accepted(self):
+        import tempfile,os,json
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        class Response:
+            def __enter__(self):return self
+            def __exit__(self,*args):pass
+            def read(self,*args):return b'{"status":"ok"}'
+        class Opener:
+            def open(self,*args,**kwargs):return Response()
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'key';p.write_text('test-key');p.chmod(0o440)
+            real=os.fstat
+            def metadata(fd):
+                st=real(fd)
+                return SimpleNamespace(st_mode=st.st_mode,st_size=st.st_size,st_nlink=st.st_nlink,st_uid=0,st_gid=os.getegid())
+            with patch.dict(os.environ,{'CREDENTIALS_DIRECTORY':d}),patch.object(m.os,'fstat',side_effect=metadata),patch.object(m,'build_opener',return_value=Opener()):
+                self.assertEqual(m.Transport(p,binding=BINDING)._request('GET','/test'),{'status':'ok'})

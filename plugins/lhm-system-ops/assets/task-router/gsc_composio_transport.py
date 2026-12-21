@@ -34,8 +34,17 @@ class Transport:
         fd=os.open(self.secret_path,os.O_RDONLY|os.O_NOFOLLOW)
         with os.fdopen(fd) as f:
             st=os.fstat(f.fileno())
-            if not stat.S_ISREG(st.st_mode) or st.st_mode & 0o077 or st.st_size > 4096:
-                raise ValueError('Owner-only bounded credential file required')
+            credential_dir=os.environ.get('CREDENTIALS_DIRECTORY')
+            directory=self.secret_path.parent.stat()
+            managed_credential=bool(
+                credential_dir and self.secret_path.parent.resolve()==Path(credential_dir).resolve()
+                and st.st_uid==0 and st.st_gid in {0,os.getegid()}
+                and stat.S_IMODE(st.st_mode)==0o440
+                and directory.st_uid in {0,os.geteuid()}
+                and not directory.st_mode & 0o022)
+            if (not stat.S_ISREG(st.st_mode) or st.st_size>4096 or st.st_nlink!=1
+                    or (st.st_mode & 0o077 and not managed_credential)):
+                raise ValueError('Owner-only file or protected systemd credential required')
             key=f.read().strip()
         if not key or '\n' in key:
             raise ValueError('Invalid bridge credential')

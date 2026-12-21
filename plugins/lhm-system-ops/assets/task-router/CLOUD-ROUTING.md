@@ -181,3 +181,25 @@ Proposed new public transport requires explicit network-boundary approval.
 Release: exact scoped install, acceptance and rollback are in GSC-CLOUD-INSTALL.md.
 Same runtime performed these recorded passes; no independent review claimed.
 Cloud pilot and Ted hosted supervisor remain incomplete.
+
+## Approved deployment attempted; systemd credential compatibility repair
+adfafd8's five files were installed with exact manifest hashes, root-only
+task capability/config and the approved hardened DynamicUser unit.
+Invalid token returned 401; property injection and write-route returned 400.
+The positive installed HTTP check returned 400 because systemd LoadCredential
+mounts are root:root 0440 on this host, unlike the 0600 source credential.
+The original driver rejected the mounted credential. The new bridge service
+was stopped before Funnel/public exposure. No existing worker was restarted.
+
+Candidate repair accepts 0440 only at CREDENTIALS_DIRECTORY, with root-owned
+file, root/service group, protected directory, regular single-link bounded file.
+Ordinary group-readable files remain rejected. Root-only source key is unchanged.
+Regression coverage includes ordinary 0440 refusal and protected credential
+acceptance. This is a new immutable candidate; adfafd8 approval does not name it.
+No Funnel configuration was created; the saved Cloud pilot is still pending.
+
+Real systemd QA passed with DynamicUser UID 64301, mounted credential mode 0440,
+actual grant/config checks and one returned mhealth Search Analytics row.
+All sixteen GSC tests and version/parity/diff checks pass. Same-runtime QA/security
+passes; no independent review claimed. Rollback retains adfafd8 source and leaves
+its new unexposed bridge unit stopped. Existing Ted router hashes remain intact.
