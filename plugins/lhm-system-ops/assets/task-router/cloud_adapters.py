@@ -1,5 +1,7 @@
 """Supported hosted launch plans. No credentials, shell interpolation or local fallback."""
 import re
+import json
+from urllib.parse import urlsplit
 
 TARGETS = {
     'claude_cloud': {
@@ -80,3 +82,46 @@ def claude_launch_receipt(output):
     return {'status': 'submitted', 'thread_id': match.group(1),
             'chat_url': 'https://claude.ai/code/' + match.group(1),
             'runtime_verified': False}
+
+
+def claude_followup_plan(thread_id, *, executable):
+    """Existing hosted session only. Caller supplies bounded prompt on stdin.
+
+    A fresh --cloud description requires a terminal in the verified CLI; -p
+    must never be used to approximate a new hosted launch or local fallback.
+    """
+    if (not isinstance(executable, str) or not executable.startswith('/')
+            or not isinstance(thread_id, str)
+            or not re.fullmatch(r'session_[A-Za-z0-9]{1,160}', thread_id)):
+        raise ValueError('Exact saved Claude Cloud session and verified executable required')
+    return [executable, '-p', '--cloud', thread_id, '--output-format', 'json']
+
+
+def claude_followup_receipt(output, *, expected_thread_id):
+    """Validate a send acknowledgement, never assert runtime or completion.
+
+    Missing/malformed output and identity mismatches are ambiguous sends. The
+    caller must reserve before sending and reconcile, rather than auto-retry.
+    """
+    claude_followup_plan(expected_thread_id, executable='/verified/claude')
+    if not isinstance(output, str) or len(output.encode()) > 32768:
+        raise ValueError('Bounded Claude Cloud JSON acknowledgement required')
+    try:
+        value = json.loads(output)
+    except (ValueError, TypeError) as exc:
+        raise ValueError('Ambiguous Claude Cloud send; reconcile without retry') from exc
+    if not isinstance(value, dict) or value.get('session_id') != expected_thread_id:
+        raise ValueError('Claude Cloud acknowledgement session mismatch')
+    if value.get('ok') is not True:
+        raise ValueError('Claude Cloud send not acknowledged; reconcile without retry')
+    if not isinstance(value.get('url'), str):
+        raise ValueError('Claude Cloud acknowledgement URL required')
+    url = urlsplit(value['url'])
+    if (url.scheme != 'https' or url.netloc != 'claude.ai'
+            or url.path != '/code/' + expected_thread_id or url.fragment
+            or (url.query and url.query != 'from=cli&m=0')):
+        raise ValueError('Claude Cloud acknowledgement URL mismatch')
+    return {'status': 'queued', 'thread_id': expected_thread_id,
+            'chat_url': 'https://claude.ai/code/' + expected_thread_id,
+            'runtime_verified': False, 'result_verified': False,
+            'local_fallback': False}

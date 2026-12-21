@@ -323,3 +323,32 @@ Release: source candidate only, with scoped preimage-gated deployment instructio
 in NATIVE-CODEX-INSTALL.md. Exact-commit approval is required before installing
 these new adapter files. cbb755f itself is installed and its queued-status fix and
 existing single mhealth handback were verified.
+
+## Verified Claude follow-up contract
+
+The official Claude CLI's native new-session `--cloud <description>` launch was
+verified using its required terminal mode and a tiny neutral repository. A piped
+new-session launch was rejected before submission. Do not drop `--cloud`, add
+`--environment ccpool_...`, or treat a local print run as a hosted substitute.
+
+The existing-session interface is different: `-p --cloud <session_id>
+--output-format json`, with the bounded prompt on stdin. Actual neutral testing
+returned `{ok:true,session_id,url}` and the same saved Cloud session visibly
+replied. This validates message delivery, not a generic unattended result poller.
+Official contract: https://code.claude.com/docs/en/claude-code-on-the-web#send-follow-ups-from-the-cli
+
+Engineering: `claude_followup_plan` accepts only an exact supported saved session
+ID. `claude_followup_receipt` binds both JSON receiver and canonical Claude URL,
+accepts the observed official CLI query suffix, and returns queued with runtime
+and result verification false. It cannot claim running/completed work, teleport a
+session, select another environment or execute a local fallback. Callers must
+reserve before send and reconcile any ambiguous send without automatic retry.
+These are reusable adapter primitives, not an enabled production send path; no
+new root binding, task message or automatic polling is registered by this change.
+The proven mhealth handback remains on its original verified adoption route.
+
+QA/security/release: four new negative/identity/queue-state tests join 85 passing
+focused regressions. Same runtime performed recorded engineering, QA and security
+passes; no independent review claimed. The source follow-up is feature-branch only
+until separately approved for installation. No credentials, client data, support
+case content, scopes, services or account settings enter this source change.
