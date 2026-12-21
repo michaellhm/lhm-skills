@@ -300,6 +300,9 @@ def tick():
                 current = track(request, WORK / 'hosted-evidence', WORK / 'hosted-reservations')
                 current['started_at'] = receipt.get('started_at', int(time.time()))
             except Exception:
+                if receipt.get('transport') == 'codex-native-cloud':
+                    from codex_native_cloud import interrupt
+                    interrupt(run.name)
                 current = {**receipt, 'status': 'blocked_on_evidence',
                            'error': 'Hosted authority/evidence recheck failed; preserve saved session, no relaunch'}
             atomic(run / 'receipt.json', current)

@@ -23,6 +23,12 @@ TARGETS = {
 }
 
 
+
+def saved_codex_environment(value):
+    return (isinstance(value,str) and value!='asenvcfg_base' and bool(re.fullmatch(
+        r'(?:[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}~)?asenvcfg_[A-Za-z0-9_-]{1,160}',value)))
+
+
 def plan(target, prompt, *, executable, environment_id=None, project=None,
          cli_family=None):
     """Construct argv only after installed CLI support and identity are verified."""
@@ -36,6 +42,11 @@ def plan(target, prompt, *, executable, environment_id=None, project=None,
             raise ValueError('Self-hosted environment override forbidden')
         return [executable, '--cloud', prompt]
     if target == 'codex_cloud':
+        if cli_family == 'native-cloud-exec':
+            if not saved_codex_environment(environment_id):
+                raise ValueError('Verified saved repository-bound configuration required, not runtime ID')
+            # Native Cloud cannot enforce local sandbox/profile flags. Prompt is stdin.
+            return [executable,'exec','--cloud','--env',environment_id,'--skip-git-repo-check','--json','-']
         if not environment_id or not re.fullmatch(r'[A-Za-z0-9_-]{1,160}', environment_id):
             raise ValueError('Verified Codex Cloud environment ID required')
         # This installed CLI family targets Legacy Cloud. Browser Cloud proof
@@ -46,6 +57,15 @@ def plan(target, prompt, *, executable, environment_id=None, project=None,
     # Official Remote Agents docs establish interactive --remote-agent, not the
     # headless combination. Do not invent unattended support from separate flags.
     raise ValueError('Antigravity remote project handoff required; unattended combination unverified')
+
+
+
+def codex_native_resume_plan(thread_id, *, executable):
+    if (not executable.startswith('/') or not re.fullmatch(
+            r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}',thread_id)):
+        raise ValueError('Exact saved native Cloud thread and verified executable required')
+    # Resume inherits the saved environment/model; never supply a new --env.
+    return [executable,'exec','resume','--cloud','--skip-git-repo-check','--json',thread_id,'-']
 
 
 def capability(target):

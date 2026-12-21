@@ -297,3 +297,29 @@ Security/release: new candidate changes no scopes, keys, networking or task clai
 Publication and any approved installation follow the same immutable-commit route.
 The four-file follow-up rollout/rollback is in HOSTED-TRACKING-INSTALL.md. Same
 runtime performed separate recorded passes; no independent review claimed.
+
+## Native launch follow-up to installed cbb755f
+
+Research: the current official CLI 0.179.0 implements native `exec --cloud`, saved
+configuration selection, JSON thread identity and UUID resume. Existing worker
+authentication passed both resume and fresh neutral Cloud launch. A real launch
+also completed through the proposed codexworker systemd sandbox. Global CLI and
+client tasks were unchanged; source verification was independently reviewed.
+
+Engineering: added a pinned official CLI worker, exact read-only repository binding,
+reserve-before-submit integration and immutable first-thread observation. Added
+idempotent uncertain-launch blocker handback and scoped client interruption on
+authority loss. No blanket provider registration or mhealth relaunch is included.
+
+Security/QA: no shell invocation or prompt on process arguments; root-controlled
+CLI, bounded requests/output, worker-owned bounded receipts, no local fallback,
+no retry after uncertainty. Source text is explicitly not automatic attestation;
+configuration version is expected rather than API-pinned. Separate same-runtime
+QA covers binding mismatch, restart/replay, timeout, callbacks, blocker recovery
+and worker isolation. No independent reviewer is claimed. Antigravity remains
+blocked on prepaid credits; no purchase or broad GitHub grant was made.
+
+Release: source candidate only, with scoped preimage-gated deployment instructions
+in NATIVE-CODEX-INSTALL.md. Exact-commit approval is required before installing
+these new adapter files. cbb755f itself is installed and its queued-status fix and
+existing single mhealth handback were verified.

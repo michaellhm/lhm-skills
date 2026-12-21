@@ -404,6 +404,7 @@ class Router:
         result['delivery'] = json.loads(delivery_path.read_text()) if delivery_path.exists() else {'artefact_state': 'pending' if result['delivery_required'] else 'not_configured'}
         result['delivery_notification'] = saved.get('delivery_notification')
         result['notification'] = saved.get('notification')
+        result['blocker_notification'] = saved.get('blocker_notification')
         result['session_notification'] = saved.get('session_notification')
         result['chat_url'] = session_link(request['provider'], receipt.get('thread_id'), self.config, receipt)
         if (run / 'result.md').exists():
@@ -419,7 +420,10 @@ class Router:
             delivery_state = delivery.get('artefact_state')
             needs_delivery = delivery_state in {'delivered', 'delivery_incomplete', 'no_files_produced'} and state.get('delivery_notification') != delivery_key(delivery)
             needs_result = state['status'] in TERMINAL and not state['notification'] and not (state.get('delivery_required') and delivery_state in {'pending', 'delivery_incomplete'})
-            if not needs_link and not needs_result and not needs_delivery:
+            blocker_key = delivery_key({'artefact_state':state['status'],'error':state.get('error')})
+            needs_blocker = (state.get('execution_target') and state['status'] in {'launch_unknown','needs_setup','blocked_on_evidence'}
+                             and state.get('blocker_notification') != blocker_key)
+            if not needs_link and not needs_result and not needs_delivery and not needs_blocker:
                 return state
             path = self.state / f'{task_id}.json'
             saved = json.loads(path.read_text())
@@ -428,6 +432,22 @@ class Router:
             task, current = self.contract(task_id, request['instruction_message_id'])
             if current != request or actor(task) not in {self.config['agent_user_id'], self.config['reviewer_id']}:
                 raise ValueError('Task changed or ownership moved; retain result without overwriting a human handoff')
+            if needs_blocker:
+                marker = 'TED hosted blocker: ' + request['request_id'] + ':' + blocker_key
+                messages = self.api('list_messages_in_task', {'taskId':task_id,'limit':50})
+                messages = messages if isinstance(messages,list) else messages.get('data',[])
+                if not any(marker in plain(m.get('message','')) and actor(m)==self.config['agent_user_id'] for m in messages):
+                    message = ('<p><strong>Hosted task needs reconciliation</strong></p><p>'
+                               + html.escape(state.get('error') or state['status'])
+                               + '</p><p>Inspect the saved provider session before continuing. Do not resubmit or start another executor; the launch or remote completion may be uncertain.</p>'
+                               + '<p>' + html.escape(marker) + ' | AI authorship: TED central router.</p>')
+                    self.api('create_message_in_task', {'taskId':task_id,'message':message})
+                    checked=self.api('list_messages_in_task', {'taskId':task_id,'limit':50})
+                    checked=checked if isinstance(checked,list) else checked.get('data',[])
+                    if not any(marker in plain(m.get('message','')) and actor(m)==self.config['agent_user_id'] for m in checked):
+                        raise ValueError('Hosted blocker readback failed')
+                saved['blocker_notification']=blocker_key
+                atomic(path,saved)
             if needs_link:
                 marker = 'TED session link: ' + request['request_id']
                 messages = self.api('list_messages_in_task', {'taskId': task_id, 'limit': 50})

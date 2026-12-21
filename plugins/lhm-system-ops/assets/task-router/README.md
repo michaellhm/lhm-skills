@@ -158,3 +158,13 @@ same status and idempotent handback machinery, with the genuine hosted session U
 Unregistered Cloud requests and unsupported Antigravity session URLs remain gated;
 this adoption path does not claim unattended launch or connector provisioning.
 Use `prepare_hosted_repair.py` for the observed drifted installation, not install.py.
+
+## Native unattended Codex Cloud
+
+`codex_native_cloud.py` adds an exact registered, read-only repository launch via
+pinned official CLI 0.179.0 and a non-root transient systemd worker. Durable
+reservation precedes submission, and ambiguous launches require reconciliation.
+This is distinct from adopting an existing session. No native binding is enabled
+by installation alone. See [NATIVE-CODEX-INSTALL.md](NATIVE-CODEX-INSTALL.md) for
+verified provider behavior, source/config limits, the eleven-file scoped rollout
+and rollback. Existing mhealth adoption remains unchanged.

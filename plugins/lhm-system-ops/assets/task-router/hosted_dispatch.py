@@ -25,13 +25,20 @@ def binding(config, *, task_id, instruction_id, instruction_sha256, target):
                 'instruction_sha256': instruction_sha256, 'execution_target': target}
     if target not in PROVIDERS or any(value.get(k) != v for k, v in expected.items()):
         raise ValueError('Hosted binding does not match the exact human instruction')
-    if (value.get('mode') != 'existing_session' or value.get('permission_ceiling') != 'prepare_for_review'
+    if (value.get('mode') not in {'existing_session','native_codex_launch'} or value.get('permission_ceiling') != 'prepare_for_review'
             or not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,79}', value.get('client_id', ''))
             or not re.fullmatch(r'[0-9a-f]{40}', value.get('source_commit', ''))
             or value.get('runtime') != RUNTIMES[target]):
         raise ValueError('Verified hosted runtime/source and review-only binding required')
-    validate_session(value)
-    return {k: value[k] for k in (*IDENTITY, 'mode', 'permission_ceiling', 'source_commit', 'runtime', 'thread_id', 'chat_url')}
+    fields=(*IDENTITY,'mode','permission_ceiling','source_commit','runtime')
+    if value['mode']=='native_codex_launch':
+        from codex_native_cloud import validate_binding
+        validate_binding(value)
+        fields+=('work_policy','environment_verified','environment_config_id','repository','environment_config_version')
+    else:
+        validate_session(value)
+        fields+=('thread_id','chat_url')
+    return {k:value[k] for k in fields}
 
 
 def validate_session(value):
@@ -83,7 +90,19 @@ def snapshot(request, registry):
 
 def track(request, registry, reservations):
     # Reserve before adoption and keep the task bound across restart/replay.
+    b=request['hosted_binding']
+    if any(request.get(k)!=b.get(k) for k in IDENTITY) or request['provider']!=PROVIDERS[b['execution_target']]:
+        raise ValueError('Hosted request identity mismatch')
     state = HostedState(reservations)
+    if request['hosted_binding']['mode']=='native_codex_launch':
+        from codex_native_cloud import schedule, poll
+        saved=state.reserve(request['task_id'],request['instruction_message_id'],request['execution_target'],
+                            lambda:schedule(request))
+        current=poll(request)
+        if current is not None:
+            saved=state.observe(request['task_id'],request['instruction_message_id'],request['execution_target'],current)
+        return {**saved,'request_id':request['request_id'],'provider':'codex','execution_target':'codex_cloud',
+                'transport':'codex-native-cloud','delivery_required':False}
     state.reserve(request['task_id'], request['instruction_message_id'], request['execution_target'],
                   lambda: {**snapshot(request, registry), 'status': 'submitted'})
     return snapshot(request, registry)
