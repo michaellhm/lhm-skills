@@ -20,7 +20,7 @@ Canonical copy of this file lives in the Obsidian vault at `LHM/Operations/email
 - Google Ads billing how-tos.
 - Her holding template for anything technical is: "Thanks for flagging this. Michael will look into this and get back to you with an update shortly." When that template has gone out, the thread is Tier 1 for Michael and the clock is running.
 
-**Tier 3, team runs it (label FYI, no draft)**
+**Tier 3, team runs it (retain existing labels, no draft)**
 - Threads where Kristalyn, Jaimee, or Aiya is already the last LHM sender and the client is replying to them.
 - support@ threads answered by Josephine or Kristalyn.
 - Internal "Meeting wrap" digests Josephine sends from Michael's mailbox.

@@ -212,10 +212,10 @@ plugins/lhm-inbox-hub/                # Michael's inbox system — triage, voice
   references/                           # voice-profile, routing, labels, brief-format, safety-rules
   chatgpt/                              # Project instructions + scheduled task prompts for the ChatGPT mirror
   skills/                               # All 5 skills
-    inbox-triage/                       # Morning pre-work: classify, label, BasicOps tasks, Gmail drafts, weekly-task walk, the brief
+    inbox-triage/                       # Email Desk, Gmail links, BasicOps ownership and follow-up dates
     email-drafts/                       # One Michael-voice draft from the evidence-based voice profile
-    email-session/                      # Timed session through the brief's Reply-today list
-    inbox-tidy/                         # Inventory stale working-state labels, apply approved Done/archive
+    email-session/                      # Prepare replies without starting a waiting clock
+    inbox-tidy/                         # Review delivery and preview archiving
     email-learn/                        # Diff drafts vs sent mail, log corrections, propose voice/routing rules
 
 plugins/lhm-project-hub/              # Agency process hub — sales handover through monthly/quarterly reviews
@@ -352,7 +352,7 @@ plugins/lhm-system-ops/               # Governed CTO engineering and release ope
 
 ### Client Updates Hub (deprecated — moved to Project Hub)
 
-**Inbox Hub** (5 skills): `inbox-triage` — morning brief with labels, tasks and drafts; `email-drafts` — Michael-voice Gmail draft; `email-session` — timed reply session; `inbox-tidy` — stale label cleanup with approval; `email-learn` — corrections loop that proposes voice and routing updates. Entry: `/lhm-inbox-hub:start-email`.
+**Inbox Hub** (5 skills): `inbox-triage` — Email Desk with Gmail and BasicOps links plus verified contact checks; `email-drafts` — Michael-voice Gmail draft; `email-session` — timed reply session; `inbox-tidy` — archive preview only; `email-learn` — corrections loop that proposes voice and routing updates. Entry: `/lhm-inbox-hub:start-email`.
 
 **Client Communication** (3 skills, shims only): All three skills now live in `lhm-project-hub`; the entries here route straight there. See the Project Hub catalog below for current descriptions. Kept in place so existing muscle memory and any external references to `lhm-client-updates-hub:*` keep working.
 
@@ -400,7 +400,7 @@ Meeting wraps apply an LHM scope check before proposing tasks: explicit LHM comm
 
 **Conversation Capture** (`lhm-knowledge-hub:lhm-conversation-capture`) previews changes across authorised Codex, Claude Code and Hermes sources. Reconcile resumed project conversations and verified outcomes before Learn or weekly capture. A preview never writes.
 
-**Daily Flow** (`lhm-knowledge-hub:lhm-daily-flow`) supports separate Daily Flow, Email Desk and Planned Work conversations sharing a participant checkpoint. Keep meeting follow-through in the original prep chat and execution authority separate from scheduling. Combined mode follows. Resolves the person running it and scopes tasks, accounts, role, labels, private checkpoints and learning to that participant. MCP-first full task/reply and email-thread pre-sweep, prepared suggested replies or next actions, team blockers first, two or three chosen BasicOps tasks with portable execution prompts with verified agent/skill routing and per-task Learn before emails, durable private resume checkpoint, specialist action handoffs, outcome-based email filing, reviewed 5/10-day Waiting On follow-ups and end-of-day Learn for confirmed client decisions and reusable interaction preferences. Reuses weekly commitments and saves verified client context to shared Obsidian. Portable to Your Dot after access and continuity checks. Michael’s agenda requests produce a verified one-page A4 PDF with three quick wins, grouped checkboxes and a meetings/systems/carryover sidebar, saved privately; other participants retain their own format preferences. Supports explicitly authorised existing-chat handoffs with separate dispatch/pin verification, immediate continuation for work running elsewhere, bounded completion-evidence recovery, a refreshed top-of-checkpoint snapshot and Michael’s in-chat email review preference.
+**Daily Flow** (`lhm-knowledge-hub:lhm-daily-flow`) supports Michael's four email states, linked BasicOps follow-ups and archive previews across Daily Flow, Email Desk and Planned Work conversations sharing a participant checkpoint. Keep meeting follow-through in the original prep chat and execution authority separate from scheduling. Combined mode follows. Resolves the person running it and scopes tasks, accounts, role, labels, private checkpoints and learning to that participant. MCP-first full task/reply and email-thread pre-sweep, prepared suggested replies or next actions, team blockers first, two or three chosen BasicOps tasks with portable execution prompts with verified agent/skill routing and per-task Learn before emails, durable private resume checkpoint, specialist action handoffs, outcome-based email filing, reviewed 5/10-day Waiting On follow-ups and end-of-day Learn for confirmed client decisions and reusable interaction preferences. Reuses weekly commitments and saves verified client context to shared Obsidian. Portable to Your Dot after access and continuity checks. Michael’s agenda requests produce a verified one-page A4 PDF with three quick wins, grouped checkboxes and a meetings/systems/carryover sidebar, saved privately; other participants retain their own format preferences. Supports explicitly authorised existing-chat handoffs with separate dispatch/pin verification, immediate continuation for work running elsewhere, bounded completion-evidence recovery, a refreshed top-of-checkpoint snapshot and Michael’s in-chat email review preference.
 
 
 Daily Flow returns an unsaved delta and restart point on checkpoint failure, and bounds native-app access with authorised capability fallbacks that cannot bypass permission denials.

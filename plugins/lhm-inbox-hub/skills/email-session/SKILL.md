@@ -5,7 +5,7 @@ description: Run a timed, focused email session from today's brief. Use when the
 
 # Email session
 
-Turn a time budget into a short list of replies, worked one at a time.
+Read the plugin's references/safety-rules.md and labels.md. A scheduled run stays read-only. For interactive work, turn a time budget into a short list of replies, worked one at a time.
 
 ## Setup
 
@@ -18,12 +18,12 @@ Turn a time budget into a short list of replies, worked one at a time.
 For each item:
 
 - Show: who, what they asked, how long they have waited, and the full draft text.
-- Ask for one of: send as is, edit (take the change, show the revised draft), skip, or hand to work (return the work prompt block for ChatGPT and move the item to "carried").
-- On "send as is" or after edits: update the Gmail draft to the final text and confirm it is ready in Gmail. Do not send. Tell Michael the draft is in Gmail ready to go; if ChatGPT with Gmail is his sending surface, the draft text is in the chat to paste.
-- Record the final text against the draft ID in `inbox-log/session.jsonl`: `{"date","thread_id","draft_id","outcome": "sent-as-is|edited|skipped|carried","final_text"}`. email-learn uses this.
+- Ask for one of: approve draft, edit (take the change, show the revised draft), skip, or hand to work (return the work prompt block for ChatGPT and move the item to "carried").
+- On "approve draft" or after edits: update the Gmail draft to the final text and confirm it is ready in Gmail. Do not send. Tell Michael the draft is in Gmail ready to go; if ChatGPT with Gmail is his sending surface, the draft text is in the chat to paste.
+- Record the final text against the draft ID in `inbox-log/session.jsonl`: `{"date","thread_id","draft_id","outcome": "approved-draft|edited|skipped|carried","final_text"}`. email-learn uses this.
 
 Keep each item to one exchange where possible. No summaries between items.
 
 ## Close
 
-At the end of the budget or the list: three lines. Replied N, carried N (with the work prompts collected in one block for pasting), skipped N. Then set WAITING ON on every thread that got a final draft, and remove ONGOING TASKS from those threads only if no task exists for them.
+At the end of the budget or the list: three lines. Prepared N, carried N (include task and thread links), skipped N. A final draft never changes the label or contact clock. Reconcile verified sends through inbox-triage. Preview archiving only.
