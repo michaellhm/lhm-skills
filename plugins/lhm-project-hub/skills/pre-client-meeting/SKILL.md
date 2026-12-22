@@ -1,6 +1,6 @@
 ---
 name: pre-client-meeting
-description: "Prepare short, evidence-backed speaking bullets before an existing client's meeting. Use when asked to 'prep for the client meeting', 'pre-client meeting', 'sweep the meeting wrap, emails and boards', 'give an update then what is next', or summarise campaign wins and losses for a meeting. Reconciles client correspondence, BasicOps, Obsidian and implementation evidence, then creates or refreshes a shared Google Doc and meeting link after host feedback is finished; not a post-meeting wrap or full account audit."
+description: "Prepare short, evidence-backed speaking bullets before an existing client's meeting. Use when asked to 'prep for the client meeting', 'pre-client meeting', 'sweep the meeting wrap, emails and boards', 'give an update then what is next', or summarise campaign wins and losses for a meeting. Keep the agenda and later requested meeting actions in the same conversation, routing follow-up separately. Reconciles client correspondence, BasicOps, Obsidian and implementation evidence, then creates or refreshes a shared Google Doc and meeting link after host feedback is finished; not a post-meeting wrap or full account audit."
 ---
 
 # Pre-client meeting
@@ -138,3 +138,13 @@ Below a clear **Internal evidence — not for reading aloud** divider, keep comp
 - Respect review-only or immutable-snapshot environments: return proposed content instead of bypassing their boundary. If a save fails or a destination is unavailable, deliver the brief in chat and state the precise unsaved gap.
 - Read back changed records before claiming they were saved. Return the agenda link and a short list of material gaps, if any. The user should not need to read the internal evidence to use the speaking bullets.
 - Preparation only updates the shared agenda and meeting link through the finalisation workflow above. It does not send unrelated email, create Gmail drafts, mutate BasicOps, move calendar events, delegate work or deploy changes. Those actions require their own requested workflow. After the meeting, use `client-meeting-email` for the transcript-backed wrap and `meeting-to-action` for authorised action reconciliation; do not treat pre-meeting proposals as meeting decisions.
+
+## Continue the meeting in this chat
+
+Keep the same conversation for preparation, the live agenda and follow-through. Preserve the verified client, event instance, agenda link, open questions and return point in the authorised preparation record. Use the existing agenda. Send the daily coordinator only the link, cutoff and decisions needed when an authorised return path exists. Do not create or pin another chat by default.
+
+When the user returns with “we just had the meeting” or “work through these actions”, resume that event here. Check actual notes, host corrections or transcript against the agenda. Never infer attendance, approval or commitments from planned bullets. Separate confirmed LHM actions, client dependencies and ideas. If meeting identity is ambiguous, resolve the one missing fact first.
+
+- End preparation before doing any downstream work. Same chat does not mean same operation. For a wrap use the separate preparation-only client-meeting-email workflow, without BasicOps reads or writes, vault writes, Gmail drafts or sending during that run. Follow its distinct approval and application steps. Use post-meeting-review on the saved record. Distribution is separate and never starts Ted.
+- For direct instructions to handle an individual action outside wrap preparation, do the scoped work here via its owning skill or prepare the requested delegation. Recheck existing owners and results first. Record the result against that action so subsequent review does not assign it again. Keep any requested follow-up email subject to final draft approval.
+- Leave the agenda intact as preparation history. Return completed actions with evidence, waits with owners, and one next decision. Link future work to existing BasicOps tasks via basicops-task-manager when authorised. Only confirmed scheduled work enters Planned Work. Urgent items go to Daily Flow and replies to Email Desk without duplicating execution.

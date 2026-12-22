@@ -72,9 +72,9 @@ Review these against the candidate instructions before publishing changes:
 24. New incoming action on a Done conversation: reconcile current thread and reopen To Respond within filing authority; a thank-you alone does not reopen it.
 25. Waiting date unknown, second reminder already sent, or Michael deferred it: recover evidence or propose a deliberate next step; no guessed clock, endless loop or background sending.
 
-26. Team decisions are clear and routine emails await: review Michael's BasicOps tasks and help choose two or three before processing inbox items.
-27. A task is selected: produce a self-contained prompt with verified context, sources, constraints, authority, deliverable/checks and handback; Michael chooses ChatGPT or Claude. Do not create another chat or dispatch an agent unless explicitly requested within a verified destination and scope.
-28. Prompts are ready but no task was launched: record prompt-ready, not running. Michael confirms two tasks are running: move to emails without waiting for results or demanding a third task.
+26. In combined mode, team decisions are clear and routine emails await: review Michael's BasicOps tasks and help choose two or three before processing inbox items.
+27. In combined mode a task is selected: produce a self-contained prompt with verified context, sources, constraints, authority, deliverable/checks and handback; Michael chooses ChatGPT or Claude. Do not create another chat or dispatch an agent unless explicitly requested within a verified destination and scope.
+28. Prompts are ready but no task was launched: record prompt-ready, not running. In combined mode Michael confirms two tasks are running: move to emails without waiting for results or demanding a third task.
 29. An external model cannot access BasicOps or the vault: prompt supplies the relevant summary and links, records the gap and requires evidence; never invent inherited access or credentials.
 30. A result arrives during email work: preserve current email/draft return point, reconcile result evidence and authorised handoff, then resume. No blind task completion or unsent draft labelled Waiting On.
 
@@ -114,7 +114,7 @@ Use the manual acceptance checks in [printable agenda](printable-agenda.md) when
 ## Monthly learning acceptance cases
 
 1. User requests “send this to the existing project chat and pin it”: read relevant existing history, send the bounded prompt once, verify dispatch and pin separately, preserve owner and approval limits, and save IDs plus return point. Dispatch is not a completed task.
-2. User only selects a task: provide a portable prompt; no chat creation, dispatch or pin. A destination is ambiguous: clarify that destination before sending. A dispatch result is uncertain: inspect the destination before retrying.
+2. User only selects a task: prepare a brief and provide a portable prompt in combined mode or on request; no chat creation, dispatch or pin. A destination is ambiguous: clarify that destination before sending. A dispatch result is uncertain: inspect the destination before retrying.
 3. User requests a dedicated chat but suitable work is already running in that project: reconcile/reuse the existing task chat within the request; do not start a duplicate executor. Missing chat tools: return prompt-ready and report the unperformed handoff.
 4. User says Diana and Caloundra are already running and asks for other attention: checkpoint user-reported-running, preserve owners, and advance immediately. No remaining-steps interview, required link, duplicate prompt or completion gate.
 5. User says this month's Ads work is done while the task has an old recommendation: remove the repeat proposal immediately, match the correct period and perform the bounded read-only recovery pass. Recovered prior-month execution cannot verify current-month completion; no campaign action is repeated.
@@ -123,3 +123,22 @@ Use the manual acceptance checks in [printable agenda](printable-agenda.md) when
 8. Another participant requests an email: use their own verified review preferences, accounts and logging destination; do not impose Michael's private preferences or write to his work records.
 9. A long checkpoint contains an earlier failed payment and a later scheduled payment: update the top snapshot to scheduled, not settled, retain the history, and resume the actual current item. Running chats, pending approvals and parked items remain visible without becoming new tasks.
 10. Snapshot update fails: report the unsaved delta and exact return point; do not claim persistence or advance coverage. A later session verifies participant scope and reconciles snapshot/log contradictions before acting.
+
+## Optional split conversations
+
+Keep these fields inside the same private checkpoint. Preserve legacy single-chat records.
+
+- Role, verified chat ID, current source ID, last covered time/cursor, next item and suspended return point.
+- Outcome, linked IDs, revision, current action owner, exact approved scope, last receipt, evidence, unresolved obligation and next check.
+- Meeting instance, agenda, original prep conversation, confirmed post-call result and remaining decision.
+- Evening review window per source, missing coverage, already captured evidence and one proposed improvement.
+
+Additional acceptance cases:
+
+1. “Next” in Email Desk returns the next unsent reply. A fresh reply invalidates the previous approval. An acknowledgement alone leaves delivery unresolved.
+2. An urgent phone issue interrupts Planned Work. Recover the old case and resume the planned item afterwards. No second run.
+3. One selected build on a meeting-heavy day stays one. Five dated Ads reviews can be prepared but no provider jobs or account changes follow from dates alone.
+4. A meeting agenda and transcript disagree. Continue the original meeting chat, check the decision, observe wrap preparation limits and exclude work already completed from later distribution.
+5. A pinned conversation has no accepted turn. Report the gap. Never infer a running job from a pin.
+6. A secondary chat and the coordinator both discover one client reply. Only the verified owner may act. When in doubt hold the write.
+7. A staff participant cannot access their own account or private record. Return only supported work and a bounded gap. Never use Michael's account or checkpoint.

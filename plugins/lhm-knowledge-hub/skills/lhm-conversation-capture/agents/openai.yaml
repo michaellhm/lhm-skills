@@ -1,4 +1,4 @@
 interface:
   display_name: "LHM Conversation Capture"
-  short_description: "Capture weekly LHM insights into Obsidian"
-  default_prompt: "Use $lhm-conversation-capture to review last week’s Claude conversations and update the LHM Obsidian vault."
+  short_description: "Review daily changes and weekly LHM learning"
+  default_prompt: "Use $lhm-conversation-capture to preview today’s permitted Codex, Claude Code and Hermes work, reconcile client results and show suggested Obsidian changes without writes."
