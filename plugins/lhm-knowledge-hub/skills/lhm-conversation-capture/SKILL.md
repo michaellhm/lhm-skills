@@ -1,6 +1,6 @@
 ---
 name: lhm-conversation-capture
-description: Review a date range of Michael's local Claude Code and Hermes conversations for Local Health Marketing ideas, decisions, external-resource reviews, unresolved questions, wins, lessons and strategic changes, then update the LHM Obsidian vault without dumping transcripts. Use for the Monday AI conversation review, weekly LHM knowledge capture, recurrence or contradiction detection, or when asked to mine recent AI chats into Ideas, the Attention Queue, Inbox, projects, marketing notes, SOPs or durable knowledge.
+description: Use for 'evening review', 'review today’s chats', 'conversation capture' or 'what changed overnight'. Review permitted Codex, Claude Code and Hermes conversations for Local Health Marketing ideas, decisions, external-resource reviews, unresolved questions, wins, lessons and strategic changes, then update the LHM Obsidian vault without dumping transcripts. Use for the Monday AI conversation review, weekly LHM knowledge capture, recurrence or contradiction detection, or when asked to mine recent AI chats into Ideas, the Attention Queue, Inbox, projects, marketing notes, SOPs or durable knowledge.
 ---
 ## Client file routing
 
@@ -9,10 +9,15 @@ For client-specific work, first read [Client knowledge and working-file routing]
 
 # LHM Conversation Capture
 
-Turn useful thinking from recent Claude Code conversations into structured LHM business memory. Treat the conversations as source material; the Obsidian vault remains the curated knowledge base.
+Turn useful thinking from authorised conversations into structured LHM business memory. Treat the conversations as source material; the Obsidian vault remains the curated knowledge base.
+
+## Select the operation first
+
+Read [evening review and source discovery](references/evening-review.md). For daily previews, catch-up or a daily close, follow that reference and stop before weekly writes. A scheduled preview is read-only. Reuse existing daily checkpoints and Learn. For a weekly capture continue below. Never widen a caller's explicit source scope.
 
 ## Scope and limitations
 
+- Include permitted Codex activity using the discovery and native review steps in the reference. Report unavailable turns or identity gaps.
 - Read local Claude Code history from `~/.claude/projects/**/*.jsonl` and Hermes history from `~/.hermes/state.db`.
 - Do not claim to cover Claude.ai web or mobile chats unless their contents have been exported or otherwise made locally accessible.
 - Default to the previous Monday 00:00 through the current Monday 00:00 in `Australia/Melbourne` when run on Monday. On another day, use the last seven complete days unless the user specifies a range.
@@ -29,7 +34,7 @@ Turn useful thinking from recent Claude Code conversations into structured LHM b
 
 ## Extract conversations
 
-Run both bundled extractors with the same explicit dates:
+Use the same explicit dates across selected sources. For Codex use the reference above. For Claude Code and Hermes the bundled commands are:
 
 ```bash
 python3 scripts/extract_claude_conversations.py --start YYYY-MM-DD --end YYYY-MM-DD
@@ -141,4 +146,4 @@ Do not advance the checkpoint after a partial or failed run. A rerun of the same
 1. Validate YAML and internal links in every changed note.
 2. Confirm no raw transcript, credentials or duplicate notes were introduced.
 3. Confirm every Attention Queue addition requires Michael specifically.
-4. Report the date window, sessions reviewed, notes created or updated, items deliberately left unpromoted and the Claude.ai coverage limitation.
+4. Report the date window, sources and coverage gaps, sessions actually reviewed, notes created or updated, items deliberately left unpromoted and the Claude.ai coverage limitation.

@@ -1,6 +1,6 @@
 ---
 name: lhm-daily-flow
-description: Run or resume the user's daily operating review across BasicOps, email, calendar and chosen work, then close the day with learning and Obsidian context capture. Use when the user says 'run through my day', 'plan today', 'daily flow', 'what should I focus on', 'what is next', 'wrap up today', or 'end of day learn' in an active daily session. Pre-sweep full task and email threads, prepare suggested replies or next actions, handle one decision at a time, remember dispositions across chats, and coordinate existing specialist skills without repeating the weekly review.
+description: Run or resume the user's daily operating review across BasicOps, email, calendar and chosen work, then close the day with learning and Obsidian context capture. Use when the user says 'run through my day', 'plan today', 'daily flow', 'Email Desk', 'Planned Work', 'today’s scheduled tasks', 'urgent fix', 'what should I focus on', 'what is next', 'wrap up today', or 'end of day learn' in an active daily session. Pre-sweep full task and email threads, prepare suggested replies or next actions, handle one decision at a time, remember dispositions across chats, and coordinate existing specialist skills without repeating the weekly review.
 ---
 
 # LHM Daily Flow
@@ -29,6 +29,10 @@ This is the daily flow of the person running it: Michael, Kristalyn (also spoken
 - Keep checkpoint, coverage, cursors, draft/approval state and learning preferences isolated by participant. Resolve a private destination owned by that participant before reading prior sessions; never use Michael's private vault as a staff default. If no authorised private destination exists, continue verified source work and return the unsaved delta in this conversation. Do not create a shared substitute. Across Claude, ChatGPT, Codex or Dot, resume only the same verified participant's record. On participant/account changes, re-resolve scope and discard the prior participant's queue and approvals.
 - Tell the user briefly whose day and which verified sources are in scope, mentioning only actual gaps. Preserve identity/account bindings in the checkpoint without credentials. Do not repeat identity questions once established unless evidence changes.
 
+## Choose the conversation
+
+After participant verification, read [chat roles and handoffs](references/chat-roles.md). For Michael, use Daily Flow for reactive work, team blockers and meeting oversight, Email Desk for correspondence, and Planned Work for the final weekly selection including Ads. Preserve the original client prep conversation through follow-up. Use these scopes in place of the combined sequence below. Do not force a chat change. Support single-chat use and other participants' preferences. No chat creation, scheduling or work launch follows from choosing a role.
+
 ## Start or resume
 
 1. After resolving the participant, establish today's date in their verified timezone (use Australia/Melbourne only as an explicit, stated fallback when no timezone is available) and the user's requested scope. Correct relative dates gently where material; calculate time zones for actual event dates, including daylight saving.
@@ -40,7 +44,7 @@ This is the daily flow of the person running it: Michael, Kristalyn (also spoken
 
 ## Prepare the attention sweep
 
-Default order: clear BasicOps decisions blocking the team, review the user's own BasicOps work and launch two or three chosen tasks with prepared prompts, then process emails while those tasks run. Follow the user's requested order when different. Check calendar/deadlines early; genuinely urgent email may interrupt this order, but routine inbox work must not delay getting chosen tasks running.
+Combined sessions only: clear BasicOps decisions blocking the team, review the user's own BasicOps work and launch two or three chosen tasks with prepared prompts, then process emails while those tasks run. Follow the user's requested order when different. Check calendar/deadlines early; genuinely urgent email may interrupt this order, but routine inbox work must not delay getting chosen tasks running.
 
 - Discover and use connected MCP/API tools first. Browser use is a fallback after a concrete missing capability or failure, explained briefly. Missing access is not a clear inbox.
 - Bound the initial native-app access attempt to at most 60 seconds where the tool supports a timeout. If it cannot be bounded and an authorised browser or connector route is available, prefer that route. On a timeout or stalled access, promptly state the capability gap and next route; do not repeatedly wait on the same surface. Fallbacks address unavailable capabilities or timeouts only: never switch tools, identities or destinations to bypass a permission denial, approval rejection or security control. Before repeating a mutation after an uncertain result, check whether it already succeeded to avoid duplicates.
@@ -62,7 +66,7 @@ Use [the printable agenda layout](references/printable-agenda.md): three morning
 
 Present the next verified item in a few sentences: current state, what needs the user, and a ready-to-review suggested reply or concrete next action with a source link. Make the smallest unresolved decision clear; do not merely repeat the notification or ask the user to reconstruct the task. Do not dump the whole backlog unless asked.
 
-- 'What's next?' advances within the current phase, then moves from team blockers to task selection/prompt handoff to emails. It does not restart a sweep, jump straight into the inbox before task selection, or re-ask settled questions.
+- 'What's next?' stays in the current role. In combined sessions it advances within the current phase, then moves from team blockers to task selection/prompt handoff to emails. It does not restart a sweep, jump straight into the inbox before task selection, or re-ask settled questions.
 - 'Done' records user-reported completion for the unambiguous current item. Ask only if multiple plausible items are active. Remove the old approval/action proposal immediately; if records lag, use the completion-recovery pass below instead of reopening execution. Do not mark the remote task complete unless that mutation is authorised and verified.
 - 'Already running elsewhere' immediately records user-reported-running with the existing owner and supplied chat link, removes duplicate execution from this coordinator's queue and advances to the next attention item. Do not require a remaining-steps interview, fresh prompt, progress report or completion before continuing. Ask only for a specific dependency decision that is actually needed; do not demand a chat link merely to move on.
 - 'Leave it with Jaimee' records delegated/waiting with the existing owner. 'Move on' records skipped/parked, not completed. 'Next week' records the agreed timing; create/schedule the task only within given authority and report the actual result.
@@ -83,9 +87,9 @@ Capture what actually changed, object/run/output IDs, dates, checks, held action
 
 ## Select work and prepare execution prompts before emails
 
-After clearing team blockers, review the user's own BasicOps work task by task using the same full discussion/reply pre-sweep. Reconcile chosen weekly commitments, deadlines, dependencies and available time. Recommend two or three realistic tasks, distinguish committed work from optional stretch work, and let the user choose; fewer is fine if capacity or dependencies warrant it. Do not take delegated team work back from its owner merely to fill the shortlist.
+In a combined session, after clearing team blockers, review the user's own BasicOps work task by task using the same full discussion/reply pre-sweep. Reconcile chosen weekly commitments, deadlines, dependencies and available time. Recommend two or three realistic tasks, distinguish committed work from optional stretch work, and let the user choose; fewer is fine if capacity or dependencies warrant it. Do not take delegated team work back from its owner merely to fill the shortlist.
 
-For each selected task, deliver one self-contained, copyable execution prompt before moving to routine emails. Use a writing block with variant `standard` where supported; otherwise a clearly delimited plain-text prompt. Include:
+For combined sessions or an explicit prompt request, deliver for each selected task one self-contained, copyable execution prompt before moving to routine emails. Use a writing block with variant `standard` where supported; otherwise a clearly delimited plain-text prompt. Include:
 
 - The concrete outcome, BasicOps task link/ID, current owner and verified latest state.
 - Relevant source links and a concise evidence summary, agreed client decisions, constraints, unresolved questions and any access gap. Do not assume another model inherits this chat, vault or connectors; provide enough context to begin and explain what it must read or request if access is unavailable.
@@ -104,7 +108,7 @@ When the user explicitly requests sending a prompt, resuming work in another cha
 - Track selected → prompt-ready → dispatched/resumed → user-reported-running or provider-verified-running → verified-result separately. Dispatch success does not prove execution started; running does not prove completion. Continue the daily queue after a confirmed handoff and reconcile the eventual result before completion or follow-up actions.
 
 
-Once the user confirms the chosen tasks are running, continue emails one at a time while they monitor them. Do not wait for all tasks to finish before starting emails or repeatedly ask for progress. Record any user-supplied updates and pause the email queue for a task question when needed, preserving the return point. When results come back, review the evidence and complete the authorised task handoff; no blind completion from a model's success claim. Avoid another inbox scan when the user is trying to finish the day unless requested or a known urgent update merits it.
+In combined sessions, once the user confirms the chosen tasks are running, continue emails one at a time while they monitor them. Do not wait for all tasks to finish before starting emails or repeatedly ask for progress. Record any user-supplied updates and pause the email queue for a task question when needed, preserving the return point. When results come back, review the evidence and complete the authorised task handoff; no blind completion from a model's success claim. Avoid another inbox scan when the user is trying to finish the day unless requested or a known urgent update merits it.
 
 ## Email filing and Waiting On follow-ups
 
@@ -127,6 +131,8 @@ Include Waiting On in the daily attention sweep, even when its conversations are
 
 ## End-of-day close and Learn
 
+For an evening preview use lhm-knowledge-hub:lhm-conversation-capture in read-only evening mode and stop before any write. For an actual close use its evening reconciliation once across the relevant roles and project chats, then pass the changes into the following steps. A missing source is a coverage gap. Do not invent a successful close.
+
 On 'wrap up', 'end of day', or a requested Learn close:
 
 1. Reconcile completed, user-reported done, delegated, waiting, deferred and unfinished work from the checkpoint and available evidence. Capture the exact restart step for unfinished work and recommend tomorrow's first action without silently booking it.
@@ -138,7 +144,9 @@ On 'wrap up', 'end of day', or a requested Learn close:
 7. Link unresolved lessons into the existing weekly capture so the next weekly review can reuse them. Record actual checks, repeated questions or avoidable searches when observed; never invent time saved.
 8. Finish with a short close: what moved, what waits, tomorrow's first step, context saved and any learning proposal needing a decision. Do not claim complete capture when a source/vault/write failed.
 
-## Portable execution and Your Dot
+## Optional portability
+
+Michael prefers ordinary Codex chats. Do not propose Dot or a dashboard as a prerequisite. The following applies only if separately requested.
 
 The skill and canonical records must work independently of the chat surface. Before moving coordination to Dot, verify access to the installed skill, Gmail, BasicOps, calendar and both required vault roots through its actual execution route. Do not assume existing Codex connectors or chat history are inherited.
 

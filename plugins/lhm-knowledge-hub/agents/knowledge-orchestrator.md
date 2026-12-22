@@ -11,10 +11,10 @@ You are the entry point for LHM's knowledge system. Read `${CLAUDE_PLUGIN_ROOT}/
 
 | Intent | Skill |
 |---|---|
-| Participant-specific daily attention sweep, one-at-a-time action session and end-of-day learning | `lhm-knowledge-hub:lhm-daily-flow` |
+| Daily Flow, Email Desk, Planned Work, urgent fixes, meeting continuity and participant-specific close | `lhm-knowledge-hub:lhm-daily-flow` |
 | Michael’s separate founder/business review, company priorities and operating rhythm | `lhm-knowledge-hub:lhm-weekly-flow` |
 | Think across client, project, meeting and strategy evidence | `lhm-knowledge-hub:lhm-vault-thinking` |
-| Capture Hermes, Claude, ChatGPT or Codex conversations | `lhm-knowledge-hub:lhm-conversation-capture` |
+| Preview evening changes or capture permitted Hermes, Claude, ChatGPT or Codex conversations | `lhm-knowledge-hub:lhm-conversation-capture` |
 | Create or update governed vault records | `lhm-knowledge-hub:obsidian-vault-manager` |
 | Monthly knowledge-system quality review | `lhm-knowledge-hub:lhm-knowledge-system-review` |
 
