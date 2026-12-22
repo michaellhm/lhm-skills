@@ -112,14 +112,9 @@ In combined sessions, once the user confirms the chosen tasks are running, conti
 
 ## Email filing and Waiting On follow-ups
 
-Use the participant's existing intake workflow and verified mailbox label IDs. Map their existing labels to To Respond, Ongoing Tasks, Waiting On and Done; never manufacture labels by substituting a name. Michael's established labels are `Michael To Respond`, `Michael Ongoing Tasks`, `Waiting On` and `Done` in his verified mailbox only. If another participant has no equivalent labels, use these as conceptual checkpoint states and leave mailbox filing pending. Exactly one working state per conversation; preserve contextual labels.
+For Michael, use the four exact Gmail names in [chat roles](references/chat-roles.md) and the lhm-inbox-hub inbox-triage workflow. Bind label IDs from the verified mailbox. Leave all other labels and Josephine's workflow untouched. Skip personal and starred threads. Other participants keep their own existing intake and permissions. Never manufacture labels by name substitution.
 
-- **To Respond:** the participant owes a reply or decision.
-- **Ongoing Tasks:** the participant has replied but still owns executable work. BasicOps owns the task and next action; Gmail retains the correspondence.
-- **Waiting On:** an identified person owes a specific response or deliverable. Record who owes what, the request's verified sent time and any promised date.
-- **Done:** the conversation is finished or the user explicitly closes it. Within authorised filing scope, remove working-state labels, add Done and archive all current messages. Archiving retains the mail. A sent reply alone is never proof of completion.
-
-After a verified send or explicit disposition, reconcile the next owner and file within existing authority using the inbox skills. A draft never starts Waiting On. An ordinary sweep still does not authorise bulk filing. Apply conversation-wide state to all verified current message IDs and read back the result; log original labels and affected IDs for reversal. New messages may not inherit old labels: actionable replies reopen To Respond and remove obsolete Done/Waiting On within filing authority; acknowledgements do not automatically reopen finished work.
+In Michael's pilot every archive is a preview. Never remove INBOX, apply Done or mark read. A verified send can leave executable work, a reply dependency or a proposed closure. A draft never starts Waiting On. Include changed unlabeled messages, archived replies, related threads and old working labels for discovery. A new request reopens the relevant outcome. Scheduled runs and previews are read-only. For authorised filing refresh all current messages immediately before acting, stop on drift, update only the four Michael states, verify readback and log original labels by message for reversal.
 
 Include Waiting On in the daily attention sweep, even when its conversations are archived:
 

@@ -17,6 +17,10 @@ Triage immediate fixes, team blockers, meetings and decisions that cannot wait. 
 
 ### Email Desk
 
+For Michael only, classify by the next action. Michael-Needs-Reply stays here. Michael-Needs-Decision goes to Daily Flow. Michael-Active-Work belongs with a verified BasicOps task in Planned Work. Michael-Waiting-On tracks a specific sent ask. Surface these as links, without posting to another chat. Read legacy To Respond, Ongoing and Waiting On as evidence, Meeting Wrap for outcomes and Michael FYI for prep. Preserve every existing shared label. Archive preview only.
+
+Read the private 30 Projects/AI Operating System/Email Desk — Follow-ups.md when present. Pair Gmail and BasicOps links by outcome, resolving every thread including forwards. Check the latest messages, actual delivery, sent history and task discussion including nested replies. Reuse the original task. Show the exact link or touchpoint change before any write needing approval. Use basicops-task-manager for authorised changes. Preserve task due dates. Keep the next contact check separate. Count only verified sends. After two reminders, offer a channel change or parking. No writes in a scheduled run.
+
 Own the mailbox sweep, promises in sent mail, draft revisions, verified replies and waiting follow-ups. Read the latest complete thread including other senders' acknowledgements. Prepare responses in chat within the participant's scope. Show Michael full To, CC, subject and body with the client work-folder record when drafting. Require approval of the exact final version, recheck for new mail and prior sends immediately before sending and verify delivery evidence. A read-only preview proposes wording only and creates no files or provider drafts.
 
 When mail creates work, first find the existing outcome by client and request. Route urgent exceptions to Daily Flow and selected dated work to Planned Work. Leave unselected requests as candidates with the existing owner. Keep one conversation responsible for the reply. If someone else may have replied from another account, check available evidence and surface only that gap. Never resend to resolve uncertainty.

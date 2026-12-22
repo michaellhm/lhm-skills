@@ -8,10 +8,10 @@ Entry point: `/lhm-inbox-hub:start-email` (optionally with a time budget, "triag
 
 | Skill | Trigger | Job |
 |---|---|---|
-| inbox-triage | "triage my inbox", morning schedule | Classify, label, create BasicOps tasks, draft replies, walk this week's Obsidian tasks, write the brief |
+| inbox-triage | "triage my inbox", morning schedule | Reconcile Gmail, link verified BasicOps work, prepare follow-ups, walk this week's Obsidian tasks, write the brief |
 | email-drafts | "draft a reply to", "email X about" | One Michael-voice draft, saved in Gmail |
 | email-session | "I've got 30 minutes for email" | Work the brief's Reply-today list one item at a time |
-| inbox-tidy | "tidy my inbox", monthly | Inventory stale labelled threads, apply approved Done/archive |
+| inbox-tidy | "tidy my inbox", monthly | Inventory stale labelled threads, preview archiving only |
 | email-learn | "email learnings", after sending | Diff drafts against sent mail, log corrections, propose rule updates |
 
 Nothing in this plugin sends email, trashes, or deletes. See `references/safety-rules.md`.

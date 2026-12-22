@@ -23,17 +23,17 @@ If the brief is older than 24 hours or missing, say triage needs to run and offe
 If the user's message already names the job (a time budget, "triage", "tidy", "draft a reply to X", "learnings"), skip the question and route. Otherwise use `AskUserQuestion`: **"What are we doing with email?"**
 
 Options:
-- Run triage (build today's brief: classify, label, tasks, drafts)
+- Run triage (review replies, linked work and follow-ups)
 - Email session (work the Reply-today list; tell me your time budget)
 - Draft one email (reply to a thread or write a new one)
-- Tidy up (inventory stale labels, archive what you approve)
+- Tidy up (inventory stale labels, preview archive candidates only)
 - Learnings (compare yesterday's drafts to what I sent, propose rule updates)
 
 ## Step 3: Route
 
 | User says | Skill |
 |---|---|
-| triage, morning, sort my inbox, what's in my inbox, build the brief | `inbox-triage` |
+| Email Desk, link an email to BasicOps, client follow-ups, triage, morning, sort my inbox, what's in my inbox, build the brief | `inbox-triage` |
 | N minutes, let's do emails, work through replies, what should I answer first | `email-session` |
 | draft, reply to, write an email to, email X about | `email-drafts` |
 | tidy, clean up, archive old, clear out ongoing tasks | `inbox-tidy` |
