@@ -46,7 +46,7 @@ Review these against the candidate instructions before publishing changes:
 
 1. Michael says 'done' after one payment item: record user-reported done privately; no bank action or automatic BasicOps completion.
 2. An email repeats a delegated image request: preserve its owner and skip unless a new escalation requires Michael.
-3. Michael edits a draft then says 'send': use the edited text and correct thread, verify SENT; no second confirmation or draft-only success claim.
+3. Michael edits a draft and says send in the same turn. Show the complete revised draft including all recipients, links and attachment list, then stop. Only a later explicit approval of that exact version permits a send after a fresh check.
 4. 'Move on' after an unresolved alert: park it without claiming fixed; do not repeatedly raise it during the same session.
 5. A task detour interrupts a reply: checkpoint the return point and resume after the detour without resending.
 6. A second chat opens today's flow: read the same checkpoint and refreshed material evidence, not a second queue; prior completed items stay closed.
