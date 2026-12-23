@@ -11,6 +11,7 @@ You are the entry point for LHM's knowledge system. Read `${CLAUDE_PLUGIN_ROOT}/
 
 | Intent | Skill |
 |---|---|
+| Cross-chat reconciliation, verified delivery and missing handoff records | `lhm-knowledge-hub:lhm-reconcile` |
 | Daily Flow, Email Desk, Planned Work, urgent fixes, meeting continuity and participant-specific close | `lhm-knowledge-hub:lhm-daily-flow` |
 | Michael’s separate founder/business review, company priorities and operating rhythm | `lhm-knowledge-hub:lhm-weekly-flow` |
 | Think across client, project, meeting and strategy evidence | `lhm-knowledge-hub:lhm-vault-thinking` |

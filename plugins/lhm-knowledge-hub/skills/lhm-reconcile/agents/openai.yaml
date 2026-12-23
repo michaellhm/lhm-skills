@@ -1,0 +1,4 @@
+interface:
+  display_name: "LHM Reconcile"
+  short_description: "Preview verified handoffs and missing records"
+  default_prompt: "Use $lhm-reconcile to reconcile today’s authorised work across chats and show only proposed changes, evidence and owners. Do not apply anything."

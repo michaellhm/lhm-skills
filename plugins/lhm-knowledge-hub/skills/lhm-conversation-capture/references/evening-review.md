@@ -1,5 +1,7 @@
 # Evening review and weekly reconciliation
 
+For evening and catch-up reviews, pass the evidence below to [lhm-reconcile](../../lhm-reconcile/SKILL.md) once per outcome in preview mode. It compares existing records and returns only remaining changes, with owners and source links. Do not re-enter discovery, execute proposed changes, send email or advance source checkpoints.
+
 ## Default evening operation
 
 “Preview tonight’s review”, “review today's chats” and scheduled pilots are read-only. Do not write the vault, save provider drafts, send, update tasks, run workers, change skills, create schedules or close the day. A user requesting an actual daily close instead uses Daily Flow and Learn after reconciliation. Weekly capture retains its separate write and checkpoint rules. Honour an explicitly narrower source list, including a Claude Code and Hermes only schedule.
