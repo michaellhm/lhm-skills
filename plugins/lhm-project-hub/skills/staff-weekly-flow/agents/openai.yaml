@@ -1,4 +1,4 @@
 interface:
   display_name: "Staff Weekly Flow"
   short_description: "Plan each person’s week and daily focus"
-  default_prompt: "Use $staff-weekly-flow to plan my week from Lily’s Monday brief or my live boards. Check capacity and show proposed moves before making changes."
+  default_prompt: "Use $staff-weekly-flow to prepare my role-based Monday agenda. When I say Plan the week, check capacity and preview moves before changes."

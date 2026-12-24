@@ -13,11 +13,11 @@ Give each LHM person a small, traceable operating plan without forcing them to r
 
 ## Lily's Monday briefing
 
-For a Monday planning email, an interview from that email or a weekly comparison for Lily, use
+For a role-based Monday agenda, “Plan the week” from that email or a weekly comparison for Lily, use
 [the briefing and handback](references/lily-monday.md) alongside the rules below. A request to
 prepare or preview the email is read-only against work systems. Stop at the private draft.
 Resolve the participant and review current commitments across the personal board, authorised
-Client Onboarding and Web Projects before suggesting a day. Preserve separate task and outcome
+Client Onboarding and Web Projects. In the email, group evidence by role. Keep day choices for the later planning interview. Preserve separate task and outcome
 counts. Reconcile each person's accepted record independently, even if a team summary follows.
 
 ## Resolve the operating identity
