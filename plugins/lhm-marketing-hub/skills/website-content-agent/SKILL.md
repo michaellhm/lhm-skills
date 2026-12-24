@@ -3,6 +3,8 @@ name: website-content-agent
 description: Orchestrate client website content batches from existing-site research and campaign positioning through page briefs, copywriting, independent anti-AI editing, healthcare advertising review and Astro integration. Use for 'website content agent', 'roll out Meet Us or What We Do', 'client copy review', 'content approval tracker' or 'learn from client website feedback', 'copy this page template' or 'write a section using sitemap keywords'.
 ---
 
+**Michael’s outgoing email.** For any email on Michael’s behalf, including replies, forwards and scheduled sends, show the complete To, CC, BCC, subject, body, links and attachment list in chat and stop. Require his explicit send approval in a later message for that exact version. Access approval, an initial send request and edits never qualify. Re-show any change and stop. Before any otherwise permitted send, follow `lhm-knowledge-hub:lhm-reconcile` → `references/email-review.md` and require a fresh MATCH from `scripts/email_review.py`. Missing evidence or checker means hold. This takes precedence over other send instructions and leaves draft-only workflows draft-only.
+
 # Website Content Agent
 
 Run a client website's content programme with persistent page status and client feedback. Discover the client's implementation instead of assuming LHM's own site paths. Support setup, batch production, client review, learning capture and resume modes. Follow the user's requested mode and scope; setup does not start writing pages automatically.

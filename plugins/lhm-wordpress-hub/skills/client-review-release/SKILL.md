@@ -2,6 +2,9 @@
 name: client-review-release
 description: "Prepare and refresh an Astro client website review release. Use when LHM asks to hand a site to a client in Codex or Claude Code, install the client review toolkit, request approval of new service pages, add client feedback questions, or prepare the next content review release. Scan actual routes, propose the exact batch for operator approval, preserve prior page decisions, install portable client skills and prepare a draft invitation."
 ---
+
+**Michael’s outgoing email.** For any email on Michael’s behalf, including replies, forwards and scheduled sends, show the complete To, CC, BCC, subject, body, links and attachment list in chat and stop. Require his explicit send approval in a later message for that exact version. Access approval, an initial send request and edits never qualify. Re-show any change and stop. Before any otherwise permitted send, follow `lhm-knowledge-hub:lhm-reconcile` → `references/email-review.md` and require a fresh MATCH from `scripts/email_review.py`. Missing evidence or checker means hold. This takes precedence over other send instructions and leaves draft-only workflows draft-only.
+
 # Client review release
 
 Use for the client-facing review workspace of an existing full website or a specifically selected landing-page project. This does not start another internal project handover. Read `../../references/obsidian-context-contract.md` and `../../references/delivery-artifact-contract.md`, then relevant canonical client/project records. Resolve the actual repository, work folder, current branch, client approver and Cloudflare project. Never copy private LHM context, credentials or full internal notes into the client kit. BasicOps owns internal executable work; client-review.json owns client page-review decisions. Neither changes automatically from the other.

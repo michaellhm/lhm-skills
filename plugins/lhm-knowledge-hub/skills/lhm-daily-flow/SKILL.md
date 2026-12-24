@@ -3,6 +3,10 @@ name: lhm-daily-flow
 description: Run or resume the user's daily operating review across BasicOps, email, calendar and chosen work, then close the day with learning and Obsidian context capture. Use when the user says 'run through my day', 'plan today', 'daily flow', 'Email Desk', 'Planned Work', 'today’s scheduled tasks', 'urgent fix', 'what should I focus on', 'what is next', 'wrap up today', or 'end of day learn' in an active daily session. Pre-sweep full task and email threads, prepare suggested replies or next actions, handle one decision at a time, remember dispositions across chats, and coordinate existing specialist skills without repeating the weekly review.
 ---
 
+**Michael’s outgoing email.** For any email on Michael’s behalf, including replies, forwards and scheduled sends, show the complete To, CC, BCC, subject, body, links and attachment list in chat and stop. Require his explicit send approval in a later message for that exact version. Access approval, an initial send request and edits never qualify. Re-show any change and stop. Before any otherwise permitted send, follow `lhm-knowledge-hub:lhm-reconcile` → `references/email-review.md` and require a fresh MATCH from `scripts/email_review.py`. Missing evidence or checker means hold. This takes precedence over other send instructions and leaves draft-only workflows draft-only.
+
+**Delivery across chats.** At handoff, resume and evening review include specialist and original meeting follow-up outcomes even when the task is already Complete or absent from today’s queue. Reuse discovery and run `lhm-knowledge-hub:lhm-reconcile` once across the batch. Compare evidence against each applicable discussion, handoff, private register and project note. Preview only missing records with exact wording, destination, owner and evidence. Keep delivered work off the execution queue. Never repeat a send or create a replacement task to repair a missing receipt.
+
 # LHM Daily Flow
 
 Help the user clear decisions, unblock the team and make progress on chosen work. Keep the conversation brief, warm and one item at a time. A useful day includes decisions and delegation, not just production output.

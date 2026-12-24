@@ -3,6 +3,8 @@ name: pre-client-meeting
 description: "Prepare short, evidence-backed speaking bullets before an existing client's meeting. Use when asked to 'prep for the client meeting', 'pre-client meeting', 'sweep the meeting wrap, emails and boards', 'give an update then what is next', or summarise campaign wins and losses for a meeting. Keep the agenda and later requested meeting actions in the same conversation, routing follow-up separately. Reconciles client correspondence, BasicOps, Obsidian and implementation evidence, then creates or refreshes a shared Google Doc and meeting link after host feedback is finished; not a post-meeting wrap or full account audit."
 ---
 
+**Michael’s outgoing email.** For any email on Michael’s behalf, including replies, forwards and scheduled sends, show the complete To, CC, BCC, subject, body, links and attachment list in chat and stop. Require his explicit send approval in a later message for that exact version. Access approval, an initial send request and edits never qualify. Re-show any change and stop. Before any otherwise permitted send, follow `lhm-knowledge-hub:lhm-reconcile` → `references/email-review.md` and require a fresh MATCH from `scripts/email_review.py`. Missing evidence or checker means hold. This takes precedence over other send instructions and leaves draft-only workflows draft-only.
+
 # Pre-client meeting
 
 Give the meeting host a brief they can read directly in the meeting: what the client sent, what LHM has done about it, what is underway, what comes next and what needs a decision. Use short, sharp bullets throughout the speaking notes. The evidence sweep supports the conversation; it is not the conversation itself.

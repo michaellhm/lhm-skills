@@ -3,6 +3,8 @@ name: content-rollout
 description: Run a client Astro website's page content in rounds, from sitemap SEO and a chosen template page through briefs, 8-pass copy, independent anti-AI editing, healthcare advertising review, integration into site/, deploy verification, the client review checklist and the client email draft. Use this when the user mentions 'content rollout', 'content round', 'write the next pages', 'roll out the service pages', 'client copy review', 'content approval tracker', 'copy this page template', 'write a section using sitemap keywords', 'page rollout' or 'stage the pages for client review'.
 ---
 
+**Michael’s outgoing email.** For any email on Michael’s behalf, including replies, forwards and scheduled sends, show the complete To, CC, BCC, subject, body, links and attachment list in chat and stop. Require his explicit send approval in a later message for that exact version. Access approval, an initial send request and edits never qualify. Re-show any change and stop. Before any otherwise permitted send, follow `lhm-knowledge-hub:lhm-reconcile` → `references/email-review.md` and require a fresh MATCH from `scripts/email_review.py`. Missing evidence or checker means hold. This takes precedence over other send instructions and leaves draft-only workflows draft-only.
+
 # Content Rollout
 
 Run a client website's content programme in rounds, with persistent page status. Discover the client's implementation instead of assuming paths. Follow the user's requested mode and scope: setup does not start writing pages automatically.

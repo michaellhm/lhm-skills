@@ -3,6 +3,8 @@ name: email-drafts
 description: Draft an email or reply in Michael's voice from the evidence-based voice profile. Use when the user says 'draft a reply to', 'write an email to', 'reply to this', 'draft this in my voice', 'email the client about', or when another skill needs a Michael-voice draft. Creates a Gmail draft, never sends.
 ---
 
+**Michael’s outgoing email.** For any email on Michael’s behalf, including replies, forwards and scheduled sends, show the complete To, CC, BCC, subject, body, links and attachment list in chat and stop. Require his explicit send approval in a later message for that exact version. Access approval, an initial send request and edits never qualify. Re-show any change and stop. Before any otherwise permitted send, follow `lhm-knowledge-hub:lhm-reconcile` → `references/email-review.md` and require a fresh MATCH from `scripts/email_review.py`. Missing evidence or checker means hold. This takes precedence over other send instructions and leaves draft-only workflows draft-only.
+
 # Email drafts
 
 Write it the way Michael writes it, then save it as a Gmail draft on the right thread.
