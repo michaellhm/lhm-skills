@@ -1,6 +1,6 @@
 ---
 name: staff-weekly-flow
-description: Coach a personal work week for Michael, Kristalyn, Aiya, Jaimee or Josephine. Use for “run my staff flow”, “plan my task week”, “run my Monday web-project planning”, “review my commitments”, “what should I work on today?”, BasicOps inbox triage, or Michael's “review team commitments”. Read the current shared web brief and previous confirmed plan, review outcomes supportively, help the person choose realistic commitments or decline/defer candidates, and save their confirmed work commitments and dated results in shared Obsidian. Michael uses this same staff flow separately from his founder business review. Reconcile accepted weekly, review and waiting board moves through basicops-task-manager, then save a Tuesday web meeting document and verify incremental canonical client-context and BasicOps handback; keep drafts, sends, reports and verified results distinct.
+description: Coach a personal work week for Michael, Kristalyn, Aiya, Jaimee or Josephine. Use for “plan from Lily’s Monday brief”, “prepare my Monday briefing”, “run my staff flow”, “plan my task week”, “run my Monday web-project planning”, “review my commitments”, “what should I work on today?”, BasicOps inbox triage, or Michael's “review team commitments”. Read the current shared web brief and previous confirmed plan, review outcomes supportively, help the person choose realistic commitments or decline/defer candidates, and save their confirmed work commitments and dated results in shared Obsidian. Michael uses this same staff flow separately from his founder business review. Reconcile accepted weekly, review and waiting board moves through basicops-task-manager, then save a Tuesday web meeting document and verify incremental canonical client-context and BasicOps handback; keep drafts, sends, reports and verified results distinct.
 ---
 ## Client file routing
 
@@ -10,6 +10,15 @@ For client-specific work, first read [Client knowledge and working-file routing]
 # Staff Weekly Flow
 
 Give each LHM person a small, traceable operating plan without forcing them to reconstruct BasicOps or the Brain.
+
+## Lily's Monday briefing
+
+For a Monday planning email, an interview from that email or a weekly comparison for Lily, use
+[the briefing and handback](references/lily-monday.md) alongside the rules below. A request to
+prepare or preview the email is read-only against work systems. Stop at the private draft.
+Resolve the participant and review current commitments across the personal board, authorised
+Client Onboarding and Web Projects before suggesting a day. Preserve separate task and outcome
+counts. Reconcile each person's accepted record independently, even if a team summary follows.
 
 ## Resolve the operating identity
 
