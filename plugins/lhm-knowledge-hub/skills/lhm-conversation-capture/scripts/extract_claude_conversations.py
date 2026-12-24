@@ -20,6 +20,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--start", required=True, help="Inclusive local date (YYYY-MM-DD)")
     parser.add_argument("--end", required=True, help="Exclusive local date (YYYY-MM-DD)")
     parser.add_argument("--history-root", default="~/.claude/projects")
+    parser.add_argument("--session-id", action="append", default=[],
+                        help="Limit to verified session file IDs. Repeatable.")
     parser.add_argument("--output", help="Write JSON here instead of stdout")
     parser.add_argument("--max-message-chars", type=int, default=12000)
     return parser.parse_args()
@@ -74,7 +76,7 @@ def extract_file(path: Path, start: datetime, end: datetime, limit: int) -> dict
                 record = json.loads(line)
             except json.JSONDecodeError:
                 continue
-            if record.get("isSidechain") is True:
+            if record.get("isSidechain") is True or record.get("isMeta") is True:
                 continue
             role = record.get("type")
             message = record.get("message")
@@ -100,7 +102,7 @@ def extract_file(path: Path, start: datetime, end: datetime, limit: int) -> dict
                     "line": line_number,
                 }
             )
-    if not messages or not any(item["role"] == "user" for item in messages):
+    if not messages:
         return None
     return {
         "session_id": session_id or path.stem,
@@ -131,6 +133,8 @@ def main() -> int:
     end = datetime.combine(end_date, time.min, ZONE)
     sessions: list[dict[str, Any]] = []
     for path in sorted(root.rglob("*.jsonl")):
+        if args.session_id and path.stem not in args.session_id:
+            continue
         if "subagents" in path.parts:
             continue
         session = extract_file(path, start, end, args.max_message_chars)
