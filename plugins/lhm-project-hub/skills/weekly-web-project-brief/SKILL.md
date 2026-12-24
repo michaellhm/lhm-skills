@@ -4,6 +4,13 @@ description: "Prepare Lily's Monday website portfolio email or apply Michael's c
 metadata:
   version: 1.3.2
 ---
+
+**Michael’s outgoing email.** For any email on Michael’s behalf, including replies, forwards and scheduled sends, show the complete To, CC, BCC, subject, body, links and attachment list in chat and stop. Require his explicit send approval in a later message for that exact version. Access approval, an initial send request and edits never qualify. Re-show any change and stop. Before any otherwise permitted send, follow `lhm-knowledge-hub:lhm-reconcile` → `references/email-review.md` and require a fresh MATCH from `scripts/email_review.py`. Missing evidence or checker means hold. This takes precedence over other send instructions and leaves draft-only workflows draft-only.
+
+**Onboarding evidence.** Before suggesting or applying a phase change, check the purchased scope against `70 SOPs/Client Onboarding.md`, the canonical onboarding checklist and every applicable prerequisite through the current phase. Read the latest parent and child discussions including replies and verify the underlying outcome or explicit owned exception. A Complete flag, checkbox, acknowledgement or parallel website work cannot clear a gate. Respect partner-managed billing exclusions without inferring receipt. When clearance is explicitly required, verify it with the responsible finance owner. Route contact and strategy to Kristalyn and configuration to the responsible specialist. Submit the ordered gates under the onboarding contract in `lhm-knowledge-hub:lhm-reconcile`. Hold missing or contradictory evidence privately with one precise question and owner. Never infer approval to move a card.
+
+**Delivery across chats.** At handoff, resume and evening review include specialist and original meeting follow-up outcomes even when the task is already Complete or absent from today’s queue. Reuse discovery and run `lhm-knowledge-hub:lhm-reconcile` once across the batch. Compare evidence against each applicable discussion, handoff, private register and project note. Preview only missing records with exact wording, destination, owner and evidence. Keep delivered work off the execution queue. Never repeat a send or create a replacement task to repair a missing receipt.
+
 ## Client file routing
 
 For client-specific work, first read [Client knowledge and working-file routing](references/client-knowledge-routing.md). Resolve knowledge records in the shared LHM Knowledge vault and deliverables under the verified Claude Workspace/Current Clients folder. These routing rules override legacy single-folder examples; preserve this skill’s narrower approval and privacy rules. For non-client work, retain the appropriate private or internal destination.

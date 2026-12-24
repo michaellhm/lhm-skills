@@ -3,6 +3,8 @@ name: lhm-page-rollout
 description: Build LHM website pages end to end (research, brief, copy, FAQ and schema, internal links, images, build, staging push, verification, review email). Use this when the user mentions 'page rollout', 'build the pages', 'SEO pages', 'AHPRA pages', 'modality pages', 'stage the pages', 'staging review', 'rollout batch', or asks to build and publish website pages to staging for review. Stages to the staging branch only; merging to main needs the user's explicit say-so in chat.
 ---
 
+**Michael’s outgoing email.** For any email on Michael’s behalf, including replies, forwards and scheduled sends, show the complete To, CC, BCC, subject, body, links and attachment list in chat and stop. Require his explicit send approval in a later message for that exact version. Access approval, an initial send request and edits never qualify. Re-show any change and stop. Before any otherwise permitted send, follow `lhm-knowledge-hub:lhm-reconcile` → `references/email-review.md` and require a fresh MATCH from `scripts/email_review.py`. Missing evidence or checker means hold. This takes precedence over other send instructions and leaves draft-only workflows draft-only.
+
 # LHM page rollout
 
 Goal: finished, linked, verified pages on the staging branch, then one review email. the user reviews the staging links and decides on merge to main.

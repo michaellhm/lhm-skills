@@ -400,7 +400,7 @@ Client-facing skills read and update shared LHM Knowledge client records; delive
 
 Meeting wraps apply an LHM scope check before proposing tasks: explicit LHM commitments and client inputs required for agreed delivery qualify; client internal projects and other discussion remain context. Existing project requirements are reused rather than duplicated.
 
-**Cross-chat reconciliation** (`lhm-knowledge-hub:lhm-reconcile`) compares each task with verified delivery and unresolved dependencies. Morning and evening runs preview differences. Interactive approvals cover exact comments, scoped completion and canonical notes only. Email, archive and production actions stay outside reconciliation.
+**Cross-chat reconciliation** (`lhm-knowledge-hub:lhm-reconcile`) compares each task with verified delivery and unresolved dependencies. Morning and evening runs preview differences. Interactive approvals cover exact comments, scoped completion and canonical notes only. Email, archive and production actions stay outside reconciliation. Michael’s outgoing mail requires later approval and an exact payload check. Onboarding requires supporting evidence for each applicable gate. Include completed specialist work when checking for missing delivery records.
 
 **Conversation Capture** (`lhm-knowledge-hub:lhm-conversation-capture`) previews changes across authorised Codex, Claude Code and Hermes sources. Reconcile resumed project conversations and verified outcomes before Learn or weekly capture. A preview never writes.
 

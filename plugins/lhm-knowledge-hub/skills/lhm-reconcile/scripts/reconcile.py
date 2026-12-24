@@ -17,6 +17,32 @@ def identity(row):
     return parts
 
 
+def gate_state(row):
+    """Require evidence for every applicable prerequisite, including any exception."""
+    if row.get("workflow") != "onboarding" and "gates" not in row:
+        return None
+    gates = row.get("gates")
+    if not isinstance(gates, list) or not gates or row.get("scope_checked") is not True:
+        return "verify onboarding scope"
+    required = row.get("required_gates")
+    if (not isinstance(required, list) or not required
+            or not all(isinstance(k, str) and k.strip() for k in required)
+            or len(set(required)) != len(required)
+            or [g.get("name") if isinstance(g, dict) else None for g in gates] != required):
+        return "verify onboarding scope"
+    for gate in gates:
+        if not isinstance(gate, dict) or gate.get("state") == "conflicting":
+            return "conflict"
+        if (gate.get("state") not in ("verified", "exception")
+                or gate.get("current") is not True
+                or not all(isinstance(gate.get(k), str) and gate[k].strip()
+                           for k in ("name", "owner", "source_url", "basis"))):
+            return "verify onboarding gate"
+        if gate["state"] == "exception" and gate.get("authorised") is not True:
+            return "verify onboarding exception"
+    return None
+
+
 def proposal(row):
     """One current snapshot per outcome. Never infer an approval from a match."""
     event = row.get("event")
@@ -33,6 +59,10 @@ def proposal(row):
     if row.get("deferred", False) is not False:
         return result
     if row.get("current") is not True or row.get("matched") is not True:
+        return result
+    hold = gate_state(row)
+    if row.get("conflicting", False) is not False or hold:
+        result["state"] = "conflict" if row.get("conflicting", False) is not False else hold
         return result
     if event not in ("sent", "verified_work"):
         result["state"] = {"reply": "review reply", "bounce": "delivery failed",
@@ -96,6 +126,10 @@ def reconcile(rows):
             results.append(dict(zip(KEY, key), state="conflict", propose=[]))
         else:
             results.append(proposal(copies[0]))
+    for item in results:
+        item["confidence"] = ("Conflicting" if item["state"] == "conflict" else
+                              "Verified" if item["state"] in ("delivered", "waiting") else
+                              "Reported" if item["state"] == "recover evidence" else "Unverified")
     # Separate milestones can share a parent. Never offer duplicate closures
     # or close one while another known obligation on that task remains open.
     for item in results:

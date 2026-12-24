@@ -2,6 +2,9 @@
 name: lhm-conversation-capture
 description: Use for 'evening review', 'review today’s chats', 'conversation capture' or 'what changed overnight'. Review permitted Codex, Claude Code and Hermes conversations for Local Health Marketing ideas, decisions, external-resource reviews, unresolved questions, wins, lessons and strategic changes, then update the LHM Obsidian vault without dumping transcripts. Use for the Monday AI conversation review, weekly LHM knowledge capture, recurrence or contradiction detection, or when asked to mine recent AI chats into Ideas, the Attention Queue, Inbox, projects, marketing notes, SOPs or durable knowledge.
 ---
+
+**Delivery across chats.** At handoff, resume and evening review include specialist and original meeting follow-up outcomes even when the task is already Complete or absent from today’s queue. Reuse discovery and run `lhm-knowledge-hub:lhm-reconcile` once across the batch. Compare evidence against each applicable discussion, handoff, private register and project note. Preview only missing records with exact wording, destination, owner and evidence. Keep delivered work off the execution queue. Never repeat a send or create a replacement task to repair a missing receipt.
+
 ## Client file routing
 
 For client-specific work, first read [Client knowledge and working-file routing](../../references/obsidian-context-contract.md). Resolve knowledge records in the shared LHM Knowledge vault and deliverables under the verified Claude Workspace/Current Clients folder. These routing rules override legacy single-folder examples; preserve this skill’s narrower approval and privacy rules. For non-client work, retain the appropriate private or internal destination.

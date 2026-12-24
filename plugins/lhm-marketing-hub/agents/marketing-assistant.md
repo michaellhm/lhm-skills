@@ -75,7 +75,7 @@ Client-facing skills read and update shared LHM Knowledge client records; delive
 
 `lhm-knowledge-hub:lhm-weekly-flow` — Brisk founder check-in, current-quarter Obsidian goal status and sales, then up to three goal-aligned commitments; confirmed goal updates and requested LHM-prefixed BasicOps tasks. Leave client/task selection to staff-weekly-flow.
 
-`lhm-knowledge-hub:lhm-reconcile` — Compare work across chats against provider evidence. Preview missing records, keep waiting owners visible and verify explicitly approved updates.
+`lhm-knowledge-hub:lhm-reconcile` — Compare work across chats against provider evidence. Preview missing records, keep waiting owners visible and verify explicitly approved updates. Michael’s outgoing mail requires later approval and an exact payload check. Onboarding requires supporting evidence for each applicable gate. Include completed specialist work when checking for missing delivery records.
 
 `lhm-knowledge-hub:lhm-conversation-capture` — Read-only evening preview of permitted Codex, Claude Code and Hermes evidence, with separate weekly Obsidian capture.
 
