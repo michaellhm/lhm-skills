@@ -22,6 +22,12 @@ Before writing content:
 
 Never create a fallback client folder or store a material deliverable inside the plugin source tree.
 
+## Instagram review
+
+Read the [post checklist](../instagram-audit/references/checklist.md) before drafting feed posts or Stories. Use the verified planning/editorial-preferences.md for cadence, lanes, visual treatment and CTAs over older defaults in the references. For LHM prepare two quick-win SOPs on different subjects and two finished question-led Stories when enough safe ideas qualify. Reserve rotating opportunities for explicit requests. Respect narrower manual requests.
+
+Before weekly selection check the current conversation and latest same-account private instagram-audit report under instagram-audit/YYYY-MM/ in the verified work root (for LHM check LHM Knowledge/25 Marketing/Social Content) for a Next weekly test. Review any due result against its decision rule using comparable Insights. Carry one relevant open test into a suitable brief, keeping other variables stable. If none exists or metrics are missing, proceed with the normal brief and record a baseline to collect. Never require a full account audit to draft a post.
+
 ## Modes
 
 ### Manual
@@ -38,7 +44,7 @@ Use when asked to review a date range, commonly the previous seven days.
 4. Apply the privacy gate before scoring. Discard unsafe candidates rather than attempting cosmetic anonymisation.
 5. Add timely Search, Ads, or AI candidates only when they have a practical clinic-owner implication.
 6. Add every safe, distinct candidate to the editorial backlog before selecting posts. Do not discard a strong idea merely because it was not chosen in the week it appeared.
-7. Score backlog candidates using the editorial strategy, including audience frequency. Select the requested number from the full ready backlog, not only from that week's meetings. For LHM Social, the default weekly target is two: one `quick-win-sop` and one `rotating-opportunity`.
+7. Score backlog candidates using the editorial strategy, including audience frequency. Select the requested number from the full ready backlog, not only from that week's meetings. For LHM Social, the default weekly target is two `quick-win-sop` feed posts plus the Stories described above.
 8. Mark selected ideas in the backlog and keep unused ideas available for Michael's review. If too few candidates clear the quality floor, report the shortfall; do not manufacture filler.
 9. Label every produced carousel as a `Feed post`. Route safe meeting questions that are not promoted to the feed into the anonymous `Story` queue with a short frame sequence and optional interaction suggestion. Produce finished 1080 x 1920 Story images without an embedded poll, question box or sticker placeholder. Nina may add a native Instagram sticker after upload only when it improves the conversation.
 
@@ -56,7 +62,7 @@ Use when asked to recover older ideas or build an idea bank. Sweep the authorise
 
 ## Create the carousel
 
-1. Select one lane: `quick-win-sop`, `rotating-opportunity`, `practice-question`, `practical-shortcut`, `search-ads-update`, or `ai-experiment`. For LHM Social, use the first two as the weekly publishing slots and retain the other values as topic classifications where helpful.
+1. Select one lane: `quick-win-sop`, `rotating-opportunity`, `practice-question`, `practical-shortcut`, `search-ads-update`, or `ai-experiment`. For LHM Social, use quick-win-sop for both default weekly slots and retain the other values as topic classifications where helpful.
 2. Write a 5-7 slide sequence. Each slide should communicate one idea and remain useful when skimmed on a phone.
 3. Use the editorial pattern for the selected lane. Translate news into what changed, why it matters to a clinic, and what to do or watch.
 4. Keep the first-slide hook short. Do not place paragraphs on the cover.
@@ -74,6 +80,8 @@ Use when asked to recover older ideas or build an idea bank. Sweep the authorise
 Do not call image generation merely to decorate a cover. Use it only when the user wants a generated image and the concept is specific enough to add meaning.
 
 ## Quality gate
+
+Check the opening, story choice, practical payoff, evidence, caption and feasible next step against the checklist. Fix weak points before delivery. In the private review summary record the chosen change, metric, baseline status and review point for the next run. Keep experiment notes out of public copy.
 
 Reject or revise a package when any condition is true:
 
