@@ -18,6 +18,8 @@ Turn useful thinking from authorised conversations into structured LHM business 
 
 Read [evening review and source discovery](references/evening-review.md). For daily previews, catch-up or a daily close, follow that reference and stop before weekly writes. A scheduled preview is read-only. Reuse existing daily checkpoints and Learn. For a weekly capture continue below. Never widen a caller's explicit source scope.
 
+For each evening review follow [source coverage and resumed sessions](references/evening-review.md#source-coverage-and-resumed-sessions). A session link or launch receipt alone does not establish transcript coverage.
+
 ## Scope and limitations
 
 - Include permitted Codex activity using the discovery and native review steps in the reference. Report unavailable turns or identity gaps.

@@ -29,6 +29,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--db", default="~/.hermes/state.db")
     parser.add_argument("--ssh-host", help="Read Hermes remotely over SSH, for example root@example")
     parser.add_argument("--remote-db", default="/home/hermes/.hermes/state.db")
+    parser.add_argument("--session-id", action="append", default=[],
+                        help="Restrict a shared store to these independently verified IDs. Repeatable.")
     parser.add_argument("--output", help="Write JSON here instead of stdout")
     parser.add_argument("--max-message-chars", type=int, default=12000)
     return parser.parse_args()
@@ -91,7 +93,7 @@ def redact(text: str) -> str:
     return result
 
 
-def extract(db_path: Path, start: datetime, end: datetime, limit: int) -> list[dict[str, Any]]:
+def extract(db_path: Path, start: datetime, end: datetime, limit: int, session_ids=()) -> list[dict[str, Any]]:
     sessions: list[dict[str, Any]] = []
     with tempfile.TemporaryDirectory(prefix="lhm-hermes-snapshot-") as temp_name:
         snapshot = snapshot_database(db_path, Path(temp_name))
@@ -102,23 +104,28 @@ def extract(db_path: Path, start: datetime, end: datetime, limit: int) -> list[d
                 """
                 SELECT id, source, title, cwd, started_at, ended_at
                 FROM sessions
-                WHERE started_at >= ? AND started_at < ?
+                WHERE id IN (
+                    SELECT session_id FROM messages WHERE timestamp >= ? AND timestamp < ?
+                    AND role IN ('user','assistant') AND COALESCE(active,1)=1
+                )
                   AND source != 'subagent'
                 ORDER BY started_at, id
                 """,
                 (start.timestamp(), end.timestamp()),
             ).fetchall()
             for row in rows:
+                if session_ids and row["id"] not in session_ids:
+                    continue
                 message_rows = connection.execute(
                     """
                     SELECT role, content, timestamp
                     FROM messages
-                    WHERE session_id = ?
+                    WHERE session_id = ? AND timestamp >= ? AND timestamp < ?
                       AND COALESCE(active, 1) = 1
                       AND role IN ('user', 'assistant')
                     ORDER BY timestamp, id
                     """,
-                    (row["id"],),
+                    (row["id"], start.timestamp(), end.timestamp()),
                 ).fetchall()
                 messages: list[dict[str, Any]] = []
                 for message in message_rows:
@@ -135,7 +142,7 @@ def extract(db_path: Path, start: datetime, end: datetime, limit: int) -> list[d
                             "truncated": was_truncated,
                         }
                     )
-                if not any(item["role"] == "user" for item in messages):
+                if not messages:
                     continue
                 sessions.append(
                     {
@@ -159,21 +166,37 @@ REMOTE_QUERY = r'''import json, sqlite3, sys
 db, start, end = sys.argv[1], float(sys.argv[2]), float(sys.argv[3])
 connection = sqlite3.connect("file:" + db + "?mode=ro", uri=True)
 connection.row_factory = sqlite3.Row
+allowed = set(sys.argv[4:])
 result = []
-for session in connection.execute("SELECT id, source, title, cwd, started_at, ended_at FROM sessions WHERE started_at >= ? AND started_at < ? AND source != 'subagent' ORDER BY started_at, id", (start, end)):
-    messages = [dict(row) for row in connection.execute("SELECT role, content, timestamp FROM messages WHERE session_id = ? AND COALESCE(active, 1) = 1 AND role IN ('user', 'assistant') ORDER BY timestamp, id", (session['id'],))]
+sessions = """
+    SELECT id, source, title, cwd, started_at, ended_at FROM sessions
+    WHERE source != 'subagent' AND id IN (
+        SELECT session_id FROM messages WHERE timestamp >= ? AND timestamp < ?
+        AND role IN ('user','assistant') AND COALESCE(active,1)=1
+    ) ORDER BY started_at, id
+"""
+turns = """
+    SELECT role, content, timestamp FROM messages
+    WHERE session_id = ? AND timestamp >= ? AND timestamp < ?
+    AND COALESCE(active,1)=1 AND role IN ('user','assistant')
+    ORDER BY timestamp, id
+"""
+for session in connection.execute(sessions, (start, end)):
+    if allowed and session["id"] not in allowed:
+        continue
+    messages = [dict(row) for row in connection.execute(turns, (session['id'], start, end))]
     result.append({'session': dict(session), 'messages': messages})
 connection.close()
 print(json.dumps(result, ensure_ascii=False))
 '''
 
 
-def extract_remote(host: str, remote_db: str, start: datetime, end: datetime, limit: int) -> list[dict[str, Any]]:
+def extract_remote(host: str, remote_db: str, start: datetime, end: datetime, limit: int, session_ids=()) -> list[dict[str, Any]]:
     encoded = base64.b64encode(REMOTE_QUERY.encode("utf-8")).decode("ascii")
     bootstrap = f"import base64;exec(base64.b64decode('{encoded}'))"
     remote_command = " ".join(
         shlex.quote(value)
-        for value in ("python3", "-c", bootstrap, remote_db, str(start.timestamp()), str(end.timestamp()))
+        for value in ("python3", "-c", bootstrap, remote_db, str(start.timestamp()), str(end.timestamp()), *session_ids)
     )
     completed = subprocess.run(
         ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", host, remote_command],
@@ -208,7 +231,7 @@ def extract_remote(host: str, remote_db: str, start: datetime, end: datetime, li
                     "truncated": was_truncated,
                 }
             )
-        if not any(message["role"] == "user" for message in messages):
+        if not messages:
             continue
         sessions.append(
             {
@@ -238,13 +261,15 @@ def main() -> int:
     if args.max_message_chars < 500:
         raise SystemExit("--max-message-chars must be at least 500")
 
+    if any(not x.strip() for x in args.session_id):
+        raise SystemExit("Empty session ID")
     start = datetime.combine(start_date, time.min, ZONE)
     end = datetime.combine(end_date, time.min, ZONE)
     try:
         if args.ssh_host:
-            sessions = extract_remote(args.ssh_host, args.remote_db, start, end, args.max_message_chars)
+            sessions = extract_remote(args.ssh_host, args.remote_db, start, end, args.max_message_chars, args.session_id)
         else:
-            sessions = extract(Path(args.db).expanduser(), start, end, args.max_message_chars)
+            sessions = extract(Path(args.db).expanduser(), start, end, args.max_message_chars, args.session_id)
     except (FileNotFoundError, OSError, sqlite3.Error, subprocess.TimeoutExpired) as exc:
         raise SystemExit(str(exc)) from exc
     result = {
