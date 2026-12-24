@@ -20,7 +20,7 @@ Use screenshots when the interface is essential. Verify current menus and produc
 
 ### Rotating opportunity
 
-This is the second weekly feed post. Choose the strongest of: a prepared prompt or checklist, a practical AI workflow, a genuinely useful Search or Ads update, or a website and booking-flow improvement.
+Use only for a requested rotating opportunity. Choose the strongest of: a prepared prompt or checklist, a practical AI workflow, a genuinely useful Search or Ads update, or a website and booking-flow improvement.
 
 Breaking news is optional. Use another evergreen opportunity when no update clears the quality floor.
 
@@ -81,7 +81,7 @@ Hold a meeting-derived candidate with a frequency score below 2 in the backlog u
 
 Weekly selection considers the full ready backlog. A useful idea can be selected weeks after the source conversation. Record the score and selection status so an unselected topic is not lost or repeatedly rediscovered.
 
-For LHM Social, select two feed posts by default: one quick-win SOP and one rotating opportunity. Questions found in private meetings normally become anonymous Story candidates first. Promote one to the feed only when it is recurring, broadly relevant and practical enough to become an SOP or clear decision guide.
+For LHM Social, select two feed posts by default: two quick-win SOPs on different subjects. Questions found in private meetings normally become anonymous Story candidates first. Promote one to the feed only when it is recurring, broadly relevant and practical enough to become an SOP or clear decision guide.
 
 Every delivery must label the intended format explicitly. Use `Feed post` for the two weekly carousel slots and `Story` for the anonymous question queue. The label remains authoritative when a reader cannot distinguish the colour cue.
 
@@ -89,8 +89,8 @@ Every delivery must label the intended format explicitly. Use `Feed post` for th
 
 Run the two-post system for eight weeks:
 
-- publish one quick-win SOP each week
-- rotate prompts/resources, practical AI, meaningful platform updates and website or booking improvements through the second slot
+- prepare two quick-win SOPs each week
+- rotate prompts/resources, practical AI, meaningful platform updates and website or booking improvements as topics when they support a practical SOP
 - keep internal slide styling and publishing cadence stable
 - compare saves, shares, Story replies, keyword comments, DMs and qualified conversations
 
