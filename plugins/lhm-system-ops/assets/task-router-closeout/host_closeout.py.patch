@@ -1,0 +1,13 @@
+--- a/host_closeout.py
++++ b/host_closeout.py
+@@ -23 +23 @@
+-OPERATIONS = {'return_completed_findings', 'get_closeout_context', 'post_basicops_closeout', 'write_knowledge_closeout'}
++OPERATIONS = {'finalize_ads_review', 'return_completed_findings', 'get_closeout_context', 'post_basicops_closeout', 'write_knowledge_closeout'}
+@@ -309,0 +310,3 @@
++    if packet == {'operation':'ads_health'}:
++        from ads_closeout import finalize
++        return 'ads-ready'
+@@ -316,0 +320,3 @@
++        if operation == 'finalize_ads_review':
++            from ads_closeout import finalize
++            return finalize(sys.modules[__name__], ident, arguments)

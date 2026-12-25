@@ -1,0 +1,47 @@
+--- a/interactive.py
++++ b/interactive.py
+@@ -65,0 +66,23 @@
++ADS_FINAL = 'mcp__LHMCloseout__finalize_ads_review'
++
++
++def ads_preflight():
++    # Check the exact facade and broker before starting a write-capable Ads task.
++    import socket
++    cfg = json.loads(ADS.read_text())['mcpServers']['LHMCloseout']
++    facade = '/usr/local/libexec/lhm-task-router/closeout/closeout_mcp.py'
++    if cfg.get('command') != '/usr/bin/python3' or cfg.get('args') != [facade]:
++        raise ValueError('Unexpected Claude close-out connector. Verify before launch.')
++    p = subprocess.run(['/usr/bin/python3','-B',facade], text=True, capture_output=True,
++                       input=json.dumps({'jsonrpc':'2.0','id':1,'method':'tools/list'})+'\n',
++                       timeout=10, check=True)
++    if not any(t['name']=='finalize_ads_review' for t in json.loads(p.stdout)['result']['tools']):
++        raise ValueError('Final Ads receipt tool missing. Verify before launch.')
++    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as sock:
++        sock.settimeout(5)
++        sock.connect('/run/lhm-task-closeout/broker.sock')
++        sock.sendall(b'{"operation":"ads_health"}\n')
++        if json.loads(sock.makefile('rb').readline(512)).get('result') != 'ads-ready':
++            raise ValueError('Ads close-out broker unavailable. Verify before launch.')
++
++
+@@ -88 +111 @@
+-                '--disallowedTools','mcp__LHMCloseout__write_knowledge_closeout,mcp__LHMCloseout__post_basicops_closeout,mcp__LHMFollowup__schedule_ads_followup,mcp__LHMFollowup__cancel_ads_followup',
++                '--disallowedTools',ADS_FINAL+',mcp__LHMCloseout__write_knowledge_closeout,mcp__LHMCloseout__post_basicops_closeout,mcp__LHMFollowup__schedule_ads_followup,mcp__LHMFollowup__cancel_ads_followup',
+@@ -89,0 +113,14 @@
++    formal = (eligible and request.get('reviewer_id')==36398
++              and request.get('handoff_mode')=='provider_execution'
++              and request.get('permission_ceiling')=='provider_tool_approval'
++              and 'service=google-ads;' in request.get('description','')
++              and 'google ads' in request['title'].lower())
++    extra = ''
++    if formal:
++        ads_preflight()
++        extra = ('\nFor this Google Ads task the following replaces the generic CLOSE-OUT ORDER. '
++                 'When Michael explicitly asks to close out the finished implementation, use ToolSearch for '
++                 + ADS_FINAL + ' and call it once with the final team-safe findings, independently verified evidence and next step. '
++                 'Keep native permission prompts. Do not use the preliminary findings tool or the separate draft tools for this final report. '
++                 'A prior review is not the implementation receipt. Never send a second copy. On interruption, retry only the identical report. '
++                 'Require verified status, message ID and knowledge path. Do not close or reassign the task. Report any unmet checks.')
+@@ -97 +134 @@
+-            *integration, *smart_flags, '--', prompt(request, task) + (SMART_NOTE if smart else '') + '\nCONNECTOR STARTUP NOTES:\n' + json.dumps(missing)+(FINDINGS_INSTRUCTIONS if eligible else '')]
++            *integration, *smart_flags, '--', prompt(request, task) + (SMART_NOTE if smart else '') + '\nCONNECTOR STARTUP NOTES:\n' + json.dumps(missing)+(FINDINGS_INSTRUCTIONS if eligible else '')+extra]
