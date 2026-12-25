@@ -1,0 +1,20 @@
+--- a/closeout_mcp.py
++++ b/closeout_mcp.py
+@@ -28,0 +29,8 @@
++
++
++TOOLS.append({
++    'name': 'finalize_ads_review',
++    'description': 'Only after Michael explicitly authorises final Google Ads implementation reporting. Send a distinct team-safe final report to the original task and verify the matching Knowledge note. Earlier findings are separate. No client contact, status changes or Ads writes. Use the identical report to recover partial delivery. Never use in read-only mode.',
++    'inputSchema': TOOLS[0]['inputSchema'],
++    'annotations': {'readOnlyHint': False, 'destructiveHint': True, 'idempotentHint': True},
++})
+@@ -97 +105 @@
+-            if params['name']=='return_completed_findings':
++            if params['name'] in ('return_completed_findings','finalize_ads_review'):
+@@ -105 +113,4 @@
+-                result=call_broker(params['name'],params.get('arguments',{}),ident)
++                args = params.get('arguments', {})
++                if params['name']=='finalize_ads_review':
++                    args = {'thread': session_id(), 'report': args}
++                result=call_broker(params['name'],args,ident)
