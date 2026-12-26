@@ -46,7 +46,8 @@ def command(persistent, fixture=False):
             props += ['IPAddressDeny=any']
         else:
             props += ['StateDirectory=' + PROFILE, 'StateDirectoryMode=0700',
-                      'IPAddressDeny=localhost link-local 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 '
+                      'IPAddressDeny=127.0.0.0/8 ::1/128 169.254.0.0/16 fe80::/64 '
+                      '10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 '
                       '100.64.0.0/10 fc00::/7', 'IPAddressAllow=127.0.0.53/32']
         exe = ['/usr/bin/flock', '-n', LOCK, '/usr/bin/python3', '-I', '-B', str(HERE / 'desktop_session.py'),
                'fixture' if fixture else 'ads']

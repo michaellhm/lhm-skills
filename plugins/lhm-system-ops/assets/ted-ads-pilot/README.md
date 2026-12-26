@@ -25,12 +25,14 @@ A browser call lasts up to 60 minutes from launch. Finishing the call, an earlie
 
 General jobs and probes use disposable profiles. Only the explicitly enrolled console receives a private profile bound to the current configuration. It runs in a dedicated dynamic service account with an operator-only pipe, a private state directory and a service-local Chrome policy. The policy limits navigation to Google Ads and Google sign-in, disables password storage and sync, and leaves Google account permissions unchanged. Treat the profile as sensitive. The authorised human operator can see the live window. Keep the shared display single-operator and trusted. Concurrent bridge jobs are excluded with a shared lock. Never copy cookies or pass this profile to another workflow.
 
-For the approved 0.9.108 to 0.9.109 upgrade, stage the exact release as above. Run python3 -B -m unittest and the offline browser tests. Run the session fixture from the staged directory.
+For the approved 0.9.108 to 0.9.110 upgrade, stage the exact release as above. Run python3 -B -m unittest and the offline browser tests. Run the session fixture from the staged directory.
 
 ```sh
 python3 -B -c "import subprocess, desktop_session as d; subprocess.run(d.command(True, True), check=True)"
 ```
 
 This fixture denies external networking and uses a disposable home. With separate approval to retain the Google session, run python3 -B install.py enable-ads-profile. The migration checks the old service and launcher, preserves browser restrictions and records the old files. It leaves the timer, router, expiry, approval and checkpoint intact. Verify the installed service, timeout, restricted navigation and read-only status before handing off.
+
+If 0.9.109 stopped on network prefix parsing before a profile was created, use its rollback-ads-profile first and verify 0.9.108 is active. Never reset an existing profile during an upgrade.
 
 To disable reuse, exit the console and run python3 -B install.py rollback-ads-profile from the same immutable release. This restores the prior browser configuration and pilot, leaving the private profile dormant. To revoke the Google session, sign out through Google's device management. Revoke separately before retiring or replacing the profile. Never reassign saved account state to another task.
