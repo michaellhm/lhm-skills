@@ -15,6 +15,9 @@ class Session:
         self.target=json.dumps({k:c[k] for k in ('customer','name','conversion','label')})
         self.js=Path(__file__).with_name('ads.js').read_text()
         self.seq=0
+        self.conversion=c['conversion']
+        self.settings=False
+        self.attested=False
 
     def __enter__(self):
         self.deadline = time.monotonic() + desktop.LIMIT
@@ -102,11 +105,42 @@ class Session:
             if line.strip() == 'check':
                 print('Ads page:', self.act('ready'), flush=True)
                 continue
-            # A text command or EOF can never release a save.
+            if self.persistent and line.strip()=='inspect':
+                print('Settings:',self.act('attended_inspect'),flush=True)
+                continue
+            if self.persistent and line=='prepare '+self.conversion+'\n':
+                result=self.act('attended_inspect')
+                if result!='primary_ready':
+                    print('Settings:',result,flush=True)
+                    continue
+                self.settings=True
+                return True
+            # The original path only accepts a bare Return.
             return line in ('\n', '\r\n') and self.act('ready')=='ready'
         return False
 
+    def review_settings(self):
+        # Never accept Return or a previous console command as final review.
+        import secrets
+        if not self.persistent or self.act('attended_select')!='selected':
+            return False
+        time.sleep(1.5)
+        if self.act('attended_confirm')!='confirmed':
+            return False
+        challenge='save '+self.conversion+' '+secrets.token_hex(3)
+        print('Secondary selected only. Verify the exact action and editor on screen. '
+              'Within 120 seconds type '+challenge+' or cancel.',flush=True)
+        end=min(time.monotonic()+120,self.deadline-90,time.monotonic()+self.until-time.time()-120)
+        if not select.select([sys.stdin],[],[],max(0,end-time.monotonic()))[0]:
+            return False
+        line=sys.stdin.readline()
+        self.attested=(time.monotonic()<end and line==challenge+'\n'
+                       and self.act('attended_confirm')=='confirmed')
+        return self.attested
+
     def prepare(self):
+        if self.settings:
+            return self.review_settings()
         for step,ok in [('open','opened'),('settings','settings'),('edit','edit'),
                         ('expand','expand'),('select','selected')]:
             if self.act(step)!=ok:
@@ -115,8 +149,17 @@ class Session:
         return True
 
     def confirm(self):
+        if self.settings:
+            return (self.attested and self.persistent and time.monotonic()<self.deadline
+                    and self.act('attended_confirm')=='confirmed')
         return self.act('confirm')=='confirmed'
 
     def save_once(self):
-        if self.act('save')!='submitted':
+        step='save'
+        if self.settings:
+            if not self.attested or not self.persistent or time.monotonic()>=self.deadline:
+                raise RuntimeError('Attended review required')
+            self.attested=False
+            step='attended_save'
+        if self.act(step)!='submitted':
             raise RuntimeError('No confirmed submission')

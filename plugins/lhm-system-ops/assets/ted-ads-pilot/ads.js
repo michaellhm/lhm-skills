@@ -24,6 +24,70 @@ function act(c, step) {
     return u.origin===location.origin && /^\/aw\/conversions\//.test(u.pathname) &&
            fields.length===1 && fields[0][1]===c.conversion;
   }
+  // Reviewed, attended Settings editor. This route never follows links or opens
+  // other controls. It is separate from the original disabled-Save editor.
+  if (step.startsWith("attended_")) {
+    if (location.pathname!=="/aw/conversions/detail/settings" ||
+        !matches(new URL(location.href)) ||
+        new URL(location.href).searchParams.get("ctId")!==c.conversion)
+      return "wrong_settings_url";
+    if (all(document,'[role=dialog],[aria-modal=true]').length) return "dialog_open";
+    // Two visible occurrences are expected. Verify the heading and separately
+    // labelled row, plus the immutable type ID and Analytics source on the page.
+    const elements=[...document.body.querySelectorAll("*")];
+    function leaves(label) {
+      const found=elements.filter(el=>norm(el.textContent||"")===label && visible(el) && text(el)===label);
+      return found.filter(e=>!found.some(f=>e!==f && e.contains(f)));
+    }
+    const names=leaves(c.label);
+    const follows=(a,b)=>a && b && !!(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING);
+    const row=one(leaves("Conversion name"));
+    if (screen.split(c.label).length!==3 || names.length!==2 || !follows(names[0],row) ||
+        !follows(row,names[1]) || !screen.includes("Conversion name "+c.label)) return "name_mismatch";
+    if (!screen.includes("Conversion type ID "+c.conversion+" ") ||
+        screen.split("Conversion type ID").length!==2 ||
+        !screen.includes("Source Google Analytics (UA)")) return "type_mismatch";
+    const primary="Primary action used for bidding optimisation";
+    const secondary="Secondary action not used for bidding optimisation";
+    const first=one(leaves(primary)), second=one(leaves(secondary));
+    if (!first || !second || !follows(first,second)) return "open_optimisation";
+    const buttons='button,[role=button],material-button';
+    const controls=(root,label)=>all(root,buttons).filter(b=>text(b)===label);
+    // Find the smallest self-contained expansion, not a page-wide Save.
+    let panel=first.parentElement;
+    while (panel && panel!==document.body && !(panel.contains(second) &&
+        text(panel).includes("Action optimisation") && controls(panel,"Save").length &&
+        controls(panel,"Cancel").length)) panel=panel.parentElement;
+    if (!panel || panel===document.body || panel.contains(names[1]) ||
+        text(panel).length>1800 || text(panel).split("Action optimisation").length!==2 ||
+        all(panel,'input:not([type=radio]),textarea,select,[role=checkbox],[role=combobox],[role=switch],[contenteditable=true]').length)
+      return "unexpected_panel";
+    const save=one(controls(panel,"Save")), cancel=one(controls(panel,"Cancel"));
+    if (!save || !enabled(cancel) || controls(document,"Save").length!==1 ||
+        controls(document,"Cancel").length!==1) return "unexpected_buttons";
+    const radios=all(panel,'[role=radio],input[type=radio]');
+    if (radios.length!==2) return "unexpected_radios";
+    function bound(option,label) {
+      // Require each label and its corresponding radio in the same option.
+      for (let e=label;e && e!==panel;e=e.parentElement)
+        if (e.contains(option)) return !e.contains(option===radios[0]?second:first) &&
+          !e.contains(radios[0]===option?radios[1]:radios[0]);
+      return false;
+    }
+    const [a,b]=radios;
+    if (!bound(a,first) || !bound(b,second) || !enabled(a) || !enabled(b))
+      return "option_mismatch";
+    const checked=e=>e.matches('input[type=radio]')?String(e.checked):e.getAttribute("aria-checked");
+    const before=checked(a)==="true" && checked(b)==="false";
+    const after=checked(a)==="false" && checked(b)==="true";
+    if (step==="attended_inspect")
+      return before?"primary_ready":after?"secondary_selected":"ambiguous_selection";
+    if (step==="attended_select" && before) { b.click(); return "selected"; }
+    if (!after || !enabled(save)) return "unconfirmed";
+    if (step==="attended_confirm") return "confirmed";
+    if (step==="attended_save") { save.click(); return "submitted"; }
+    return "refused";
+  }
   if (!matches(new URL(location.href))) {
     if (step !== "open") return "open_action";
     const link=one(all(document,"a[href]").filter(a=>text(a)===c.label && matches(new URL(a.href)) &&
