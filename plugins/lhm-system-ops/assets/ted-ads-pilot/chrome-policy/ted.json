@@ -1,6 +1,6 @@
 {
   "URLBlocklist": ["*"],
-  "URLAllowlist": ["https://.ads.google.com", "https://.accounts.google.com"],
+  "URLAllowlist": ["https://.ads.google.com", "https://.accounts.google.com", "https://.accounts.google.com.au:443/accounts/SetSID"],
   "BrowserSignin": 0,
   "SyncDisabled": true,
   "PasswordManagerEnabled": false,

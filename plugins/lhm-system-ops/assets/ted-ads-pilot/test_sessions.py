@@ -61,6 +61,12 @@ class TestSession(unittest.TestCase):
         self.assertEqual(opts,{'browser':{'launchOptions':{
             'ignoreDefaultArgs':['--disable-blink-features=AutomationControlled']}}})
 
+    def test_memory_limits_apply_only_to_private_chrome(self):
+        for arg in ('MemoryHigh=1408M','MemoryMax=1664M'):
+            self.assertIn(arg,d.command(True))
+            self.assertIn(arg,d.command(True,True))
+            self.assertNotIn(arg,d.command(False))
+
     def test_private_service(self):
         ads=d.command(True)
         self.assertIn('StateDirectory='+d.PROFILE,ads)
@@ -76,7 +82,8 @@ class TestSession(unittest.TestCase):
     def test_policy(self):
         policy=json.loads((d.HERE/'chrome-policy'/'ted.json').read_text())
         self.assertEqual(['*'],policy['URLBlocklist'])
-        self.assertCountEqual(['https://.ads.google.com','https://.accounts.google.com'],
+        self.assertCountEqual(['https://.ads.google.com','https://.accounts.google.com',
+                               'https://.accounts.google.com.au:443/accounts/SetSID'],
                               policy['URLAllowlist'])
         self.assertFalse(policy['PasswordManagerEnabled'])
         self.assertTrue(policy['SyncDisabled'])
