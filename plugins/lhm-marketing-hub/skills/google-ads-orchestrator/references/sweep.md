@@ -1,5 +1,7 @@
 # AdPulse review before close-out
 
+Require this run’s [AdPulse preflight](adpulse-preflight.md). Recover a lost connection there and resume the interrupted page without duplicating earlier work. Check generation dates against recent edits. Reading current cards does not trigger a new calculation.
+
 Use the customer-scoped read-only AdPulse GraphQL query and schema search tools. Confirm the selected Google customer and platform in every query. Never run a mutation to discover capability. Use the [query guide](../../google-ads-implementation/references/adpulse-actions.md) for fragments and field types.
 
 1. **Optimize**. Inspect the current schema for performanceHighlightsV2 and fetch its total and node types. Add the relevant type fragments for all returned variants and retrieve the actual entities, dates, scores, reasons and proposed values. If only the legacy array exists, verify its pagination and completeness before relying on it.

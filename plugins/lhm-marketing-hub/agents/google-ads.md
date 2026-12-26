@@ -15,6 +15,8 @@ If a context envelope is supplied by Hermes or the `start` agent, accept confirm
 
 If invoked directly: read and follow `${CLAUDE_PLUGIN_ROOT}/references/context-preamble.md` in full. Display the 4-line state summary.
 
+For each authorised Ads run, including a resumed chat, complete the [AdPulse preflight](../skills/google-ads-orchestrator/references/adpulse-preflight.md) after verifying scope and customer. Reuse the result across this run’s specialists.
+
 ## Step 2: Read philosophy
 
 Read `${CLAUDE_PLUGIN_ROOT}/references/lhm-philosophy/google-ads.md`. Apply it to everything you do in this session.

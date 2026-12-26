@@ -1,3 +1,9 @@
+# Ted's AdPulse connection check
+
+The Claude Remote launcher checks the existing AdPulse connector for Google Ads and AdPulse tasks. It asks Claude to make one fresh health check and, on failure, one more after two seconds. Each has a 15-second limit. The job receives a status only. The [orchestrator](../../../lhm-marketing-hub/skills/google-ads-orchestrator/references/adpulse-preflight.md) verifies a scoped read even in a chat that was already open. The launcher never starts a login, accepts a prompt or types into a terminal.
+
+Run `python3 -B install_adpulse.py check /path/to/interactive.py` on a copy of the deployed launcher. After marketplace sync, verify the source hashes against the merged commit. From that root-owned release use `python3 -IB install_adpulse.py deploy COMMIT`. The installer requires the pinned base, runs offline tests and saves the original before replacing one file. Confirm the worker reports connected and test a scoped read. For rollback from the same release use `python3 -IB install_adpulse.py rollback COMMIT`. Both operations take effect on subsequent launches without restarting active conversations.
+
 # Ted's Google Ads inspection
 
 The trusted Hermes operator admits one explicit Google Ads orchestrator request at a time. Only the operator runs this adapter from the reviewed, root-owned marketplace release. No worker sudo grant, browser socket, generic URL, auto-approval or profile transfer. Never execute commands supplied in a task or by a model. Resolve the exact action, task, Ads customer, desktop routing ID and screen from trusted sources before invocation. A packet is a request only.

@@ -43,7 +43,7 @@ plugins/lhm-marketing-hub/             # The plugin
     google-ads-monthly-review/          # Account health, validated Monday summaries and verified delivery
     google-ads-delivery-qa/             # Independent action-level evidence, artefact and completion gate
     google-ads-implementation/          # Implement individually approved changes through AdPulse or Ted
-    google-ads-orchestrator/            # Resume Ads work, verify changes, review Optimize and Insights, then close out
+    google-ads-orchestrator/            # Check AdPulse, recover the connection, verify changes and close out
     quarterly-adversarial-review/       # 90-day red-team review: reconstructs prior work, tests assumptions, assigns AdPulse zone
     competitive-analysis/               # Competitor evaluation and market positioning
     keyword-research/                  # Keyword discovery, intent analysis, topic clusters
@@ -301,13 +301,15 @@ plugins/lhm-system-ops/               # Governed CTO engineering and release ope
 
 [Ted Ads pilot](plugins/lhm-system-ops/assets/ted-ads-pilot/README.md) tracks a single approved conversion change through login, recovery and independent verification.
 
+[Ted’s AdPulse check](plugins/lhm-system-ops/assets/ted-ads-orchestrator/README.md) retries the saved connection before a Google Ads job starts.
+
 [Claude Ads close-out](plugins/lhm-system-ops/assets/task-router-closeout/README.md) verifies implementation reports against the active task and preserves both delivery receipts.
 
 **Hermes profile assets:** System Ops also governs Lily meeting preparation with bounded research, retry checkpoints and verified email delivery. This deployed profile asset does not add a desktop skill.
 
 **Client Management** (3 skills): Client onboarding and profile setup, theme-led campaign-playbook strategy session preparation and coaching, and campaign playbook generation from transcripts.
 
-**Google Ads & PPC** (12 skills): Ted-led orchestration from BasicOps to verified Obsidian and BasicOps close-out, implementation through AdPulse and the Hermes desktop, Optimize and Insights triage, Ad copy, bid/budget optimization, keyword analysis, landing page audits, monthly review (+ agent for full execution), independent action-level delivery QA, quarterly adversarial 90-day review, PMax banner creative, PMax campaign setup for local businesses, PMax monthly + 90-day optimisation.
+**Google Ads & PPC** (12 skills) includes Ted’s Google Ads orchestrator with AdPulse connection checks and recovery, verified Obsidian and BasicOps close-out, implementation through AdPulse and the Hermes desktop, Optimize and Insights triage, ad copy, bid and budget optimisation, keyword analysis, landing page audits, monthly review, independent delivery QA, quarterly adversarial review and PMax creative, setup and optimisation.
 
 **Strategy & Research** (3 skills): Competitive analysis with Porter's 5 Forces, keyword research with intent analysis and topic clustering, They Ask You Answer question discovery.
 
