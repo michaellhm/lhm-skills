@@ -298,6 +298,8 @@ plugins/lhm-system-ops/               # Governed CTO engineering and release ope
 
 ## Skills Catalog
 
+[Ted Ads pilot](plugins/lhm-system-ops/assets/ted-ads-pilot/README.md) tracks a single approved conversion change through login, recovery and independent verification.
+
 [Claude Ads close-out](plugins/lhm-system-ops/assets/task-router-closeout/README.md) verifies implementation reports against the active task and preserves both delivery receipts.
 
 **Hermes profile assets:** System Ops also governs Lily meeting preparation with bounded research, retry checkpoints and verified email delivery. This deployed profile asset does not add a desktop skill.
