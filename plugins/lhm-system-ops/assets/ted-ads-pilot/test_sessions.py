@@ -46,6 +46,16 @@ class TestSession(unittest.TestCase):
             self.assertTrue(browser.Session(C,attended=True).persistent)
             enrolled.assert_called_once_with(C)
 
+    def test_transient_unit_uses_numeric_prefixes(self):
+        import ipaddress
+        service=d.command(True)
+        rule,=[arg for arg in service if arg.startswith('IPAddressDeny=')]
+        ranges={str(ipaddress.ip_network(v)) for v in rule.split('=',1)[1].split()}
+        self.assertEqual(ranges,{'127.0.0.0/8','::1/128','169.254.0.0/16','fe80::/64',
+                                 '10.0.0.0/8','172.16.0.0/12','192.168.0.0/16',
+                                 '100.64.0.0/10','fc00::/7'})
+        self.assertIn('IPAddressAllow=127.0.0.53/32',service)
+
     def test_private_service(self):
         ads=d.command(True)
         self.assertIn('StateDirectory='+d.PROFILE,ads)
