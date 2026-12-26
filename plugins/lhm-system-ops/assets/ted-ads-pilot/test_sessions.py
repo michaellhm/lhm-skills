@@ -129,3 +129,55 @@ class TestSession(unittest.TestCase):
             self.assertFalse(s.ready(heartbeat))
             heartbeat.assert_called_once()
             self.assertEqual(300,wait.call_args_list[0].args[-1])
+
+    def test_attended_inspect_is_read_only(self):
+        with patch.object(d,'enrolled',return_value=True):
+            s=browser.Session(C,attended=True)
+        s.proc=Mock()
+        s.proc.poll.return_value=None
+        s.deadline=time.monotonic()+3600
+        s.act=Mock(return_value='primary_ready')
+        with patch.object(browser.select,'select',return_value=([1],[],[])),patch('builtins.print'):
+            for command in ('inspect\ncancel\n','prepare 82\n','save 81\n'):
+                with patch.object(browser.sys,'stdin',io.StringIO(command)):
+                    self.assertFalse(s.ready(Mock()))
+                    self.assertFalse(s.settings)
+            s.act.assert_called_once_with('attended_inspect')
+            with patch.object(browser.sys,'stdin',io.StringIO('prepare 81\n')):
+                self.assertTrue(s.ready(Mock()))
+                self.assertTrue(s.settings)
+                self.assertFalse(s.confirm())
+                with self.assertRaises(RuntimeError):
+                    s.save_once()
+
+    def test_separate_review_is_required(self):
+        for line in ('','\n','cancel\n','save 81\n','save 81 other\n','save 81 abc123\n'):
+            with patch.object(d,'enrolled',return_value=True):
+                s=browser.Session(C,attended=True)
+            s.settings=True
+            s.deadline=time.monotonic()+3600
+            s.act=Mock(side_effect=lambda step: {'attended_select':'selected',
+                'attended_save':'submitted','attended_confirm':'confirmed'}[step])
+            with patch.object(browser.sys,'stdin',io.StringIO(line)),patch('builtins.print'), \
+                    patch('secrets.token_hex',return_value='abc123'),patch.object(browser.time,'sleep'), \
+                    patch.object(browser.select,'select',return_value=([1],[],[])):
+                ok=line=='save 81 abc123\n'
+                self.assertEqual(s.prepare(),ok)
+                self.assertEqual(s.confirm(),ok)
+                if ok:
+                    s.save_once()
+                    s.act.assert_called_with('attended_save')
+                with self.assertRaises(RuntimeError):
+                    s.save_once()
+
+    def test_review_timeout(self):
+        s=browser.Session(C)
+        s.persistent=s.settings=True
+        s.deadline=time.monotonic()+3600
+        s.act=Mock(side_effect=['selected','confirmed'])
+        with patch.object(browser.time,'sleep'),patch('builtins.print'), \
+                patch.object(browser.select,'select',return_value=([],[],[])):
+            self.assertFalse(s.prepare())
+            self.assertFalse(s.confirm())
+            with self.assertRaises(RuntimeError):
+                s.save_once()
