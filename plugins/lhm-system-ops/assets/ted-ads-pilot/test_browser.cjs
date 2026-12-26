@@ -25,7 +25,7 @@ const c={name:"Fixture",label:"Example form",customer:"1234567890",conversion:"8
   assert.equal(await act('save'),'select_account');
   const settingsUrl="https://ads.google.com/aw/conversions/detail/settings?ctId=81";
   const editor='<header>Fixture 123-456-7890</header><h1>Example form</h1>'+
-    '<div><div>Conversion name</div><div>Example form</div></div>'+
+    '<nav>Details Settings Webpages</nav><div aria-hidden="true"><div>Conversion name</div><div>Example form</div></div>'+
     '<div>Conversion type ID</div><div>81</div><div>Source</div><div>Google Analytics (UA)</div>'+
     '<section><div>Action optimisation</div><div role="radiogroup">'+
     '<div role="radio" aria-checked="true"><span>Primary action used for bidding optimisation</span></div>'+
@@ -36,11 +36,20 @@ const c={name:"Fixture",label:"Example form",customer:"1234567890",conversion:"8
   assert.equal(await act("select"),"open_action"); // original path remains strict
   assert.equal(await act("attended_inspect"),"primary_ready");
   assert.equal(await act("attended_save"),"unconfirmed");
+  const hosts='<aside role="dialog" style="position:fixed;width:1px;height:1px"></aside>'.repeat(3);
+  await p.setContent(editor+hosts);
+  assert.equal(await act("attended_inspect"),"primary_ready");
   assert.equal(await act("attended_select",{customer:"9999999999"}),"select_account");
   assert.equal(await act("attended_select",{conversion:"82"}),"wrong_settings_url");
   for(const bad of [
     editor.replace("<h1>Example form","<h1>Other"),
     editor.replace("Conversion name","Other name"),
+    editor.replace("Details Settings","Another page"),
+    editor.replace("Example form</div>","Example form suffix</div>"),
+    editor+'<aside role=dialog style="position:fixed">Attention</aside>',
+    editor+'<aside role=dialog aria-modal=true style="position:fixed"></aside>',
+    editor+'<aside role=dialog style="position:fixed"><button></button></aside>',
+    editor+'<aside role=dialog style="position:fixed;inset:0;z-index:10"></aside>',
     editor.replace("<div>81</div>","<div>810</div>"),
     editor.replace("(UA)","(GA4)"),
     editor.replace("Secondary action","Wrong action"),
@@ -56,7 +65,7 @@ const c={name:"Fixture",label:"Example form",customer:"1234567890",conversion:"8
     assert.notEqual(await act("attended_select"),"selected");
     assert.notEqual(await act("attended_save"),"submitted");
   }
-  for(const html of [editor,editor.replace('id="save"','disabled id="save"')]) {
+  for(const html of [editor,editor+hosts,editor.replace('id="save"','disabled id="save"')]) {
     await p.setContent(html);
     assert.equal(await act("attended_select"),"selected");
     assert.equal(await act("attended_confirm"),"confirmed");
@@ -64,6 +73,9 @@ const c={name:"Fixture",label:"Example form",customer:"1234567890",conversion:"8
     await p.evaluate(()=>document.body.insertAdjacentHTML('beforeend','<button id="extra">Save</button>'));
     assert.notEqual(await act("attended_save"),"submitted");
     await p.evaluate(()=>document.getElementById('extra').remove());
+    await p.evaluate(()=>document.body.insertAdjacentHTML('beforeend','<div id="cover" style="position:fixed;inset:0;z-index:10"></div>'));
+    assert.equal(await act("attended_save"),"obstructed");
+    await p.evaluate(()=>document.getElementById('cover').remove());
     assert.equal(await act("attended_save"),"submitted");
     assert.equal(await act("attended_save"),"unconfirmed");
   }
