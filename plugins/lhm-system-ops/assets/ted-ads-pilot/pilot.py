@@ -21,6 +21,10 @@ HELPER = HOME/'workspaces/google_ads_mcp-v24'
 sys.path.extend([str(ROUTER/'closeout'), str(ROUTER)])
 
 
+class LoginStopped(Exception):
+    pass
+
+
 class Guard(Exception):
     pass
 
@@ -269,10 +273,33 @@ def step(c,s,mode):
         return phase
     require(time.time()+180<c['until'],'pilot_expired')
     from browser import Session
-    with Session(c) as ui:
+    # The console owns the supervisor lock while waiting. Keep read-only checks
+    # live in that process, even if nobody responds to the login prompt.
+    def heartbeat():
+        require(time.time()+120 < c['until'], 'pilot_expired')
+        phase=observe(c,s)
+        if phase=='secondary_verified':
+            s.update(complete=True,verified_at=int(time.time()))
+        if phase!='waiting_for_google':
+            raise LoginStopped(phase)
+        record(s,phase)
+        project(c,s)
+
+    with Session(c,attended=mode=='console') as ui:
         if mode=='probe':
             return ui.probe()
-        require(ui.ready(), 'manual_login_incomplete')
+        record(s,'waiting_for_google')
+        try:
+            require(ui.ready(heartbeat), 'manual_login_incomplete')
+        except LoginStopped as stop:
+            return str(stop)
+        # The account, owner, task and lease can change during attended login.
+        phase=check(c,s,True)
+        if phase!='waiting_for_google':
+            if phase=='secondary_verified':
+                s.update(complete=True,verified_at=int(time.time()))
+            return phase
+        require(time.time()+120<c['until'],'pilot_expired')
         # Prepare only an exact per-action radio. Neither a goal-wide
         # dropdown nor an immediate-apply control is accepted.
         if not ui.prepare():

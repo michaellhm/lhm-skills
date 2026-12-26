@@ -181,16 +181,24 @@ TimeoutStartSec=200
     print('Active',SRC.name, state['phase'],utc(cfg['until']))
 
 
+def dispatch(args):
+    if args in (['enable-ads-profile'],['rollback-ads-profile']):
+        import profile_upgrade
+        profile_upgrade.migrate(args[0]=='rollback-ads-profile')
+    elif args==['rollback']:
+        check(not (BACKUP/'ads-profile.binding').exists(),'Use rollback-ads-profile first')
+        check(LINK.resolve()==SRC,'Wrong release')
+        rollback()
+    elif args==['upgrade']:
+        upgrade()
+    elif len(args)==2 and args[0]=='install':
+        install(Path(args[1]))
+    else:
+        raise SystemExit('install PRIVATE_CONFIG, upgrade, rollback, enable-ads-profile or rollback-ads-profile')
+
+
 if __name__=='__main__':
     check(os.geteuid()==0 and SRC.parent==BASE and re.fullmatch('[0-9a-f]{40}',SRC.name),'Install from a pinned release')
     os.chdir(SRC)
     os.umask(0o077)
-    if sys.argv[1:] == ['rollback']:
-        check(LINK.resolve()==SRC,'Wrong release')
-        rollback()
-    elif sys.argv[1:]==['upgrade']:
-        upgrade()
-    elif len(sys.argv)==3 and sys.argv[1]=='install':
-        install(Path(sys.argv[2]))
-    else:
-        raise SystemExit('install PRIVATE_CONFIG, upgrade or rollback')
+    dispatch(sys.argv[1:])
