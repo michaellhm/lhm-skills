@@ -7,6 +7,8 @@ description: The Lead, worker, QA, Production and Learning Steward loop for appr
 
 Use this contract after a review identifies work, when Michael asks to work through an existing review, or when a specific Google Ads action must be prepared and verified.
 
+For Ted's interactive Ads jobs, the [orchestrator](../skills/google-ads-orchestrator/SKILL.md) narrows authority throughout this contract. Lead clearance covers analysis and preparation only. Require a separate decision for each live edit. Keep evidence in the register until authorised delivery through the bound final receipt tool. In rehearsals simulate dispatch, persistence and close-out in memory.
+
 ## Ownership
 
 - **Google Ads Lead (`google-ads` agent):** owns account judgement, the stable action register, dependencies, sequencing and strategic acceptance.

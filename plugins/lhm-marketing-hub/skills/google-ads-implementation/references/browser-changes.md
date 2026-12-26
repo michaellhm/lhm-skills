@@ -1,33 +1,16 @@
 ---
-title: Guided Chrome changes in Google Ads
-description: How to make Google Ads changes AdPulse can't, using Claude in Chrome with Michael navigating and approving. UI paths verified 2026-09-24.
+title: Google Ads desktop checks through Ted
+description: Screen locations for an approved operation on Hermes.
 ---
 
-# Guided Chrome changes in Google Ads
+# Desktop checks through Ted
 
-Use this for anything the capability table marks "Chrome only", or when AdPulse fails.
+Use the [Ted desktop contract](../../google-ads-orchestrator/references/desktop.md). The following paths are reference material for an installed, separately approved operation. They grant no access. During inspection never interact with an editor or save. Stop on changed scope or a partial failure.
 
-## Procedure
-
-1. Read the `anthropic-skills:chrome-browser` skill, then load the Chrome tools in one ToolSearch call: `tabs_context_mcp`, `tabs_create_mcp`, `navigate`, `computer`, `find`, `read_page`, `get_page_text`, `form_input`.
-2. Call `tabs_context_mcp`, then open a **new** tab. Don't reuse Michael's tabs.
-3. Navigate to `https://ads.google.com/aw/overview`. **Don't add `__e=`, `ocid=` or other parameters** to a fresh URL; that returns a 400 error. The account picker loads.
-4. Tell Michael, in one message:
-   - which account to pick (name and customer ID)
-   - which campaign and screen to open
-   - to approve any "Confirm it's you" prompt
-   - to reply when he's there
-
-   Then stop and wait.
-5. When he replies, take a screenshot to confirm the right account and screen.
-6. Make the change: prefer `find` for element refs, use screenshots for coordinates, and wait 2-4 seconds after saves and page loads.
-7. After saving, take a screenshot of the saved state (the table row or settings summary) as verification.
-8. Where GAQL can read the setting, verify with it too (for example `customer.call_reporting_setting.call_conversion_action`).
-9. Close the tab at the end unless Michael wants it kept open.
-
-Once the account is selected, account-level pages can be opened by URL. Reuse the `ocid`, `ascid`, `euid`, `__u`, `uscid`, `__c` and `authuser` parameters from the current tab URL.
-
-Stop and ask Michael if a click or save fails 2-3 times, or if a screen doesn't match what's expected.
+- Sitelinks and callouts. Check Assets, association level, source, linked campaigns, duplicates and destinations. Verify the association separately from the asset itself.
+- Automated assets. Check the exact account-level toggle and source. Do not disable other categories.
+- Scripts and rules. Check schedule, timezone, next run, end date and overlapping budget instructions. Never run a script to inspect it.
+- Conversion count. Verify ID, source and name, then Count separately from goal inclusion, call duration and action optimisation.
 
 ## UI paths
 
@@ -40,7 +23,7 @@ Stop and ask Michael if a click or save fails 2-3 times, or if a screen doesn't 
   - Names differ slightly from how people say them: in-market is "Sport & Fitness", not "Sports & Fitness". Use `find` to locate options by label and type.
   - The search box keeps the previous query. Triple-click it before typing a new one.
 - Click "Save" at the bottom. On success it returns to the asset groups table, and the "Audience signal" column shows the new signal.
-- **Health policy:** Google rejects health-intent search themes (for example "physio appointment booking") under "Health in personalised advertising", and highlights them in red. Remove the rejected theme, save the rest, and tell Michael. Don't propose health-condition or booking-intent themes, or custom/past-patient health audiences.
+- **Health policy:** Google rejects health-intent search themes (for example "physio appointment booking") under "Health in personalised advertising", and highlights them in red. Stop, reconcile the remaining selection and ask Michael before changing scope. Don't propose health-condition or booking-intent themes, or custom/past-patient health audiences.
 
 **Account default call conversion action**
 
