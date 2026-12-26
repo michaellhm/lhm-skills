@@ -1,6 +1,9 @@
 """Install one immutable supervisor release. No user, credential or router permission changes."""
 from pathlib import Path
 import datetime as dt
+import fcntl
+import shutil
+from pilot import terminal, sha
 import json
 import os
 import re
@@ -64,6 +67,70 @@ def rollback():
     print('Restored prior router. Retained the checkpoint and any save reservation.')
 
 
+def utc(t):
+    return dt.datetime.fromtimestamp(t,dt.timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC')
+
+
+def calendar(start,until):
+    check(start<until<=start+72*3600,'Invalid pilot duration')
+    # Finite UTC schedule across reboots. No rescheduling the deadline on upgrade.
+    hours={}
+    for t in range(start-start%300+300,until,300):
+        if until-t<30:
+            continue
+        hours.setdefault(utc(t)[:14],[]).append(utc(t)[14:16])
+    timer='[Unit]\nDescription=Ted bounded read-only checks\n[Timer]\nAccuracySec=1s\nPersistent=yes\n'
+    for hour,mins in hours.items():
+        timer+='OnCalendar='+hour+','.join(mins)+':00 UTC\n'
+    return timer+'OnCalendar='+utc(until+1)+'\n[Install]\nWantedBy=timers.target\n'
+
+
+def switch(target):
+    temp=BASE/('.switch-'+os.urandom(8).hex())
+    temp.symlink_to(target)
+    os.replace(temp,LINK)
+
+
+def upgrade():
+    # Only the original immutable pilot can be updated by this migration.
+    prev=BASE/'9d1146e040ee1ff0ba4e68f791443f084e00e6cc'
+    check(LINK.resolve()==prev and not BACKUP.exists(),'Existing pilot release mismatch')
+    old=(prev/'before/server.py').read_bytes()
+    prior=SERVER.read_bytes()
+    new=overlay.patched(old)
+    check(prior==new.replace(b">900 and not view.get('stopped')",b'>5400'),'Status source changed')
+    cfg=json.loads(CONFIG.read_text())
+    timer=calendar(int(time.time()),cfg['until'])
+    cmd('/usr/bin/python3','-B','-m','unittest','-q')
+    cmd('systemctl','is-active','--quiet',TIMER.name)
+    with (STATE/'lock').open('a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        state=json.loads((STATE/'state.json').read_text())
+        check(not terminal(state),'Pilot is stopped')
+        check(state['binding']==sha(json.dumps(cfg,sort_keys=True)),'Config drift')
+        BACKUP.mkdir(mode=0o700)
+        SAVED.write_bytes(old)
+        shutil.copyfile(TIMER,BACKUP/'prior.timer')
+        (BACKUP/'prior.py').write_bytes(prior)
+        cmd('systemctl','stop',TIMER.name)
+        try:
+            replace(TIMER,timer.encode(),TIMER.stat())
+            cmd('systemd-analyze','verify',str(TIMER))
+            check(SERVER.read_bytes()==prior,'Concurrent router update')
+            replace(SERVER,new,SERVER.stat())
+            switch(SRC)
+            cmd('systemctl','daemon-reload')
+            cmd('systemctl','start',TIMER.name)
+        except BaseException:
+            switch(prev)
+            if SERVER.read_bytes()==new:
+                replace(SERVER,prior,SERVER.stat())
+            replace(TIMER,(BACKUP/'prior.timer').read_bytes(),TIMER.stat())
+            cmd('systemctl','daemon-reload')
+            cmd('systemctl','start',TIMER.name)
+            raise
+
+
 def install(path):
     check(path.stat().st_uid==0 and path.stat().st_mode & 0o077==0,'Operator-only enrolment required')
     for p in (LINK,CONFIG,SERVICE,TIMER,BACKUP,STATE,VIEW):
@@ -74,12 +141,7 @@ def install(path):
     cmd('/usr/bin/python3','-B','-m','unittest','-q')
     cfg=json.loads(path.read_text())
     check(time.time()<cfg['until']<=time.time()+72*3600,'Invalid pilot duration')
-    def utc(t):
-        return dt.datetime.fromtimestamp(t,dt.timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC')
-    # A finite calendar also bounds retries across reboots. No permanent polling.
-    times=list(range(int(time.time())+1800,cfg['until'],1800))+[cfg['until']+10]
-    timer='[Unit]\nDescription=Ted bounded read-only checks\n[Timer]\nAccuracySec=10s\nPersistent=yes\n'
-    timer+=''.join('OnCalendar='+utc(t)+'\n' for t in times)+'[Install]\nWantedBy=timers.target\n'
+    timer=calendar(int(time.time()),cfg['until'])
     service=f"""[Unit]
 Description=Ted single Ads task supervision (read-only)
 After=network-online.target docker.service
@@ -111,7 +173,8 @@ TimeoutStartSec=200
         cmd('systemctl','start',SERVICE.name)
         state=json.loads((STATE/'state.json').read_text())
         check(state['phase'] in ('waiting_for_google','secondary_verified') and VIEW.is_file(),'Pilot probe failed')
-        cmd('systemctl','enable','--now',TIMER.name)
+        if not terminal(state):
+            cmd('systemctl','enable','--now',TIMER.name)
     except BaseException:
         rollback()
         raise
@@ -125,7 +188,9 @@ if __name__=='__main__':
     if sys.argv[1:] == ['rollback']:
         check(LINK.resolve()==SRC,'Wrong release')
         rollback()
+    elif sys.argv[1:]==['upgrade']:
+        upgrade()
     elif len(sys.argv)==3 and sys.argv[1]=='install':
         install(Path(sys.argv[2]))
     else:
-        raise SystemExit('install PRIVATE_CONFIG or rollback')
+        raise SystemExit('install PRIVATE_CONFIG, upgrade or rollback')

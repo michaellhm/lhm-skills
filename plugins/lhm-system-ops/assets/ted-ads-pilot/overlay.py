@@ -20,7 +20,7 @@ class StatusRouter(Router):
                 view=json.load(f)
             if (view['request']==result['request_id'] and view['thread']==result['thread_id']
                     and view['task']==task_id and view['provider']=='claude'):
-                if time.time()-view['checked_at']>5400 and view['phase']!='secondary_verified':
+                if time.time()-view['checked_at']>900 and not view.get('stopped') and view['phase']!='secondary_verified':
                     view['phase']='stale_check_required'
                 result['ted_supervision']=view
         except (OSError,KeyError,TypeError,ValueError):
