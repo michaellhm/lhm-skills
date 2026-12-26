@@ -22,7 +22,8 @@ Routing you to start now — read `${CLAUDE_PLUGIN_ROOT}/agents/start.md` and fo
 
 `google-ads-delivery-qa` — Verify bounded Google Ads evidence, implementation artefacts, approval boundaries and completion before the Lead advances.
 
-`google-ads-implementation` — Apply approved Google Ads changes from a BasicOps task through AdPulse (Chrome fallback for PMax signals and conversion settings), verify, log to BasicOps, and triage AdPulse Insights/Optimize.
+`google-ads-orchestrator` — Run or resume Google Ads through Ted, including desktop requests, both AdPulse checks and verified close-out.
+`google-ads-implementation` — Reconcile the brief, implement explicitly approved changes and return readback evidence to the orchestrator.
 
 `start-seo` — Start or resume the reusable staged SEO department from a governed production envelope.
 

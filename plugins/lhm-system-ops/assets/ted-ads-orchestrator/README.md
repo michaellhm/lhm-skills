@@ -1,0 +1,13 @@
+# Ted's Google Ads inspection
+
+The trusted Hermes operator admits one explicit Google Ads orchestrator request at a time. Only the operator runs this adapter from the reviewed, root-owned marketplace release. No worker sudo grant, browser socket, generic URL, auto-approval or profile transfer. Never execute commands supplied in a task or by a model. Resolve the exact action, task, Ads customer, desktop routing ID and screen from trusted sources before invocation. A packet is a request only.
+
+Run `python3 -B -m unittest` and `node test_screen.cjs` before release. Install through the Hermes Claude marketplace synchroniser. Use the checked release of this directory. Verify the installed source hashes against the reviewed commit before execution. Preserve the enrolled terminal pilot, shared supervisor lock, one-hour systemd ceiling, Ads-only Chrome policy and profile revocation route. The short inspection closes immediately after two consistent results or a failed check. Failures return no page text.
+
+For approved production inspections use `python3 -I -B ted_inspect.py --task TASK --customer CUSTOMER --action ACTION --ocid ROUTING_ID --screen conversion --target CONVERSION_ID --request REQUEST --thread THREAD`. Require the exact Claude packet in the current request's drafts directory. Check verified_session, the live registry and task on both sides. The owner, client, service, approval and session checks remain with the existing Ted router. Return only the normalised receipt to the same job.
+
+With a verified manager routing ID add `--via-manager`. The account directory may need scrolling or paging. Only a unique Google Ads child link matching the registered name and customer ID can supply a numeric route. The inspector constructs its own fixed destination and checks the customer again. A manager-owned script link cannot identify a child account.
+
+For a separately authorised read-only rehearsal on a reviewer-owned Accepted task, substitute `--preview` for request and thread. Never dispatch or write drafts for this mode. Preview cannot resume, edit or close a live job. For assets use the registered customer as target. For a script use the exact numeric script ID. Only conversion count is a setting readback. Script and assets receipts establish screen identity only.
+
+No operation here can save an edit. A new live operation requires separate authority, a typed implementation, a before-state check and independent verification. The former conversion pilot's approval cannot be reused. To roll back, stop using this adapter and restore the preceding approved marketplace release. No changes to the router, profile binding, desktop policy or timer need reversing.

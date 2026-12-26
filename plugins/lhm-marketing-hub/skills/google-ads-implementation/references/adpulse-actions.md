@@ -44,7 +44,7 @@ Verified action shapes:
 
 Other available keys include `adGroupKeywordPause`/`Unpause`/`Remove`, `adPause`/`adUnpause`, `adCreate`, `campaignBudgetDailyAmount`, `campaignNegativeKeyword`, `negativeKeywordListKeyword`, `campaignLocationTarget`/`Exclude`, `campaignPause`/`Unpause` and `adGroupAudienceAdd`. Before using a new one, check its input type (`grep -A8 "^input ActionGoogle<Name>Input"`).
 
-**Not available in AdPulse (use Chrome):** PMax asset group audience signals and search themes, the account call conversion setting, and conversion action primary/secondary.
+**Not available in AdPulse (request Ted on Hermes):** PMax asset group audience signals and search themes, the account call conversion setting, and conversion action primary/secondary.
 
 ## Check a run
 
@@ -78,7 +78,13 @@ Insights list. `insights` returns only the union members you give a fragment for
 
 Run the bare `__typename` + `InsightInterface` version first to see which types exist, then add fragments for those. Look up the fields with `grep -A20 "^type Insight<Name> "`.
 
-Optimize tab (`performanceHighlights`), ranked by score:
+For Optimize check the live schema and start with the paginated query below. Fetch every page with the supported pagination arguments. Use fragments inside nodes. Follow the [two-list sweep](../../google-ads-orchestrator/references/sweep.md) for completeness and decisions.
+
+```graphql
+{ performanceHighlightsV2(adAccountIds: [{platform: google, id: "<ID>"}], limit: 50) { total nodes { __typename } } }
+```
+
+Legacy Optimize array and example type fragments, subject to schema verification:
 
 ```graphql
 { performanceHighlights(adAccountIds: [{platform: google, id: "<ID>"}], limit: 20) { __typename
@@ -93,7 +99,7 @@ Other highlight variants cover pausing or re-bidding campaigns, ad groups and as
 
 ## Ignore recommendations
 
-These go through `actionsQueueGoogle` too:
+These change AdPulse state and require separate explicit approval for each exact scope and expiry. Never use them during tests or to record an analytical rejection.
 
 ```json
 {"searchTermIgnore": {"campaignId": "<id>", "searchTerm": "north ryde physio"}}

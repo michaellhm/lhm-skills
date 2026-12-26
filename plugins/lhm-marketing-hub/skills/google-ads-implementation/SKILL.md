@@ -1,10 +1,12 @@
 ---
 name: google-ads-implementation
-description: Implement approved Google Ads recommendations from a BasicOps task. Use when Michael shares a BasicOps Google Ads task (link or name) and says "work on this task", "implement the recommendations", "action the review", "make the changes", or asks for an AdPulse Insights/Optimize sweep. Reconciles the task with live account data, presents every pending change for approval, applies approved changes through AdPulse, falls back to a guided Chrome session for anything AdPulse cannot do, verifies each change in Google Ads and logs the outcome back to the BasicOps task.
+description: "Reconcile a Google Ads implementation brief and apply each separately approved AdPulse action with live verification. Use inside the Google Ads orchestrator for action-level execution and Ted desktop handbacks."
 license: MIT
 ---
 
 # Google Ads Implementation
+
+For a direct Ted or BasicOps request start with the [orchestrator](../google-ads-orchestrator/SKILL.md). When called by it, execute only the requested stage and return to the same register. Its read-only, delivery and close-out gates apply throughout.
 
 ## Purpose
 
@@ -16,9 +18,9 @@ The review skills decide *what* should change. This skill does the *doing*:
 2. confirm the live account still matches it
 3. present each pending change in plain language
 4. apply approved changes through AdPulse
-5. apply what AdPulse cannot do through a guided Chrome session
+5. route unsupported actions through Ted on Hermes
 6. verify every change in Google Ads
-7. log the result on the BasicOps task
+7. return the evidence for the authorised final receipt
 
 It also runs an **AdPulse sweep**: it pulls the AdPulse Insights and Optimize recommendations, checks each one against the account data, and sorts them into apply, reject or hold.
 
@@ -27,14 +29,14 @@ Read `${CLAUDE_PLUGIN_ROOT}/references/google-ads-departmental-delivery.md` for 
 Supporting references in this skill folder:
 
 - `references/adpulse-actions.md`: working AdPulse GraphQL calls (sweep, apply, ignore, run status)
-- `references/browser-changes.md`: the guided Chrome procedure and UI paths for changes AdPulse cannot make
+- `references/browser-changes.md`: Ted’s desktop procedure and UI paths for changes AdPulse cannot make
 
 ## Hard rules
 
 - **Nothing changes in the account without Michael's explicit approval for that item.** A proposal in a task, a review manifest or an AdPulse recommendation is not approval. Approval covers only the item it names.
 - **Budget, bidding strategy, conversion settings and campaign pauses are always consequential.** Only Michael can approve them. Ask for them by name.
-- **Verify every change in Google Ads.** An AdPulse run with no errors is not proof. Read the change back with GAQL, or with a screenshot for UI-only settings.
-- **Log to BasicOps after each batch of changes.** Mutate BasicOps only through the conventions of `lhm-project-hub:basicops-task-manager`.
+- **Verify every change in Google Ads.** An AdPulse run with no errors is not proof. Read the change back with GAQL, or with a fresh Ted receipt for UI-only settings.
+- **Keep one register.** Use the authorised final receipt for the task. Never duplicate the broker’s message.
 - **Write for Michael in plain language.** Spell out every item in full sentences: what it is, what's done, what's pending, and what you need from him. Never compress the status into a dense multiple-choice question. He has had to reply "what are you asking?" when this was ignored.
 
 ## When to Use
@@ -53,7 +55,7 @@ BasicOps links look like `https://app.basicops.com/481630853364967730?l=_805_31C
 - The `l=` token can't be decoded. Find the task by listing: `list_tasks` with `filter_title` set to the client name, then match on the `url` field. Results can be large, so save them and filter by URL with a script.
 - Then read `get_task`, `list_subtasks_in_task` and `list_messages_in_task`.
 
-Read the messages newest first. **The most recent "Next handoff" is authoritative.** Earlier messages may be superseded: an earlier manifest can list $12.27/day as the budget while a later message records the live value as $11.64. Extract:
+Read the messages newest first. Check the latest handoff against the current scope, author and explicit approvals. Earlier messages may be superseded: an earlier manifest can list $12.27/day as the budget while a later message records the live value as $11.64. Extract:
 
 - actions already completed and verified
 - actions approved but not yet applied
@@ -100,12 +102,14 @@ List every pending item in full. For each one give:
 
 - what the change is, in plain words, including the exact entities (campaign, ad group, keyword, list, IDs)
 - the evidence behind it
-- the channel it will go through: **AdPulse**, **Chrome**, or **Michael manually**, using the capability table below
+- the channel it will go through: **AdPulse**, **Ted on Hermes**, or **blocked**, using the capability table below
 - whether it is consequential
 
 Then ask which items to proceed with. If Michael asks a strategy question mid-flow (for example "should we add PMax converting terms to Search?"), answer it with data before continuing.
 
 ### Capability table
+
+UI availability describes Google Ads itself. Check Ted’s installed operations separately before promising execution.
 
 | Change | AdPulse | Chrome UI |
 |---|---|---|
@@ -126,61 +130,22 @@ Then ask which items to proceed with. If Michael asks a strategy question mid-fl
 
 Follow `references/adpulse-actions.md`.
 
-1. Queue approved changes in a single `actionsQueueGoogle` call per logical batch. Keep consequential changes in their own batch so a failure doesn't block routine work.
+1. Submit only the current individually approved action via `actionsQueueGoogle`. Keep its run ID.
 2. Wait about 45-60 seconds, then check `actionRunInfo` for `ActionRunStatusRan` with an empty `errors` list.
 3. Verify each change with GAQL (keyword status, ad group status, shared set `member_count`, `campaign.bidding_strategy_type`, budget).
-4. Anything you can't read back (such as RSA final URLs): say so plainly and ask Michael to spot-check it in the UI.
+4. Anything you can't read back (such as RSA final URLs): request a scoped readback through Ted.
 
-## Step 6: Apply through Chrome
+## Step 6. Desktop work
 
-Follow `references/browser-changes.md`. In outline:
+Send one [scoped request to Ted](../google-ads-orchestrator/references/desktop.md). Reconcile any uncertain AdPulse result before fallback. Use the UI checklist only for permitted operations.
 
-1. Open a new Chrome tab at `https://ads.google.com/aw/overview`. Don't build URLs with `__e=` or other parameters; they return a 400 error.
-2. Tell Michael exactly where to go (account, campaign, screen) and to approve any "Confirm it's you" prompt. **Wait for him to say he's there.**
-3. Screenshot, make the changes, save, then screenshot the saved state as proof.
-4. If Google rejects something (for example a health-policy rejection of a search theme), remove that element, save the rest, and report the rejection with its policy reason. Never request a policy exemption without asking.
+## Step 7. AdPulse sweep
 
-Account-level settings such as Goals > Conversions > Settings can be opened by URL once the account is selected, reusing the `ocid`/`__c`/`__u` parameters from the current tab URL.
+Run [Optimize and Insights](../google-ads-orchestrator/references/sweep.md) separately before closing. A rejection in the analysis leaves AdPulse untouched.
 
-## Step 7: AdPulse sweep (Insights and Optimize)
+## Step 8. Record and close
 
-Run this when asked, or offer it at the end of an implementation session. Queries are in `references/adpulse-actions.md`.
-
-1. Pull `insightsCountByCategory`, `insights` (with a fragment per insight type) and `performanceHighlights` for the account.
-2. For each recommendation, check the evidence yourself with GAQL (search terms, conversions, CPC trend, keyword status, negatives) and against the client context (trials, core keywords, decisions already in the task).
-3. Classify each one as **apply**, **reject** or **hold (with a date)**, with one line of evidence. Present them grouped that way and wait for approval.
-4. Apply approved items (Step 5). Ignore rejected items permanently. Ignore held items with `until` set to the review date so they come back then.
-
-### Triage rules learned in practice
-
-- **Never accept negatives on core geo or brand terms.** AdPulse suggested "ryde", "north ryde physio" and "physio north ryde" as negatives for a North Ryde clinic. Reject these outright.
-- **Treat n-gram negative suggestions as noise on low-conversion campaigns.** When a campaign has near-zero conversions, AdPulse flags every word pattern. Each time you ignore one batch, it offers the next ("near", "near me", then "physio north", "ryde physio"...). Ignore the first batch, then say the recommendation is noise for this account and stop.
-- **"Blocked converters" is high value. Always investigate it.** It found that the Brand campaign had exact negatives on "anystage physio"/"anystage physiotherapy". Those terms had produced 7 conversions at about $5.70 each, and the traffic was leaking to PMax. The fix was to remove the negatives and add the terms as exact keywords.
-- **Check the "smart bidding campaign remove" flag against conversion volume.** With fewer than about 15 conversions in 30 days, Maximize Conversions pushes CPCs up without learning. The evidence is the monthly average CPC trend and click volume. The fix is Maximize Clicks with a CPC cap near the historical average (as a bidding change it is consequential).
-- **Hold, don't action, keyword pauses on core terms during a live trial.** Ignore until the trial review date.
-- **Brand "add as keyword" suggestions in PMax** can't be actioned (PMax has no keywords). Ignore them, and consider brand exclusions on PMax at the next review.
-
-## Step 8: Log to BasicOps
-
-After each batch, add one message to the task with `create_message_in_task`:
-
-- what changed (entities and IDs, AdPulse run IDs, before and after values)
-- how it was verified, and anything unverified
-- what was rejected or held, and why
-- the next handoff: who does what, and when
-- the line `AI authorship: Claude.`
-
-Keep it factual. Include task and project links as returned by the tool. Don't mark the parent task complete unless Michael says so.
-
-## Step 9: Close out
-
-Reply to Michael with:
-
-- what changed and how it was verified
-- what's still open (with owner and date)
-- the BasicOps message link
-
-No step-by-step recap. Close any browser tab you opened unless he wants it kept.
+Return evidence to the current register. Follow the [single verified close-out](../google-ads-orchestrator/references/finish.md) and keep the BasicOps task status unchanged.
 
 ## Related skills
 

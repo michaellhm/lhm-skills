@@ -10,6 +10,8 @@ For client-specific work, first read [Client knowledge and working-file routing]
 
 # Google Ads Monthly Review
 
+For an existing BasicOps review, implementation, sweep or close-out, return to the [Ads orchestrator](../google-ads-orchestrator/SKILL.md) with the existing register. For a new Ted review return the diagnostic result to that same orchestrator. Never perform the save, dispatch or posting steps in test mode.
+
 ## Purpose
 
 Analyse Google Ads account performance, determine the performance zone and measurement confidence,

@@ -4,7 +4,7 @@ A Claude Code plugin marketplace for structured marketing work sessions. Built b
 
 ## What This Is
 
-231 skills across fourteen Claude Code plugins (5 inbox, 68 marketing, 44 WordPress, 23 Astro, 19 GMB/local SEO, 10 content engine, 1 learn, 6 finance, 3 client updates, 2 skill ops, 30 project hub, 7 knowledge, 12 system operations and 1 loops skill) with a structured orchestration layer. The plugins enforce a consistent workflow: verify the client folder, load client context, route to the right skill, and save outputs in a predictable folder structure.
+232 skills across fourteen Claude Code plugins (5 inbox, 69 marketing, 44 WordPress, 23 Astro, 19 GMB/local SEO, 10 content engine, 1 learn, 6 finance, 3 client updates, 2 skill ops, 30 project hub, 7 knowledge, 12 system operations and 1 loops skill) with a structured orchestration layer. The plugins enforce a consistent workflow: verify the client folder, load client context, route to the right skill, and save outputs in a predictable folder structure.
 
 ## How It Works
 
@@ -34,7 +34,7 @@ plugins/lhm-marketing-hub/             # The plugin
   agents/content.md                     # Direct content specialist entry
   agents/wordpress.md                   # Direct WordPress content specialist entry
   agents/marketing-assistant.md         # (legacy alias) — routes to start agent
-  skills/                              # All 68 skills
+  skills/                              # All 69 skills
     client-onboarding/                 # Client profile setup
     ad-copy-generator/                 # Google Ads RSA generation
     bid-budget-optimizer/              # Budget and bid strategy
@@ -42,7 +42,8 @@ plugins/lhm-marketing-hub/             # The plugin
     landing-page-optimizer/            # Landing page audits
     google-ads-monthly-review/          # Account health, validated Monday summaries and verified delivery
     google-ads-delivery-qa/             # Independent action-level evidence, artefact and completion gate
-    google-ads-implementation/          # Apply approved changes from a BasicOps task via AdPulse or guided Chrome, plus AdPulse Insights/Optimize sweep
+    google-ads-implementation/          # Implement individually approved changes through AdPulse or Ted
+    google-ads-orchestrator/            # Resume Ads work, verify changes, review Optimize and Insights, then close out
     quarterly-adversarial-review/       # 90-day red-team review: reconstructs prior work, tests assumptions, assigns AdPulse zone
     competitive-analysis/               # Competitor evaluation and market positioning
     keyword-research/                  # Keyword discovery, intent analysis, topic clusters
@@ -306,7 +307,7 @@ plugins/lhm-system-ops/               # Governed CTO engineering and release ope
 
 **Client Management** (3 skills): Client onboarding and profile setup, theme-led campaign-playbook strategy session preparation and coaching, and campaign playbook generation from transcripts.
 
-**Google Ads & PPC** (11 skills): BasicOps-driven implementation of approved changes through AdPulse with a guided Chrome fallback plus an AdPulse Insights/Optimize triage sweep, Ad copy, bid/budget optimization, keyword analysis, landing page audits, monthly review (+ agent for full execution), independent action-level delivery QA, quarterly adversarial 90-day review, PMax banner creative, PMax campaign setup for local businesses, PMax monthly + 90-day optimisation.
+**Google Ads & PPC** (12 skills): Ted-led orchestration from BasicOps to verified Obsidian and BasicOps close-out, implementation through AdPulse and the Hermes desktop, Optimize and Insights triage, Ad copy, bid/budget optimization, keyword analysis, landing page audits, monthly review (+ agent for full execution), independent action-level delivery QA, quarterly adversarial 90-day review, PMax banner creative, PMax campaign setup for local businesses, PMax monthly + 90-day optimisation.
 
 **Strategy & Research** (3 skills): Competitive analysis with Porter's 5 Forces, keyword research with intent analysis and topic clustering, They Ask You Answer question discovery.
 
