@@ -148,7 +148,7 @@ def route(c, full=False):
     require(binding(saved,read) == (c['thread'],c['session']) and
             rc.get('permission_ceiling')=='provider_tool_approval' and
             not (d/'interactive-recovery.json').exists(), 'session_changed')
-    return True
+    return int(rc['expires_at'])
 
 
 def assess(c,s,live,rows):
@@ -161,9 +161,73 @@ def assess(c,s,live,rows):
     return 'waiting_for_google'
 
 
+
+TIMER='lhm-ted-ads-pilot.timer'
+LIFECYCLE = """
+import sys,json
+sys.path.insert(0, '/opt/data/profiles/lhm_chief_of_staff/task-router')
+from server import instance
+from router import actor
+r=instance()
+if r.api('get_current_user',{})['id']!=82491: raise ValueError()
+t=r.api('get_task',{'taskId':int(sys.argv[1])})
+print(json.dumps([t['id'], t['status'], bool(t.get('archived')), actor(t), t.get('updated')]))
+"""
+
+
+def lifecycle(c):
+    task,status,archived,owner,updated=run([
+        'docker','exec','--user','hermes','hermes','/opt/hermes/.venv/bin/python',
+        '-B','-c',LIFECYCLE,str(c['task'])],timeout=35)
+    require(task==c['task'],'wrong_task')
+    if archived:
+        raise Guard('task_archived')
+    if status in ('Complete','Cancelled','Decline'):
+        raise Guard('task_'+status.lower())
+    require(status=='In Progress' and owner==82491,'ownership_changed')
+    require(updated and updated==c['discussion'][0],'task_updated')
+
+
+def terminal(s):
+    return bool(s.get('complete') or s.get('hold') or s.get('phase')=='pilot_expired')
+
+
+def publish(c,s):
+    # Terminal state is already durable. Disarm even on projection failure.
+    try:
+        project(c,s)
+    finally:
+        if terminal(s):
+            subprocess.run(['systemctl','disable','--now',TIMER],check=True,timeout=30)
+
+
+def observe(c,s):
+    # A lightweight observation cannot authorise a browser action. Re-run
+    # the complete contract every 30 min and in console. Drift pauses the pilot.
+    now=int(time.time())
+    if (s.get('phase') not in ('waiting_for_google','browser_review_required',
+                               'resume_original_required','uncertain_save_review')
+            or not 0<=now-s.get('full_check_at',0)<1800):
+        return check(c,s,True)
+    lifecycle(c)
+    if not primary(c,ads(c)):
+        s.update(complete=True,verified_at=now)
+        return 'secondary_verified'
+    if s.get('attempt'):
+        return 'uncertain_save_review'
+    if s.get('lease_until',0)<=now+120:
+        return 'resume_original_required'
+    return s['phase']
+
+
 def check(c,s,full=False):
+    if full:
+        lifecycle(c)
     live = route(c,full)
     state = assess(c,s,live,ads(c))
+    if full:
+        s['full_check_at']=int(time.time())
+        s['lease_until']=live if type(live) is int else 0
     if state=='secondary_verified':
         s['verified_at']=int(time.time())
     return state
@@ -196,7 +260,7 @@ def step(c,s,mode):
     if time.time()>=c['until']:
         return 'pilot_expired'
     require(not s.get('hold'), s.get('hold','hold'))
-    phase=check(c,s,True)
+    phase=observe(c,s) if mode=='tick' else check(c,s,True)
     if phase=='secondary_verified':
         s['complete']=True
     if mode=='tick' and phase=='waiting_for_google' and s.get('phase')=='browser_review_required':
@@ -235,7 +299,7 @@ def project(c,s):
     # Non-authoritative, task-bound view. Never write through a mutable symlink.
     import stat
     view={k:c[k] for k in ('task','request','thread','until')}
-    view.update(provider='claude',phase=s['phase'],checked_at=s['checked_at'],
+    view.update(provider='claude',phase=s['phase'],checked_at=s['checked_at'],stopped=terminal(s),
                 save_reserved=bool(s.get('attempt')),verified_at=s.get('verified_at'),
                 action='GA-03 only. Preserve the existing session. No automatic resubmission.')
     dest='/home/hermes/.hermes/profiles/lhm_chief_of_staff/task-router-state'
@@ -281,8 +345,12 @@ def main():
         require(s['binding']==key,'binding_changed')
         if (STATE/'save.once').exists():
             s['attempt']=True
-        if mode=='tick' and (s.get('complete') or s.get('hold') or s.get('phase')=='pilot_expired'):
-            project(c,s)
+        if terminal(s):
+            if mode!='stage':
+                publish(c,s)
+            print(s['phase'])
+            if mode!='tick' and not s.get('complete'):
+                raise SystemExit(1)
             return
         try:
             phase=step(c,s,mode)
@@ -300,7 +368,7 @@ def main():
                 phase='operator_review'
         record(s,phase)
         if mode!='stage':
-            project(c,s)
+            publish(c,s)
         if mode!='tick' and phase not in ('waiting_for_google','secondary_verified'):
             raise SystemExit(1)
 

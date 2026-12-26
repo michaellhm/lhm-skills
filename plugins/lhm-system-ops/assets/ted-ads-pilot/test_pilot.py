@@ -3,10 +3,13 @@ import io
 import json
 from pathlib import Path
 import tempfile
+import time
+from install import calendar
 import unittest
 from unittest.mock import patch
 import browser
 import pilot as p
+from pilot import lifecycle as real_lifecycle
 import overlay
 
 C=dict(customer="1234567890",name="Fixture",conversion="81",label="Example form",
@@ -26,6 +29,8 @@ class TestPilot(unittest.TestCase):
         self.addCleanup(ctx.close)
         self.path=Path(ctx.enter_context(tempfile.TemporaryDirectory()))
         ctx.enter_context(patch.object(p,'STATE',self.path))
+        self.life=ctx.enter_context(patch.object(p,'lifecycle'))
+        self.ctl=ctx.enter_context(patch.object(p.subprocess,'run'))
         self.live=ctx.enter_context(patch.object(p,'route',return_value=True))
         self.ads=ctx.enter_context(patch.object(p,'ads',return_value=[A,B]))
         self.browser=ctx.enter_context(patch.object(browser,'Session'))
@@ -142,6 +147,67 @@ class TestPilot(unittest.TestCase):
         self.assertEqual('waiting_for_google',state['phase'])
         self.assertEqual(0,state['failures'])
         self.browser.assert_not_called()
+
+    def test_five_minutes(self):
+        self.assertIn('[Timer]',calendar(0,1800).splitlines())
+        self.assertIn('00:05,10,15,20,25:00 UTC',calendar(0,1800))
+        self.assertIn('00:30:01 UTC',calendar(0,1800))
+        self.assertNotIn('00:35:',calendar(0,1800))
+        self.assertRaises(ValueError,calendar,100,100)
+
+    def test_close_reasons(self):
+        with patch.object(p,'run') as read:
+            for status,archived,reason in [('Complete',False,'task_complete'),('Decline',False,'task_decline'),
+                                          ('Cancelled',False,'task_cancelled'),('Complete',True,'task_archived'),
+                                          ('On Hold',False,'ownership_changed')]:
+                read.return_value=[5,status,archived,82491,'date']
+                with self.assertRaisesRegex(p.Guard,reason):
+                    real_lifecycle({'task':5})
+
+    def test_closed_task_disables_without_ads(self):
+        cfg=self.path/'cfg'
+        cfg.write_text(json.dumps(C))
+        self.life.side_effect=p.Guard('task_complete')
+        with patch.object(p,'CONFIG',cfg),patch.object(p,'project'),patch('sys.argv',['pilot','tick']):
+            p.main()
+            self.ctl.assert_called_once_with(['systemctl','disable','--now',p.TIMER],check=True,timeout=30)
+            self.ctl.reset_mock()
+            p.main()
+            self.life.assert_called_once()
+        s=json.loads((self.path/'state.json').read_text())
+        self.assertEqual(s['phase'],'task_complete')
+        self.assertFalse(s.get('complete'))
+        self.ads.assert_not_called()
+
+    def test_secondary_disarms(self):
+        s={'phase':'waiting_for_google','full_check_at':int(time.time()),'lease_until':time.time()+500}
+        self.ads.return_value=[SECOND,B]
+        s['phase']=p.step(C,s,'tick')
+        self.assertEqual('secondary_verified',s['phase'])
+        with patch.object(p,'project'):
+            p.publish(C,s)
+        self.ctl.assert_called_once()
+        self.live.assert_not_called()
+        self.browser.assert_not_called()
+
+    def test_short_check(self):
+        s={'phase':'waiting_for_google','full_check_at':int(time.time()),'lease_until':time.time()+500}
+        with patch.object(p,'project'):
+            self.assertEqual('waiting_for_google',p.step(C,s,'tick'))
+            p.publish(C,s)
+            self.ctl.assert_not_called()
+        self.live.assert_not_called()
+        self.life.assert_called_once()
+        self.ads.assert_called_once()
+        s['full_check_at']-=1801
+        p.step(C,s,'tick')
+        self.live.assert_called_once()
+
+    def test_disarm_on_projection_error(self):
+        with patch.object(p,'project',side_effect=OSError):
+            with self.assertRaises(OSError):
+                p.publish(C,{'phase':'pilot_expired'})
+        self.ctl.assert_called_once()
 
     def test_clock(self):
         self.assertEqual('pilot_expired',p.step({**C,'until':0},{},'console'))
