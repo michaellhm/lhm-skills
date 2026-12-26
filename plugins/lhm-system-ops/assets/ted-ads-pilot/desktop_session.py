@@ -35,7 +35,7 @@ def command(persistent, fixture=False):
             'DynamicUser=yes', 'User=' + name, 'RuntimeDirectory=' + name,
             'RuntimeDirectoryMode=0700', 'PrivateDevices=yes', 'ProtectKernelTunables=yes',
             'ProtectControlGroups=yes', 'LimitCORE=0', 'TasksMax=320',
-            'MemoryHigh=700M', 'MemoryMax=1G', 'CPUQuota=130%', 'TimeoutStopSec=10',
+            'MemoryHigh=1408M', 'MemoryMax=1664M', 'CPUQuota=130%', 'TimeoutStopSec=10',
             'LoadCredential=xauth:/run/lhm-desktop/Xauthority',
             'BindReadOnlyPaths=' + str(HERE / 'chrome-policy') + ':' + POLICIES,
             'InaccessiblePaths=-/var/lib/lhm-client-workspaces -/var/lib/lhm-task-router '

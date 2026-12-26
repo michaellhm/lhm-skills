@@ -21,7 +21,9 @@ const hasDemo = page => page.evaluate(()=>document.cookie.split("; ").includes("
 (async()=>{
   assert.equal(home,"/run/lhm-ted-ads-browser-fixture");
   await run(dir,async page=>{
-    for (const url of ["https://accounts.google.com/",origin+"/aw/conversions"]) {
+    for (const url of ["https://accounts.google.com/",
+                       "https://accounts.google.com.au/accounts/SetSID?demo=ok",
+                       origin+"/aw/conversions"]) {
       await page.goto(url);
       assert.equal(await page.locator("p").innerText(),"synthetic");
     }
@@ -31,7 +33,13 @@ const hasDemo = page => page.evaluate(()=>document.cookie.split("; ").includes("
       localStorage.setItem("fixture",v);
       document.cookie="synthetic=yes; Path=/; Max-Age=180; Secure; SameSite=Lax";
     },marker);
-    for (const url of ["https://mail.google.com/","https://drive.google.com/","https://example.com/"]) {
+    for (const url of ["https://mail.google.com/","https://drive.google.com/","https://example.com/",
+                       "https://accounts.google.com.au/",
+                       "https://accounts.google.com.au/accounts/Other",
+                       "https://accounts.google.com.au/accounts/setsid",
+                       "https://child.accounts.google.com.au/accounts/SetSID",
+                       "http://accounts.google.com.au/accounts/SetSID",
+                       "https://accounts.google.com.au:8443/accounts/SetSID"]) {
       await assert.rejects(page.goto(url),/ERR_BLOCKED_BY_ADMINISTRATOR/);
     }
   });
@@ -45,5 +53,5 @@ const hasDemo = page => page.evaluate(()=>document.cookie.split("; ").includes("
     assert.equal(await read(page),null);
     assert.equal(await hasDemo(page),false);
   });
-  console.log("Synthetic profile reopened, separate profile blank, Ads and sign-in allowed, other destinations blocked.");
+  console.log("Synthetic profile reopened, separate profile blank, Ads and sign-in including the Australian SetSID redirect allowed, other destinations blocked.");
 })().catch(e=>{console.error(e.message); process.exitCode=1;});
