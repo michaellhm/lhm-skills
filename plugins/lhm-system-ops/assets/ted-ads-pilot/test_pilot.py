@@ -113,7 +113,7 @@ class TestPilot(unittest.TestCase):
         self.assertNotIn('complete',s)
 
     def test_save_then_verify(self):
-        self.ads.side_effect=[[A,B],[A,B],[SECOND,B]]
+        self.ads.side_effect=[[A,B],[A,B],[A,B],[SECOND,B]]
         s={}
         self.assertEqual('secondary_verified',p.step(C,s,'console'))
         self.assertTrue(s['complete'])
@@ -233,6 +233,50 @@ class TestPilot(unittest.TestCase):
             cfg.write_text(json.dumps({**C,'task':8}))
             with self.assertRaisesRegex(p.Guard,'binding_changed'):
                 p.main()
+
+
+    def test_waiting_can_stop_on_task_close(self):
+        self.life.side_effect=[None, p.Guard('task_complete')]
+        self.ui.ready.side_effect=lambda heartbeat:heartbeat()
+        with self.assertRaisesRegex(p.Guard,'task_complete'):
+            p.step(C,{},'console')
+        self.ui.prepare.assert_not_called()
+        self.ui.save_once.assert_not_called()
+
+    def test_waiting_external_success_stops_before_prepare(self):
+        self.live.return_value=int(time.time())+4000
+        self.ads.side_effect=[[A,B],[SECOND,B]]
+        self.ui.ready.side_effect=lambda heartbeat:heartbeat()
+        state={}
+        self.assertEqual('secondary_verified',p.step(C,state,'console'))
+        self.assertTrue(state['complete'])
+        self.ui.prepare.assert_not_called()
+        self.ui.save_once.assert_not_called()
+
+    def test_waiting_checks_do_not_open_editor(self):
+        self.live.return_value=int(time.time())+4000
+        def cancel(heartbeat):
+            heartbeat()
+            heartbeat()
+            return False
+        self.ui.ready.side_effect=cancel
+        with patch.object(p,'project') as project,self.assertRaisesRegex(p.Guard,'login'):
+            p.step(C,{},'console')
+        self.assertEqual(2,project.call_count)
+        self.assertEqual(3,self.ads.call_count)
+        self.live.assert_called_once()
+        self.ui.prepare.assert_not_called()
+
+    def test_before_save_rechecks_after_preparing(self):
+        self.live.side_effect=[True,True,p.Guard('discussion_changed')]
+        with self.assertRaisesRegex(p.Guard,'discussion_changed'):
+            p.step(C,{},'console')
+        self.ui.prepare.assert_called_once()
+        self.ui.save_once.assert_not_called()
+
+    def test_probe_uses_generic_profile(self):
+        p.step(C,{},'probe')
+        self.browser.assert_called_once_with(C,attended=False)
 
     def test_exclusive(self):
         with (self.path/'lock').open('a') as lock,patch('sys.argv',['pilot','tick']):

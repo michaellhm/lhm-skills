@@ -1,25 +1,25 @@
-"""A single ephemeral MCP connection, accessible only to the scoped foreground pilot."""
+"""One attended connection. Only an enrolled Ads console can reopen the private profile."""
 import json
 from pathlib import Path
 import select
 import subprocess
 import time
+import sys
+import desktop_session as desktop
 
 
 class Session:
-    def __init__(self,c):
+    def __init__(self,c,*,attended=False):
+        self.persistent = attended and desktop.enrolled(c)
+        self.until = c["until"]
         self.target=json.dumps({k:c[k] for k in ('customer','name','conversion','label')})
         self.js=Path(__file__).with_name('ads.js').read_text()
         self.seq=0
 
     def __enter__(self):
-        self.proc=subprocess.Popen([
-            'systemd-run','--quiet','--pipe','--collect','--wait','--unit=lhm-ted-ads-browser',
-            '-p','User=claudeworker','-p','NoNewPrivileges=yes','-p','ProtectHome=yes',
-            '-p','PrivateTmp=yes','-p','ProtectSystem=strict','-p','RuntimeMaxSec=1080',
-            '-p','TemporaryFileSystem=/run/lhm-browser-job',
-            '-p','BindReadOnlyPaths=/run/lhm-browser-private/agent.sock:/run/lhm-browser-job/agent.sock',
-            '/opt/lhm-desktop/agent-stdio'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,
+        self.deadline = time.monotonic() + desktop.LIMIT
+        self.proc=subprocess.Popen(desktop.command(self.persistent),
+            stdin=subprocess.PIPE,stdout=subprocess.PIPE,
             stderr=subprocess.DEVNULL,text=True)
         try:
             self.rpc('initialize',dict(protocolVersion='2025-06-18',capabilities={},
@@ -34,10 +34,10 @@ class Session:
     def __exit__(self,*args):
         self.proc.stdin.close()
         try:
-            self.proc.wait(timeout=8)
+            self.proc.wait(timeout=15)
         except subprocess.TimeoutExpired:
             self.proc.terminate()
-            self.proc.wait(timeout=8)
+            self.proc.wait(timeout=15)
         self.proc.stdout.close()
 
     def rpc(self,method,params,notify=False):
@@ -67,7 +67,7 @@ class Session:
     def act(self,step):
         code='() => ('+self.js+')('+self.target+','+json.dumps(step)+')'
         result=self.tool('browser_evaluate',{'function':code})
-        # Never persist the page, URLs, tool responses, cookies or user text.
+        # Responses stay in memory. The operator never exports profile data.
         for item in result['content']:
             text=item.get('text','')
             if text.startswith('### Result\n'):
@@ -78,13 +78,33 @@ class Session:
         # A probe only establishes browser availability. It cannot select or save.
         return 'waiting_for_google' if self.act('ready')!='ready' else 'browser_review_required'
 
-    def ready(self):
-        print('Sign in to Google in the temporary Chrome window. Select the LHM Ads account, open '
-              'Goals > Conversions > Summary and leave settings untouched. Return here and press '
-              'Return to let Ted continue. The browser expires after five idle minutes.',flush=True)
-        if input().strip():
-            return False
-        return self.act('ready')=='ready'
+    def ready(self, heartbeat):
+        profile = 'Reusable Ted Ads profile' if self.persistent else 'Temporary Chrome profile'
+        print(profile + '. Up to one hour from launch. Sign in only if Google asks. '
+              'Select the approved customer and open the exact conversion. '
+              'Type check for read-only status, cancel to stop, or press Return to continue.',
+              flush=True)
+        next_check = time.monotonic() + 300
+        while self.proc.poll() is None:
+            now = time.monotonic()
+            left = min(self.deadline - now, self.until - time.time() - 120)
+            if left <= 0:
+                return False
+            if now >= next_check:
+                next_check = now + 300
+                heartbeat()
+                continue
+            if not select.select([sys.stdin], [], [], min(left, next_check-now))[0]:
+                continue
+            line = sys.stdin.readline()
+            if not line or time.monotonic() >= self.deadline or time.time()+120 >= self.until:
+                return False
+            if line.strip() == 'check':
+                print('Ads page:', self.act('ready'), flush=True)
+                continue
+            # A text command or EOF can never release a save.
+            return line in ('\n', '\r\n') and self.act('ready')=='ready'
+        return False
 
     def prepare(self):
         for step,ok in [('open','opened'),('settings','settings'),('edit','edit'),
