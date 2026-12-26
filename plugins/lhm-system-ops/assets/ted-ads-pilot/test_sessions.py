@@ -56,6 +56,11 @@ class TestSession(unittest.TestCase):
                                  '100.64.0.0/10','fc00::/7'})
         self.assertIn('IPAddressAllow=127.0.0.53/32',service)
 
+    def test_only_unsupported_flag_filtered(self):
+        opts=json.loads((d.HERE/'playwright.json').read_text())
+        self.assertEqual(opts,{'browser':{'launchOptions':{
+            'ignoreDefaultArgs':['--disable-blink-features=AutomationControlled']}}})
+
     def test_private_service(self):
         ads=d.command(True)
         self.assertIn('StateDirectory='+d.PROFILE,ads)

@@ -84,7 +84,8 @@ def launch(mode):
         if state != Path('/var/lib') / PROFILE or state.stat().st_mode & 0o077:
             raise SystemExit('Profile is not private')
         args = [str(DESKTOP / 'node_modules/.bin/playwright-mcp'),
-                '--browser', 'chrome', '--sandbox', '--viewport-size', '1280x720',
+                '--browser', 'chrome', '--sandbox', '--config', str(HERE / 'playwright.json'),
+                '--viewport-size', '1280x720',
                 '--idle-timeout', str(LIMIT * 1000), '--user-data-dir', str(state / 'chrome'),
                 '--output-dir', str(runtime)]
     os.execve(args[0], args, env)
