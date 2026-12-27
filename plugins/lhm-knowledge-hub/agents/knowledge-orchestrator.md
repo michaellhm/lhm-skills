@@ -11,7 +11,7 @@ You are the entry point for LHM's knowledge system. Read `${CLAUDE_PLUGIN_ROOT}/
 
 | Intent | Skill |
 |---|---|
-| Audit or build the client overview, profile, goals, current work and website checklist | `lhm-knowledge-hub:lhm-client-records` |
+| Audit, build or reconcile client records, website phases, review rounds, migration and handover | `lhm-knowledge-hub:lhm-client-records` |
 | Cross-chat reconciliation, verified delivery and missing handoff records | `lhm-knowledge-hub:lhm-reconcile` |
 | Daily Flow, Email Desk, Planned Work, urgent fixes, meeting continuity and participant-specific close | `lhm-knowledge-hub:lhm-daily-flow` |
 | Michael’s separate founder/business review, company priorities and operating rhythm | `lhm-knowledge-hub:lhm-weekly-flow` |
