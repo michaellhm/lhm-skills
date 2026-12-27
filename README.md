@@ -4,7 +4,7 @@ A Claude Code plugin marketplace for structured marketing work sessions. Built b
 
 ## What This Is
 
-233 skills across fourteen Claude Code plugins (5 inbox, 69 marketing, 44 WordPress, 24 Astro, 19 GMB/local SEO, 10 content engine, 1 learn, 6 finance, 3 client updates, 2 skill ops, 30 project hub, 7 knowledge, 12 system operations and 1 loops skill) with a structured orchestration layer. The plugins enforce a consistent workflow: verify the client folder, load client context, route to the right skill, and save outputs in a predictable folder structure.
+234 skills across fourteen Claude Code plugins (5 inbox, 69 marketing, 44 WordPress, 24 Astro, 19 GMB/local SEO, 10 content engine, 1 learn, 6 finance, 3 client updates, 2 skill ops, 30 project hub, 8 knowledge, 12 system operations and 1 loops skill) with a structured orchestration layer. The plugins enforce a consistent workflow: verify the client folder, load client context, route to the right skill, and save outputs in a predictable folder structure.
 
 ## How It Works
 
@@ -193,8 +193,9 @@ plugins/lhm-finance-hub/               # Financial operating rhythm
 plugins/lhm-knowledge-hub/             # Knowledge and operating-rhythm hub
   .claude-plugin/plugin.json            # Plugin manifest
   agents/knowledge-orchestrator.md      # Weekly Flow, vault thinking, capture and review entry point
-  skills/                               # All 7 knowledge-system skills
+  skills/                               # All 8 knowledge-system skills
     lhm-daily-flow/                     # Daily Flow, Email Desk, Planned Work and meeting continuity
+    lhm-client-records/                 # Audit and build readable client records with history last
     lhm-reconcile/                      # Cross-chat evidence and approved record updates
     lhm-conversation-capture/           # Evening review including resumed sessions and source coverage
     lhm-weekly-flow/                    # Brisk business check-in, quarterly goals/sales and three weekly outcomes
@@ -409,6 +410,8 @@ Client-facing skills read and update shared LHM Knowledge client records; delive
 **Founder Weekly Flow** (`lhm-knowledge-hub:lhm-weekly-flow`): Brisk founder check-in, current-quarter Obsidian goals with evidenced target/gap assessment, sales volume/value review, and up to three goal-aligned weekly commitments. Saves confirmed goal changes and parked projects; creates verified LHM-prefixed BasicOps inbox tasks when requested. Client/task selection stays in the independent staff flow; deeper reviews and WeekFlow scheduling are optional.
 
 Meeting wraps apply an LHM scope check before proposing tasks: explicit LHM commitments and client inputs required for agreed delivery qualify; client internal projects and other discussion remain context. Existing project requirements are reused rather than duplicated.
+
+**Client records** (`lhm-knowledge-hub:lhm-client-records`) audits one client at a time. Build mode formats the four core notes, onboarding and the website checklist with current decisions first, dated history last and a read-only layout check.
 
 **Cross-chat reconciliation** (`lhm-knowledge-hub:lhm-reconcile`) compares each task with verified delivery and unresolved dependencies. Morning and evening runs preview differences. Interactive approvals cover exact comments, scoped completion and canonical notes only. Email, archive and production actions stay outside reconciliation. Michael’s outgoing mail requires later approval and an exact payload check. Onboarding requires supporting evidence for each applicable gate. Include completed specialist work when checking for missing delivery records.
 

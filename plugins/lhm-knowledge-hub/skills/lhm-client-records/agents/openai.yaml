@@ -1,0 +1,4 @@
+interface:
+  display_name: "LHM Client Records"
+  short_description: "Audit and build readable Obsidian client records"
+  default_prompt: "Use $lhm-client-records to audit one client, show the proposed layout and wait before editing."
