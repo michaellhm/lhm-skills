@@ -7,6 +7,10 @@ description: Research, select and extend a brand-matched SVG icon family for web
 
 Build a recognisable icon system that suits the client's brand and reads clearly at the size it will appear. A heavier stroke cannot repair weak geometry or an ambiguous metaphor.
 
+## Check for clipped icons
+
+- (2026-12-22) Font Awesome 7 solid glyphs such as person and person-running draw outside their viewBox (path bbox y from -32 to 544 in a 512 box), so the head is cropped. Set `.icon { overflow: visible; }` and check each icon's getBBox() against its viewBox at phone width.
+
 ## Required prototype integration
 
 Astro Hub owns this skill. Invoke `/lhm-astro-hub:icon-design` on every homepage, alternate-version, revision and inner-page prototype run, including marketing `homepage-prototype`. Build a client-specific set from the real page concepts and brand tokens; reuse approved assets and extend missing concepts. Deliver SVG assets, a labelled comparison preview, licence notices and an icon register. Record the set and reuse decisions in the local brand system and prototype handback. Custom sets may include upstream, adapted and original artwork; identify each accurately. Do not redraw an approved icon merely to make a revision appear new.
