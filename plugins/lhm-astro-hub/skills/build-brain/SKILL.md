@@ -8,7 +8,7 @@ The brain is the client repo's `brain/` folder: what we know about the business,
 
 ## Interview preparation and live coaching
 
-For website onboarding or a Brain interview, read [interview mode](references/interview-mode.md) and prepare the prompt before running the extraction workflow below. This mode needs verified client context, not an approved prototype or an existing repo. It produces an internal sourced brief, not an approved Brain. General campaign/playbook interviews remain owned by `lhm-marketing-hub:playbook-strategy-session`.
+For website onboarding or a Brain interview, read [interview mode](references/interview-mode.md) and prepare the prompt before running the extraction workflow below. This mode needs verified client context, not an approved prototype or an existing repo. It produces an internal sourced brief, not an approved Brain. General campaign/playbook interviews remain owned by the marketing team’s `playbook-strategy-session` skill.
 
 ## Before Starting
 
