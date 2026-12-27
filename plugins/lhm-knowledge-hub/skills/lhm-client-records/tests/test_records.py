@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from check_records import LAYOUTS, check
+from check_records import LAYOUTS, PHASES, check
 
 
 def example(role):
@@ -14,10 +14,15 @@ def example(role):
         if spec:
             n = len(spec.split("|"))
             body += "|" + spec + "|\n|" + "---|" * n + "\n|" + r"[[Note\|Link]]|" * n + "\n"
+        elif name == "Project checklist":
+            for i, phase in enumerate(PHASES, 1):
+                body += f"### {i}. {phase}\n\n- [ ] Owner verifies result\n"
         elif spec == []:
             body += "- [ ] Owner checks result\n" * (7 if role == "onboarding" else 1)
         else:
             body += "No baseline.\n"
+        if name == "Current position":
+            body += "\n### Client review rounds\n\n|Round and version|Handoff and request|Response and next action|Calendar checks|\n|---|---|---|---|\n|One|Sent|Check|Pending|\n"
     return body
 
 
@@ -46,3 +51,15 @@ class LayoutTest(unittest.TestCase):
         self.assertTrue(check("onboarding", example("onboarding").replace("- [ ]", "-", 1)))
         self.assertTrue(check("website", example("website").replace("- [ ]", "-")))
         self.assertTrue(check("website", example("website").replace("Live.", "Ready.")))
+
+    def test_website_and_migration_are_separate(self):
+        phases = (ROOT / "references/website.md").read_text()
+        for i, phase in enumerate(PHASES, 1):
+            self.assertIn(f"### {i}. {phase}", phases)
+        self.assertTrue(check("website", example("migration")))
+        self.assertTrue(check("migration", example("website")))
+        note = example("website")
+        self.assertTrue(check("website", note.replace("### Client review rounds", "### Missing")))
+        self.assertTrue(check("website", note.replace("### 4.", "#### 4.")))
+        self.assertTrue(check("website", note.replace("- [ ] Owner verifies result", "", 1)))
+        self.assertFalse(check("website", note.replace("- [ ] Owner verifies result", "Deferred · Owner decision", 1)))
