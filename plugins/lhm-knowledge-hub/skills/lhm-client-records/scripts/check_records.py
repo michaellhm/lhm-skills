@@ -128,6 +128,22 @@ def cells(row):
     return [s.strip() for s in re.split(r"(?<!\\)\|", row.strip()[1:-1])]
 
 
+MIGRATION_REGISTERS = {
+    "WordPress changes": "Source change|Astro state|Brain state|Verification and owner",
+    "Page reconciliation": "Path or collection|Plan and changes|Review register|Preview evidence|Decision or next check",
+}
+
+
+def check_migration(part, issues):
+    blocks = re.split(r"^### (.+?)\s*$", part, flags=re.M)
+    names = blocks[1::2]
+    for title, spec in MIGRATION_REGISTERS.items():
+        if names.count(title) != 1:
+            issues.append("Include one " + title + " register under Next actions")
+        else:
+            check_table(title, blocks[2::2][names.index(title)], spec, issues)
+
+
 def check(role, text):
     issues = []
     front = re.match(r"\A---\n(.*?)\n---\n", text, re.S)
@@ -169,6 +185,9 @@ def check(role, text):
                 issues.append("Use all 17 website phases in order from references/website.md")
             for idx, (phase, content) in enumerate(zip(parts[1::2], parts[2::2]), 1):
                 check_phase(idx, phase, content, issues, bool(re.search(r"\bastro\b", intro, re.I)))
+        if role == "migration" and name == "Next actions":
+            if all(re.search(r"\b" + word + r"\b", intro, re.I) for word in ("astro", "wordpress")):
+                check_migration(part, issues)
         if spec == []:
             n = len(re.findall(r"^- \[[ xX]\] \S", part, re.M))
             if not n or (role == "onboarding" and n != 7):

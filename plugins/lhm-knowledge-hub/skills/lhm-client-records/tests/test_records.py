@@ -107,3 +107,19 @@ class LayoutTest(unittest.TestCase):
         guide = (ROOT / "references/checks.md").read_text()
         for i, labels in OUTCOMES.items():
             self.assertIn(f"Phase {i} — " + ", ".join(labels), guide)
+
+class MigrationChecks(unittest.TestCase):
+    def test_registers(self):
+        from check_records import MIGRATION_REGISTERS
+        base = example("migration").replace("Live.", "Live WordPress to Astro.")
+        tables = ""
+        for title, spec in MIGRATION_REGISTERS.items():
+            n = len(spec.split("|"))
+            tables += f"\n### {title}\n|{spec}|\n|" + "---|" * n + "\n|" + "Evidence|" * n + "\n"
+        valid = base.replace("## Customer journeys", tables + "\n## Customer journeys")
+        self.assertEqual([], check("migration", valid))
+        for title in MIGRATION_REGISTERS:
+            self.assertTrue(check("migration", valid.replace("### " + title, "### Other")))
+        self.assertTrue(check("migration", base + "\n## History\n" + tables))
+        self.assertTrue(check("migration", valid.replace("Evidence|", "|", 1)))
+        self.assertEqual([], check("migration", base.replace("WordPress", "Drupal")))
