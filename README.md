@@ -411,7 +411,7 @@ Client-facing skills read and update shared LHM Knowledge client records; delive
 
 Meeting wraps apply an LHM scope check before proposing tasks: explicit LHM commitments and client inputs required for agreed delivery qualify; client internal projects and other discussion remain context. Existing project requirements are reused rather than duplicated.
 
-**Client records** (`lhm-knowledge-hub:lhm-client-records`) audits, builds and reconciles one client’s core notes, onboarding, 17-phase Website Build, separate migration QA and handover. Includes a read-only layout checker and review date calculator.
+**Client records** (`lhm-knowledge-hub:lhm-client-records`) audits, builds and reconciles one client’s core notes, onboarding, 17-phase Website Build, separate migration QA and handover. Checks sourced offers, a permanent access register, individual launch checks and skill references. Includes a review date calculator.
 
 **Cross-chat reconciliation** (`lhm-knowledge-hub:lhm-reconcile`) compares each task with verified delivery and unresolved dependencies. Morning and evening runs preview differences. Interactive approvals cover exact comments, scoped completion and canonical notes only. Email, archive and production actions stay outside reconciliation. Michael’s outgoing mail requires later approval and an exact payload check. Onboarding requires supporting evidence for each applicable gate. Include completed specialist work when checking for missing delivery records.
 

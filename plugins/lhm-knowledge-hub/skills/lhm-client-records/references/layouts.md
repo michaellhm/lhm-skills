@@ -24,7 +24,7 @@ Separate live and staging URLs, platform, repository, working and production bra
 ## profile · client_profile.md
 
 Answer “What do they do and who do they serve?” Use public business facts and sources. Separate a service area from a physical branch.
-- **Business** — Topic | Detail. Include audience, services, relevant conditions or needs, differentiators, enquiry fit and booking route. Confirm claims before publication.
+- **Business** — Topic | Detail. Include distinct rows Services, Programmes, Differentiators and Sources. Verify against the current Brain, including Services and To Confirm, or named discovery evidence when no Brain exists. Explain who each offering serves and where it is available. Separate paused or future offers from current services. Use a reason for exclusions. Include audience, services, relevant conditions or needs, differentiators, enquiry fit and booking route. Confirm claims before publication.
 - **Locations** — Location | Services | Contact and hours | Booking or listing. One row per confirmed site including address, public phone, hours, direct booking and GBP link where applicable. Declare gaps explicitly. Never invent a clinic for a virtual business.
 
 - **Marketing context** — Topic | Detail. Record priority services, revenue drivers, objections, trust factors, brand positioning, voice, CTA and seasonality. In Business cover target market, ideal customer, services, conditions or needs, USPs and restrictions. In Locations include public email, daily hours, practitioner mix, service areas and location page per site.
@@ -49,6 +49,7 @@ A team fix, a client reply and acceptance are separate outcomes. For support ret
 
 Answer “What is verified and what does a gap stop?” Name coordinator, next action and the current or historic completion result.
 - **Readiness** — Phase | Verified | Open or excluded | Owner
+- **Access register** — System or asset | Location | Owner | Access or status | Last verified | Evidence or next check. Keep this table after onboarding. Use one row per individual system, account, domain or asset. Separate person with verified access from person responsible for verification. Use actual dates for observed access and explicitly mark unknown dates. Distinguish requested, granted, tested, blocked, revoked and excluded. Preserve prior verification when access changes. Do not infer access from installed tags, shared links or a closed collection task. No credentials. Reopen only the affected dependency.
 - **Checks** — seven top-level checkboxes for handover, applicable billing clearance, welcome/discovery, access and assets, configuration tests, service kickoff and final confirmation. Detail applicable dependencies underneath. Keep exceptions, evidence and deferrals. Verify GitHub, Cloudflare and paid landing paths early. Preserve prior work and check only what applies. Never restart onboarding because old evidence is incomplete.
 
 ## website · project-management/Website Build.md
@@ -57,7 +58,7 @@ Read [website workflow](website.md) before drafting. Keep the first screen focus
 - **Onboarding and readiness** — Requirement | Status | Owner | Link
 - **Outcome and scope** — sold work, evidence, exclusions, pages, integrations, launch criteria and changes.
 - **Current position** — Field | Current position. Include both clocks, forecast, health, blocker, next date and owner. Follow with H3 Client review rounds and a second table using Round and version | Handoff and request | Response and next action | Calendar checks. If no handoff is confirmed, record that once with no due dates.
-- **Project checklist** — all 17 H3 phases in website.md with owner, proof and the next verifiable result.
+- **Project checklist** — all 17 H3 phases in website.md with owner, proof and the next verifiable result. Use [individual checks and skill references](checks.md).
 - **Decisions and evidence** — Date | Decision | Owner | Evidence
 - **Completion and handover** — check final URL, actual stable release, exceptions, handover, support, next review and lessons.
 

@@ -1,6 +1,6 @@
 # Website delivery and review rounds
 
-Keep a single Website Build record. Keep the technical migration brief, URL map, SEO plan, redirects, ad paths, QA findings, release and recovery evidence in Website Migration. Create Website Handover for the client and future developer when applicable. Cross-link these records. Never let an existing technical note substitute for the master checklist. Reuse existing equivalent notes. Store permanent short jobs in Support history only when needed.
+Use [individual outcomes](checks.md) for separate checkboxes, exceptions and skill routes. Keep a single Website Build record. Keep the technical migration brief, URL map, SEO plan, redirects, ad paths, QA findings, release and recovery evidence in Website Migration. Create Website Handover for the client and future developer when applicable. Cross-link these records. Never let an existing technical note substitute for the master checklist. Reuse existing equivalent notes. Store permanent short jobs in Support history only when needed.
 
 ## Clock and ownership
 

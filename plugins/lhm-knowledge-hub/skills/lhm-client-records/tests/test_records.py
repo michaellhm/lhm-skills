@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from check_records import LAYOUTS, PHASES, check
+from check_records import LAYOUTS, OUTCOMES, PHASES, SKILL_PHASES, check
 
 
 def example(role):
@@ -14,9 +14,19 @@ def example(role):
         if spec:
             n = len(spec.split("|"))
             body += "|" + spec + "|\n|" + "---|" * n + "\n|" + r"[[Note\|Link]]|" * n + "\n"
+            if role == "profile" and name == "Business":
+                for row in ("Services", "Programmes", "Differentiators", "Sources"):
+                    body += f"|{row}|Verified example|\n"
         elif name == "Project checklist":
             for i, phase in enumerate(PHASES, 1):
-                body += f"### {i}. {phase}\n\n- [ ] Owner verifies result\n"
+                body += f"### {i}. {phase}\n\n"
+                if i in OUTCOMES:
+                    for route in SKILL_PHASES.get(i, ()):
+                        body += f"`{route}`\n\n"
+                    for label in OUTCOMES[i]:
+                        body += f"- [ ] Owner · {label} · Verify with evidence\n"
+                else:
+                    body += "- [ ] Owner verifies result\n"
         elif spec == []:
             body += "- [ ] Owner checks result\n" * (7 if role == "onboarding" else 1)
         else:
@@ -63,3 +73,37 @@ class LayoutTest(unittest.TestCase):
         self.assertTrue(check("website", note.replace("### 4.", "#### 4.")))
         self.assertTrue(check("website", note.replace("- [ ] Owner verifies result", "", 1)))
         self.assertFalse(check("website", note.replace("- [ ] Owner verifies result", "Deferred · Owner decision", 1)))
+
+    def test_atomic_outcomes(self):
+        note = example("website")
+        row = "- [ ] Owner · Duplicates · Verify with evidence"
+        for replacement in ("", row + "\n" + row, "- [x] Check Duplicates and all QA"):
+            self.assertTrue(check("website", note.replace(row, replacement)))
+        self.assertFalse(check("website", note.replace(row, "Unverified · Duplicates · No test access")))
+        self.assertTrue(check("website", note.replace("`lhm-wordpress-hub:site-launch-qa`", "")))
+        start, end = note.index("### 12."), note.index("### 13.")
+        title = note[start:end].splitlines()[0]
+        def replace_phase(line):
+            return check("website", note[:start] + title + "\n" + line + "\n" + note[end:])
+        self.assertFalse(replace_phase("Not applicable · Client excluded launch QA"))
+        self.assertTrue(replace_phase("Deferred · Contact · Missing owner"))
+        self.assertTrue(replace_phase("- [x] Owner completed all QA"))
+
+    def test_astro_routes_and_register_rows(self):
+        note = example("website").replace("Live.", "Astro preview.")
+        self.assertFalse(check("website", note))
+        for routes in SKILL_PHASES.values():
+            for route in routes:
+                self.assertTrue(check("website", note.replace(route, "other:skill")))
+        note = example("onboarding")
+        header = LAYOUTS["onboarding"]["Access register"]
+        self.assertTrue(check("onboarding", note.replace(header, header.replace("|Owner", ""))))
+        row = "|System|Source|Person|Pending|Unknown|Confirm|\n"
+        self.assertTrue(check("onboarding", note.replace("\n## Checks", row * 2 + "\n## Checks")))
+
+    def test_register_and_profile(self):
+        self.assertTrue(check("onboarding", example("onboarding").replace("## Access register", "## Other")))
+        self.assertTrue(check("profile", example("profile").replace("|Programmes|", "|Other|")))
+        guide = (ROOT / "references/checks.md").read_text()
+        for i, labels in OUTCOMES.items():
+            self.assertIn(f"Phase {i} — " + ", ".join(labels), guide)
