@@ -16,7 +16,7 @@ description: "Audit, rebuild or maintain one LHM client's Obsidian overview, pro
 
 ## Reconcile · verify before updating
 
-Read [website phases, deadlines and review rounds](references/website.md) for all website modes. Match the current version and round. Recheck silence, handoffs, holidays and approval evidence. Update only authorised rows, link the same decision across notes and surface conflicts once. A private preview cannot trigger sends, schedules, site edits or downstream writes.
+Read [website phases, deadlines and review rounds](references/website.md) and [individual checks and skill references](references/checks.md) for all website modes. Verify the latest discussion and due date against every active summary. Reconcile the permanent onboarding access register and Brain-backed profile. Separate observed tests, configured values, verified real outcomes and revenue. Match the current version and round. Recheck silence, handoffs, holidays and approval evidence. Update only authorised rows, link the same decision across notes and surface conflicts once. A private preview cannot trigger sends, schedules, site edits or downstream writes.
 
 ## Build · approved notes only
 

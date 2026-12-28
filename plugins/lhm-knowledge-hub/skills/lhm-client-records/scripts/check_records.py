@@ -36,6 +36,7 @@ LAYOUTS = {
     },
     "onboarding": {
         "Readiness": "Phase|Verified|Open or excluded|Owner",
+        "Access register": "System or asset|Location|Owner|Access or status|Last verified|Evidence or next check",
         "Checks": [],
     },
     "website": {
@@ -82,6 +83,47 @@ PHASES = [
 ]
 
 
+OUTCOMES = {
+    9: ["Feedback", "Brain decision", "Polish"],
+    11: ["Whole site", "Security", "Build"],
+    12: ["Redirects", "Search", "Tags", "Event receipt", "Conversion",
+         "Exclusions", "Duplicates", "Contact", "Mobile", "Retest"],
+    13: ["Client approval", "Authority", "Recovery"],
+    15: ["24 hours", "Two weeks"],
+    17: ["Day 30", "Day 60", "Day 90"],
+}
+SKILL_PHASES = {
+    9: ("lhm-project-hub:client-update", "lhm-astro-hub:update-content-brain"),
+    11: ("lhm-wordpress-hub:astro-security-audit",),
+    12: ("lhm-wordpress-hub:site-launch-qa",),
+    15: ("lhm-wordpress-hub:post-launch-redirect-review",),
+}
+EXCEPTION = r"(?:Not applicable|Deferred|Unverified) · "
+ROUTE = re.compile(r"`[a-z0-9-]+:[a-z0-9-]+`")
+
+
+def check_phase(number, name, body, issues, astro):
+    lines = [line.strip() for line in body.splitlines() if line.strip()]
+    if len(lines) == 1 and re.fullmatch(EXCEPTION + r"\S.+", lines[0]):
+        if lines[0].count(" · ") == 1:
+            return  # Whole-phase exception, not a single excluded outcome.
+    if number not in OUTCOMES:
+        if not re.search(r"^(?:- \[[ xX]\] |" + EXCEPTION + r")\S", body, re.M):
+            issues.append(name + " needs checks or an explicit exception")
+        return
+    if number in SKILL_PHASES and not ROUTE.search(body):
+        issues.append(name + " needs an explicit plugin:skill reference in backticks")
+    if astro:
+        for route in SKILL_PHASES.get(number, ()):
+            if f"`{route}`" not in body:
+                issues.append(f"{name} needs {route} for Astro")
+    for label in OUTCOMES[number]:
+        pattern = (r"(?:- \[[ xX]\] [^·]+ · |" + EXCEPTION + ")"
+                   + re.escape(label) + r" · \S.+")
+        if sum(bool(re.fullmatch(pattern, line)) for line in lines) != 1:
+            issues.append(f"{name} needs one separate outcome for {label}")
+
+
 def cells(row):
     return [s.strip() for s in re.split(r"(?<!\\)\|", row.strip()[1:-1])]
 
@@ -125,9 +167,8 @@ def check(role, text):
             parts = re.split(r"^### (.+?)\s*$", part, flags=re.M)
             if parts[1::2] != [f"{i}. {phase}" for i, phase in enumerate(PHASES, 1)]:
                 issues.append("Use all 17 website phases in order from references/website.md")
-            for phase, content in zip(parts[1::2], parts[2::2]):
-                if not re.search(r"^(?:- \[[ xX]\] |(?:Unverified|Deferred|Not applicable) · )\S", content, re.M):
-                    issues.append(phase + " needs checks or an explicit exception")
+            for idx, (phase, content) in enumerate(zip(parts[1::2], parts[2::2]), 1):
+                check_phase(idx, phase, content, issues, bool(re.search(r"\bastro\b", intro, re.I)))
         if spec == []:
             n = len(re.findall(r"^- \[[ xX]\] \S", part, re.M))
             if not n or (role == "onboarding" and n != 7):
@@ -142,6 +183,16 @@ def check(role, text):
                 check_table("Client review rounds", rounds, expected, issues)
             part = first
         check_table(name, part, spec, issues)
+        if name == "Access register" or (role == "profile" and name == "Business"):
+            keys = [cells(line)[0].casefold() for line in part.splitlines()
+                    if line.strip().startswith("|") and line.strip().endswith("|")][2:]
+            if name == "Access register" and len(keys) != len(set(keys)):
+                issues.append("Name the individual asset, account or environment in each register row")
+            if role == "profile":
+                for key in ("services", "programmes", "differentiators", "sources"):
+                    if key not in keys:
+                        issues.append("Business needs a sourced row for " + key)
+
     return issues
 
 
