@@ -23,17 +23,24 @@ Save as: `20 Clients/<Client>/project-management/Handover YYYY-MM-DD.md`
     - **<Delegator>'s responsibilities:** bullets.
     - **Success outcome (REQUIRED):** explicit definition of done.
 
-    ## Institutional knowledge (REQUIRED — interview the salesperson)
+    ## Institutional knowledge (REQUIRED — reuse evidence before asking)
     Client quirks, promises made, red flags, what's been tried and failed,
-    comms preferences. This section may not be empty.
+    comms preferences. State the source or explicit gap.
 
     ## Access & credentials
     By reference only: password-manager entry names, never actual secrets.
 
-    ## Current state and history
+    ## Current state
     Keep one current set of owners, next actions and instructions. Apply operator corrections
     to active records, BasicOps and drafts; retain superseded decisions in a dated log.
     Link the actual current Brain/work folder, source coverage and unresolved gaps.
 
     ## First actions
-    The first three concrete actions for the new owner, with dates.
+    Up to three actions with owners and evidenced dates. Leave unknown dates unset.
+
+    ## Record links
+    Link Overview, Profile, Goals, Current Projects and applicable onboarding, service and board records.
+    For web, link the master checklist, migration and developer handover separately. Show gaps and release authority.
+
+    ## History
+    Retain earlier material decisions here with sources and dates only when needed.

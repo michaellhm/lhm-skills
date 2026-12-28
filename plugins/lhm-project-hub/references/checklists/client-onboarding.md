@@ -1,6 +1,6 @@
 # Client Onboarding Checklist Contract
 
-Instantiate this structure into `20 Clients/<Client>/project-management/Onboarding.md`. Use the handover and purchased services to generate detailed checks. Preserve the instantiated file as version-stable client state.
+Use [sale to delivery](../sales-to-delivery.md) and the client records Readiness, Access register and Checks layout. Map the following content into `20 Clients/<Client>/project-management/Onboarding.md`. Use the handover and purchased services to generate detailed checks. Preserve the instantiated file as version-stable client state.
 
 ## Required properties
 
@@ -44,7 +44,7 @@ For Marlon-sold clients, record Marlon as finance owner and LHM billing as `N/A 
 ### Payment and billing
 
 - Confirm signed scope, price, billing contact and payment arrangement.
-- Resolve direct-LHM versus partner billing and the immediate owner. Issue an invoice only when LHM owns that work. When no LHM invoicing is required, mark invoice/collection setup N/A and record any remaining payment/clearance confirmation from the partner, coordinated by Kristalyn unless explicitly assigned otherwise. Unknown payment stays unconfirmed.
+- Resolve direct-LHM versus partner billing and the immediate owner. Issue an invoice only when LHM owns that work. When no LHM invoicing is required, mark invoice/collection setup N/A and keep partner receipt questions with Marlon, outside LHM billing. Unknown payment stays unconfirmed.
 - Include GoCardless only when it applies to the agreed arrangement.
 - Record clearance to proceed or the approved exception.
 
@@ -59,7 +59,7 @@ Generate only the checks required by purchased services. Candidate branches incl
 - Coordinator: resolve requested Cloudflare and GitHub setup, ownership, current accounts/repository and technical executor; record readiness and verified links. Never require these platforms for every client. DNS cutover, access grants and deployment retain their own authority boundaries.
 - Specialist (Jaimee where assigned): verify GA4/GTM/GSC and the actual booking platform (for example Cliniko), current installation and supported measurement route. Analytics presence or booking-link clicks do not prove completed-booking tracking. Record missing setup, implementation and tested events separately; define baseline/new-booking measure with the commercial owner.
 - Record each branch as requested / access verified / configured / tested, with evidence and remaining gaps. Do not mark live tracking complete from instructions or access alone.
-- Create separate coordination tasks only for distinct owners, deliverables or approval boundaries. Nest them under the applicable existing gate, preserving seven top-level checks; use basicops-task-manager, deduplicate and ask before personal-board moves.
+- Create separate coordination tasks only for distinct owners, deliverables or approval boundaries. Keep the enduring Web Projects card separate. Nest only onboarding coordination under the applicable existing gate, preserving applicable top-level checks; use basicops-task-manager, deduplicate and ask before personal-board moves.
 
 ### Service kickoff
 
@@ -76,7 +76,7 @@ For every purchased service, record the kickoff skill, destination BasicOps task
 ## System boundary
 
 - Obsidian: detailed checklist, evidence, decisions and durable state.
-- BasicOps: five top-level phases, seven top-level checks, immediate owner and next action.
+- BasicOps: five phases, only applicable tasks from seven reference gates, immediate owner and next action.
 - Google Drive: assets, working files and deliverables.
 
 

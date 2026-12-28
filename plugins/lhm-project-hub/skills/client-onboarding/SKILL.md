@@ -14,6 +14,8 @@ For client-specific work, first read [Client knowledge and working-file routing]
 
 # Client Onboarding
 
+Read [sale to delivery](../../references/sales-to-delivery.md) before planning records or board work. Use `lhm-knowledge-hub:lhm-client-records` for the four core notes, permanent onboarding register and conditional website files. Apply only authorised changes. Audit and preview stay read-only.
+
 Route every BasicOps creation or mutation through `lhm-project-hub:basicops-task-manager`. This skill prepares the onboarding-specific payload; the shared skill owns wording, approval, deduplication, mutation and verification.
 
 Resume a newly sold client's onboarding from canonical Obsidian state. This workflow is service-neutral: generate detailed checks from what the client purchased rather than assuming Google Ads, Maps, GoCardless or any other service applies.
@@ -22,7 +24,7 @@ Resume a newly sold client's onboarding from canonical Obsidian state. This work
 
 For a client sold by Marlon, Marlon manages the finances. Record `Finance owner: Marlon` and `LHM billing: N/A — partner-managed` in the handover and onboarding note. Do not create or assign Josephine an invoice/payment task, introduce her as billing contact, request payment, or put the parent in Josephine's billing queue. This routing decision does not prove payment was received; keep receipt status unknown unless supported by evidence. Refer commercial questions to Marlon without making them an LHM billing gate.
 
-For this route, start the parent in `2 — Client Contact & Strategy`, assigned to Kristalyn, unless verified progress places it in a later phase. Michael's introduction remains a separate applicable check. Apply this exception wherever the default below says Josephine, Payment & Billing or exactly seven subtasks. Preserve the five board phases and seven reference gates as the general model, but create only applicable tasks. Keep omitted gates in Obsidian with their reason; never mark unperformed work complete.
+For this route, start the parent in `2 — Client Contact & Strategy`, assigned to Kristalyn, unless verified progress places it in a later phase. Michael's introduction remains a separate applicable check. Preserve the five board phases and seven reference gates as the general model, but create only applicable tasks. Keep omitted gates in Obsidian with their reason; never mark unperformed work complete.
 
 When Michael explicitly removes the separate `Purchased services kicked off` task, retain service-start readiness in the Obsidian completion checklist and link the actual delivery task instead. Do not recreate the removed card. A website sitemap/prototype task is a distinct delivery outcome owned by the confirmed strategist; it does not reinstate a generic kickoff card.
 
@@ -30,7 +32,7 @@ When reconciling an existing Marlon client, inspect the parent, billing task and
 
 ## 1. Load canonical state
 
-Follow `references/folder-convention.md`. Read, in order:
+Follow [folder convention](../../references/folder-convention.md). Read, in order:
 
 1. `20 Clients/<Client>/Current Projects.md`.
 2. `20 Clients/<Client>/project-management/Handover YYYY-MM-DD.md`.
@@ -43,7 +45,7 @@ Obsidian is authoritative when detailed state disagrees with BasicOps. Report th
 
 ## Website intake and production handoff
 
-For a newly sold website, follow [website intake and production](references/website-production-handoff.md). Capture sales and strategy calls separately, resolve the salesperson/payment route, prepare the internal handover and client next-steps email, then coordinate campaign master → required UI UX Pro Max design system → representative prototype. Reuse the existing website/task records. This is a delivery lane inside onboarding, not an eighth onboarding gate or automatic full-site launch.
+For a newly sold website, reconcile the separate Web Projects card and Website Build checklist at setup, including held work. For authorised production only, follow [website intake and production](references/website-production-handoff.md). Capture sales and strategy calls separately, resolve the salesperson/payment route, prepare the internal handover and client next-steps email, then coordinate campaign master → required UI UX Pro Max design system → representative prototype. Reuse the existing website/task records. This is a delivery lane inside onboarding, not an eighth onboarding gate or automatic full-site launch.
 
 ## 2. Confirm the BasicOps parent card
 
@@ -56,7 +58,7 @@ The parent card must:
 - Sit in the section matching the canonical Obsidian phase.
 - Contain one next action, one blocker or `none`, the Obsidian onboarding path and Google Drive client folder.
 
-Create or reuse exactly seven top-level subtasks:
+Create or reuse only applicable tasks from these seven reference gates. Preserve N/A reasons in Obsidian and omit partner billing work:
 
 1. Michael handover and client introduction completed.
 2. Applicable payment/clearance check completed (invoicing N/A when confirmed outside LHM).
@@ -74,13 +76,9 @@ Use the first incomplete canonical phase:
 
 ### 1 — Payment & Billing
 
-Immediate owner: verified billing/clearance owner; Josephine for applicable direct-LHM billing, Kristalyn for partner coordination when LHM does no invoicing.
+Direct LHM only. Josephine handles applicable billing and collection. Verify the required clearance and Michael’s parallel introduction before advancing, or record the explicit Michael-approved exception. GoCardless is conditional. Kristalyn can coordinate scheduling in parallel.
 
-Resolve whether this is a direct LHM or partner/Marlon sale from supplied sales evidence; ask one question if unclear. For a Marlon client, check whether he collected upfront. Explicit human confirmation of receipt can satisfy the payment check; record who confirmed and when without claiming bank verification. Do not send a duplicate invoice or collection request, force GoCardless, or leave Josephine blocking a paid deal.
-
-Work the applicable billing checks in Obsidian. GoCardless is conditional, not universal. Michael's handover/introduction check runs in parallel but is also required to leave Phase 1. When no LHM invoicing is required, mark invoice/collection setup N/A and obtain any outstanding payment/clearance confirmation through the partner, coordinated by Kristalyn unless explicitly assigned otherwise. Advance only when both top-level checks are verified, or an explicit Michael-approved exception is recorded.
-
-Kristalyn may coordinate welcome and scheduling in parallel. Keep the parent with the actual next owner. If LHM invoicing is N/A, do not leave Josephine assigned as a default blocker. Unknown partner payment remains an open confirmation, not an unpaid assertion or implicit clearance.
+For Marlon-managed work skip the LHM billing task and proceed to Client Contact & Strategy with Kristalyn. Keep receipt unconfirmed absent evidence. Record any expressly agreed service-specific condition without creating an agency billing gate.
 
 ### 2 — Client Contact & Strategy
 
@@ -104,7 +102,7 @@ Route the task through `lhm-project-hub:basicops-task-manager`. Use stable key `
 
 If the strategy call already happened, read its supplied transcript and record the questionnaire answers rather than repeating discovery or creating retrospective preparation work. Keep sales promises separate from strategy decisions, preserve unresolved contradictions, and distinguish phrase preferences from approval of final copy.
 
-Complete the call, record decisions in Obsidian, and create or link the client campaign/project record—the canonical project brief or service record that converts those decisions into delivery scope. Mark the BasicOps top-level check complete only after the preparation task, strategy call, recorded decisions and campaign/project record are verified.
+Complete the call, record decisions in Obsidian, and create or link the client campaign/project record—the canonical project brief or service record that converts those decisions into delivery scope. Mark the BasicOps top-level check complete only after applicable preparation (or evidenced prior discovery), strategy call, recorded decisions and campaign/project record are verified.
 
 ### 3 — Access, Assets & Config
 
@@ -112,7 +110,7 @@ Immediate owner: Kristalyn for coordination; Jaimee or the applicable specialist
 
 Generate and work only the access, asset and configuration items required by purchased services. Verify access directly where connected tools allow. A request sent is not verified access. Record missing items with an owner and follow-up date. If no tracking/configuration branch applies, complete that top-level gate only after a human confirms and Obsidian records `N/A — no tracking/configuration required for purchased scope`.
 
-Invoke `lhm-project-hub:hermes-client-onboarding` during this phase. Create or resume the canonical `_System/Hermes/clients/<client-id>/capabilities.json` preflight, mark only capabilities required by the purchased scope, and run the applicable real-boundary smoke tests. Discovered identifiers without a passing test remain `configured`; never promote them to `verified` from configuration or a sent access request alone. Do not advance to Service Kickoff while a required capability returns `client_onboarding_required` unless the service is explicitly deferred with an owner and reason in canonical Obsidian state.
+Only when expressly authorised for operational testing, invoke `lhm-project-hub:hermes-client-onboarding` during this phase. Otherwise record the pending test and stop this branch. Create or resume the canonical `_System/Hermes/clients/<client-id>/capabilities.json` preflight, mark only capabilities required by the purchased scope, and run the applicable real-boundary smoke tests. Discovered identifiers without a passing test remain `configured`; never promote them to `verified` from configuration or a sent access request alone. Do not advance to Service Kickoff while a required capability returns `client_onboarding_required` unless the service is explicitly deferred with an owner and reason in canonical Obsidian state.
 
 ### 4 — Service Kickoff
 
@@ -120,7 +118,7 @@ Immediate owner: Kristalyn.
 
 For every purchased service:
 
-- Run the applicable Project Hub kickoff skill.
+- Run the applicable Project Hub kickoff skill only within released scope. Preserve holds and prior setup.
 - Create or identify its destination-board task.
 - Confirm delivery owner, initial schedule and next action.
 - Connect Obsidian, BasicOps and Google Drive records.
@@ -132,7 +130,7 @@ The onboarding card may overlap with destination tasks during this gate, but it 
 
 Immediate owner: Kristalyn.
 
-Complete only when every purchased service is underway or explicitly deferred and all earlier top-level gates are verified. Record the completion date in Obsidian, move the parent card to `5 — Onboarding Complete`, complete the final top-level subtask and parent card, and hand first-30-day client success to its follow-on checklist or recurring rhythm.
+Complete only when every purchased service is underway or explicitly deferred and all earlier top-level gates are verified. Record the completion date in Obsidian, move the parent card to `5 — Onboarding Complete` only with approval, complete the final top-level subtask and parent card, and hand first-30-day client success to its follow-on checklist or recurring rhythm.
 
 ## 4. Work detailed items safely
 
@@ -158,7 +156,7 @@ Prepare the internal team handover first, with named owners and dot-point action
 
 After a verified gate change:
 
-1. Update `Onboarding.md` and `Current Projects.md` first.
+1. Update `Onboarding.md` and `Current Projects.md` first. Keep the seven Checks and the permanent Access register intact using the shared record layout.
 2. Update the matching BasicOps top-level subtask.
 3. Move the parent card to the new section.
 4. Reassign the parent to the immediate next owner.
