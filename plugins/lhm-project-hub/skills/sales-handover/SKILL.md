@@ -1,6 +1,6 @@
 ---
 name: sales-handover
-description: "Hand a newly closed client from Michael or Marlon into LHM delivery. Use after a sale closes or when the user says 'sales handover', 'handover to KP', 'we signed a client', 'closed a deal', 'new client handover', or 'hand this client over'. Captures sales context in canonical Obsidian records, drafts Michael's client introduction, creates one client-level card on the BasicOps *Client Onboarding board assigned to the applicable immediate owner, adds scope-applicable top-level checks, and hands the detailed workflow to client-onboarding."
+description: "Hand a newly closed client from Michael or Marlon into LHM delivery. Use after a sale closes or when the user says 'sales handover', 'handover to KP', 'we signed a client', 'closed a deal', 'new client handover', or 'hand this client over'. Reconciles the four core Obsidian notes, partner finance, applicable onboarding gates, website checklist and separate Web Projects card before delivery. Drafts communications for review."
 ---
 
 **Michael’s outgoing email.** For any email on Michael’s behalf, including replies, forwards and scheduled sends, show the complete To, CC, BCC, subject, body, links and attachment list in chat and stop. Require his explicit send approval in a later message for that exact version. Access approval, an initial send request and edits never qualify. Re-show any change and stop. Before any otherwise permitted send, follow `lhm-knowledge-hub:lhm-reconcile` → `references/email-review.md` and require a fresh MATCH from `scripts/email_review.py`. Missing evidence or checker means hold. This takes precedence over other send instructions and leaves draft-only workflows draft-only.
@@ -12,6 +12,8 @@ For client-specific work, first read [Client knowledge and working-file routing]
 
 # Sales Handover
 
+Read [sale to delivery](../../references/sales-to-delivery.md) before planning records or board work. Use `lhm-knowledge-hub:lhm-client-records` for the four core notes, permanent onboarding register and conditional website files. Apply only authorised changes. Audit and preview stay read-only.
+
 Route every BasicOps creation or mutation through `lhm-project-hub:basicops-task-manager`. This skill prepares the handover-specific payload; the shared skill owns wording, approval, deduplication, mutation and verification.
 
 Capture what sales knows and start the approved Obsidian-first client-onboarding flow. Read the supplied sales email, sales and strategy transcripts, existing Brain and canonical records before asking questions. Build a known / partial / missing evidence map; ask only material unanswered questions, one at a time. If the operator says “use those sources” or “go ahead”, continue from available evidence and record gaps rather than restarting a fixed interview. An inaccessible source is a gap, not a reason to ask for facts already supplied elsewhere.
@@ -20,7 +22,7 @@ Capture what sales knows and start the approved Obsidian-first client-onboarding
 
 For a client sold by Marlon, Marlon manages the finances. Record `Finance owner: Marlon` and `LHM billing: N/A — partner-managed` in the handover and onboarding note. Do not create or assign Josephine an invoice/payment task, introduce her as billing contact, request payment, or put the parent in Josephine's billing queue. This routing decision does not prove payment was received; keep receipt status unknown unless supported by evidence. Refer commercial questions to Marlon without making them an LHM billing gate.
 
-For this route, start the parent in `2 — Client Contact & Strategy`, assigned to Kristalyn, unless verified progress places it in a later phase. Michael's introduction remains a separate applicable check. Apply this exception wherever the default below says Josephine, Payment & Billing or exactly seven subtasks. Preserve the five board phases and seven reference gates as the general model, but create only applicable tasks. Keep omitted gates in Obsidian with their reason; never mark unperformed work complete.
+For this route, start the parent in `2 — Client Contact & Strategy`, assigned to Kristalyn, unless verified progress places it in a later phase. Michael's introduction remains a separate applicable check. Preserve the five board phases and seven reference gates as the general model, but create only applicable tasks. Keep omitted gates in Obsidian with their reason; never mark unperformed work complete.
 
 When Michael explicitly removes the separate `Purchased services kicked off` task, retain service-start readiness in the Obsidian completion checklist and link the actual delivery task instead. Do not recreate the removed card. A website sitemap/prototype task is a distinct delivery outcome owned by the confirmed strategist; it does not reinstate a generic kickoff card.
 
@@ -28,31 +30,23 @@ When reconciling an existing Marlon client, inspect the parent, billing task and
 
 ## 1. Confirm the sale
 
-Confirm the client name, purchased services, fee, add-ons, payment arrangement and whether the client is genuinely new to LHM. Validate standard recurring pricing against `references/team-roster.md`; preserve explicitly agreed exceptions and flag contradictions rather than silently correcting them.
+Confirm the client name, purchased services, fee, add-ons, payment arrangement and whether the client is genuinely new to LHM. Validate standard recurring pricing against [the roster](../../references/team-roster.md); preserve explicitly agreed exceptions and flag contradictions rather than silently correcting them.
 
-If an existing client has bought a new project, do not run new-client onboarding. Create an internal project handover and route to the applicable service kickoff.
+If an existing client has bought a new project, do not run new-client onboarding. Follow the existing-client branch of the shared route table and stop before new-client steps. For a website use `lhm-project-hub:existing-client-website-handover`.
 
 ## Commercial route and ownership
 
-Resolve direct LHM versus partner/Marlon work from the evidence. For direct LHM billing, Josephine handles applicable invoice/payment setup. When the operator confirms no LHM invoicing for a partner sale, mark invoice issuance and LHM collection setup N/A; do not issue a duplicate invoice or force GoCardless/Xero setup. Record any remaining payment-status check with the partner, coordinated by Kristalyn unless another owner is explicitly retained. Keep unknown payment unconfirmed; human receipt confirmation must identify who confirmed it, without claiming bank verification.
+Resolve direct LHM versus partner/Marlon work from the evidence. For direct LHM billing, Josephine handles applicable invoice/payment setup. When the operator confirms no LHM invoicing for a partner sale, mark invoice issuance and LHM collection setup N/A; do not issue a duplicate invoice or force GoCardless/Xero setup. Marlon retains receipt queries on his sales. No partner receipt subtask in LHM. Keep unknown payment unconfirmed; human receipt confirmation must identify who confirmed it, without claiming bank verification.
 
 Resolve ownership once and propagate corrections to Current Projects, Onboarding, handover, BasicOps parent/checks and email recipients. “KP coordinates everything” replaces stale operational ownership; do not merely append a contradictory note. Retain source/decision history in a dated log. Preserve genuine unresolved conflicts rather than silently choosing one. No paid status, phase advancement or broad production clearance follows from an N/A invoice branch.
 
-## 2. Create or locate canonical Obsidian records
+## 2. Resolve the records before writing
 
-Follow `references/folder-convention.md`. Use the LHM Obsidian vault, not Google Drive Markdown, for durable context and state:
-
-- `20 Clients/<Client>/<Client>.md`
-- `20 Clients/<Client>/Current Projects.md`
-- `20 Clients/<Client>/Goals.md`
-- `20 Clients/<Client>/project-management/Handover YYYY-MM-DD.md`
-- `20 Clients/<Client>/project-management/Onboarding.md`
-
-Google Drive remains the asset, working-file and deliverable store. Never copy credentials; reference the approved password-manager entry.
+Apply the shared route table. Before proposing a phase, check `70 SOPs/Client Onboarding.md`, discussions and prerequisites against `lhm-knowledge-hub:lhm-reconcile`. Hold unresolved conflicts with the responsible owner. Read existing aliases, domains and engagement evidence first. Prepare the Overview, client_profile.md, Goals.md and Current Projects.md, dated sales handover, Onboarding.md for new clients and only applicable service records. For a full website resolve the 17-phase Website Build, separate migration and developer handover notes and one Web Projects card. Link existing equivalent files. Record missing proof and holds. Never create blank duplicates.
 
 ## 3. Gather sales evidence
 
-Pull the recent sales call from Fathom when available and obtain the proposal or GHL deal notes. If the call cannot be retrieved, ask the salesperson for the notes and state the gap.
+Pull the recent sales call from Fathom when available and obtain the proposal or GHL deal notes. If unavailable, record the gap and ask the operator only for material missing evidence. Do not contact others.
 
 Ask the salesperson only the remaining material questions, one at a time; skip answers already established in the evidence:
 
@@ -65,29 +59,23 @@ Keep important wording close to verbatim. Ask follow-ups when an answer is thin.
 
 ## 4. Write the handover
 
-Use `references/templates/handover-doc.md`. Record:
+Use the [handover template](../../references/templates/handover-doc.md). Record:
 
 - Package, fee, add-ons and payment arrangement.
 - One block per purchased service with an explicit success outcome.
 - Client contacts and approval path.
 - Promises, risks, preferences and failed prior approaches.
 - Access references without secrets.
-- The first three dated actions.
+- Up to three next actions with owners and verified dates or explicitly unset timing.
 - Kristalyn as overall onboarding owner, the verified immediate owner from the commercial route, and Michael's retained decisions. Josephine owns applicable direct-LHM billing, not every partner handover.
 
-Merge confirmed facts into the client overview and Goals without overwriting conflicting existing content. Record unresolved contradictions explicitly.
+Reconcile the four core notes and affected service records under the shared verification rules. Record unresolved contradictions explicitly.
 
 ## 5. Initialise the detailed Obsidian onboarding checklist
 
-Create or update `project-management/Onboarding.md` from `references/checklists/client-onboarding.md`.
+Use the [onboarding contract](../../references/checklists/client-onboarding.md) for content and client records for layout. Keep five phases separate from seven reference gates. Start at the first evidenced unresolved phase for this route. Direct billing and Michael’s introduction run in parallel where applicable. Partner finance remains excluded. Record overall and immediate owner, next action and link in Current Projects.
 
-- Include all universal checks.
-- Include only service-specific access, configuration and kickoff checks that apply to the purchased scope.
-- Mark confirmed non-applicable branches with the reason; never silently omit uncertainty.
-- Record the five top-level phases and the seven top-level gates separately from the detailed checklist. Treat Michael's handover/introduction and the applicable payment/clearance check as the two parallel checks required to leave Phase 1. Mark invoicing N/A when it does not apply; keep any unresolved payment check open.
-- Start at `1 — Payment & Billing`; Kristalyn is overall owner. Resolve the immediate owner from the commercial route above. No invoicing required does not imply paid or clearance granted.
-
-Update `Current Projects.md` with separate `Overall owner: Kristalyn` and `Immediate owner: <verified immediate owner>` fields, plus the current phase, next action and onboarding-note link.
+Show the proposed first screen and file changes. Apply and verify authorised records per the shared rules before board work. For full websites plan the separate Web Projects card at internal setup even if production is held. A website card is never an eighth onboarding gate.
 
 ## 6. Create or migrate the BasicOps onboarding card
 
@@ -100,19 +88,19 @@ Use the BasicOps project `*Client Onboarding` (project ID `68921`), not `*Client
 5. Link the canonical Obsidian onboarding path and Google Drive client folder.
 6. State one immediate next action and exact blocker or `none`.
 
-Create or reuse exactly these top-level subtasks:
+Create or reuse only applicable top-level subtasks. Skip confirmed exclusions and any explicitly removed generic kickoff task:
 
 - Michael handover and client introduction completed — Michael.
-- Applicable payment/clearance check completed — verified owner (Josephine for direct LHM billing; Kristalyn coordinates partner confirmation where billing is not LHM-owned).
+- Applicable payment/clearance check completed — Josephine for applicable direct LHM billing. Omit for Marlon.
 - Kristalyn welcome email and strategy call completed — Kristalyn.
 - Required access and assets confirmed — Kristalyn.
 - Tracking and configuration confirmed — Jaimee or the applicable specialist.
 - Purchased services kicked off — Kristalyn.
 - Client onboarding completed — Kristalyn.
 
-BasicOps carries only these top-level checks, current phase, immediate owner and next action. Detailed, conditional checklists and evidence remain in Obsidian.
+Onboarding carries the applicable gates, current phase, immediate owner and next action. Use the shared website route for the separate project and verify both native links. Detailed, conditional checklists and evidence remain in Obsidian.
 
-If BasicOps is unavailable, print the exact parent card and seven subtasks as manual instructions and leave the intended BasicOps write pending in the Obsidian onboarding log.
+If BasicOps is unavailable, show pending board actions and, when authorised, record the gap once in Onboarding. Do not duplicate on retry.
 
 ## 7. Draft communications
 
@@ -128,7 +116,7 @@ Draft-ready, approved, sent and provider-verified are separate states. Explicit 
 
 ## 8. Hand off
 
-Finish with `Handover complete. Next: run lhm-project-hub:client-onboarding` and name the verified resume phase. For Marlon clients, use Client Contact & Strategy or the evidenced later phase, not the LHM billing queue.
+Report verified versus pending handover outcomes including both board links when applicable. Name the owner, next action and verified resume phase for `lhm-project-hub:client-onboarding`. Never claim completion from a proposal. For Marlon clients, use Client Contact & Strategy or the evidenced later phase, not the LHM billing queue.
 
 ## Rules
 

@@ -72,9 +72,9 @@ All Project Hub skills, and when to route to each:
 | `lhm-project-hub:team-work-brief` | Any team member needs to turn a rough request, client email or idea into a context-checked brief; or an assignee gives feedback about what a future brief should include. It resolves requester, client, assignee, access, dependencies, completion and next handoff before routing the approved task to BasicOps. |
 | `lhm-project-hub:hermes-production-plan` | An existing BasicOps outcome needs its matching Obsidian AI Operations SOP identified and converted into an executable Hermes plan, a “where are we at?” status check, a plain-English CTO/blocker update or post-run reconciliation for Ted/Chief of Staff. |
 | `lhm-project-hub:drive-artifact-delivery` | Head of Production has an approved, QA-passed staging artefact that must be created or verified in the client's registered Google Drive folder with exact content readback. |
-| `lhm-project-hub:sales-handover` | A deal just closed and needs handing from sales to delivery — new client, or an existing client buying a new package. |
+| `lhm-project-hub:sales-handover` | Resolve new versus existing, commercial route, core records and applicable website handoff using sales-to-delivery.md. |
 | `lhm-project-hub:client-onboarding` | A new-client onboarding pipeline (Payment & Billing → Client Contact & Strategy → Access, Assets & Config → Service Kickoff → Onboarding Complete) is live or needs a status check. |
-| `lhm-project-hub:website-kickoff` | A new WordPress or Astro website build needs to start — intake, PM state file, BasicOps scaffold. |
+| `lhm-project-hub:website-kickoff` | A new WordPress or Astro website build needs to start — reuse the master checklist and one Web Projects card. |
 | `lhm-project-hub:existing-client-website-handover` | Michael needs to brief a newly scoped website project for an existing LHM client to Kristalyn before website kickoff. |
 | `lhm-project-hub:landing-page-kickoff` | A new PPC landing page campaign needs to start. |
 | `lhm-project-hub:seo-kickoff` | A new SEO engagement needs to start. |

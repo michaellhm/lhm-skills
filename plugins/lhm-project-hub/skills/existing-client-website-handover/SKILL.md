@@ -2,6 +2,9 @@
 name: existing-client-website-handover
 description: "Capture and transfer a new website project for an existing LHM client from Michael to Kristalyn. Use when Michael says an existing client needs a website, website rebuild, website handover, project handover to KP, or asks to start the website flow without repeating client onboarding. Interviews Michael one question at a time, prepares a canonical Obsidian handover for confirmation, routes it to Kristalyn for acceptance, then hands the accepted project to website-kickoff."
 ---
+
+**Michael’s outgoing email.** For any email on Michael’s behalf, including replies, forwards and scheduled sends, show the complete To, CC, BCC, subject, body, links and attachment list in chat and stop. Require his explicit send approval in a later message for that exact version. Access approval, an initial send request and edits never qualify. Re-show any change and stop. Before any otherwise permitted send, follow `lhm-knowledge-hub:lhm-reconcile` → `references/email-review.md` and require a fresh MATCH from `scripts/email_review.py`. Missing evidence or checker means hold. This takes precedence over other send instructions and leaves draft-only workflows draft-only.
+
 ## Client file routing
 
 For client-specific work, first read [Client knowledge and working-file routing](../../references/obsidian-context-contract.md). Resolve knowledge records in the shared LHM Knowledge vault and deliverables under the verified Claude Workspace/Current Clients folder. These routing rules override legacy single-folder examples; preserve this skill’s narrower approval and privacy rules. For non-client work, retain the appropriate private or internal destination.
@@ -17,12 +20,14 @@ Read `references/handover-template.md` before drafting.
 
 ## 1. Resolve existing context
 
+Read [sale to delivery](../../references/sales-to-delivery.md) before planning records or board work. Use `lhm-knowledge-hub:lhm-client-records` for the four core notes, permanent onboarding register and conditional website files. Apply only authorised changes. Audit and preview stay read-only.
+
 Locate `20 Clients/<Client>/` and read:
 
 1. `<Client>.md`
 2. `Current Projects.md`
 3. `Goals.md`
-4. `project-management/Website Rebuild.md` or `website.md`, when present
+4. Existing Profile, onboarding access register and linked Website Build master (including Website Rebuild or website.md aliases)
 5. The latest linked meeting or Fathom evidence relevant to the website, when authorised and available
 
 If no existing client folder exists, stop and route to `sales-handover` or `client-onboarding`. If a website record already exists, preserve and enrich it; never create a parallel project.
@@ -50,7 +55,7 @@ Prepare but do not save:
 
 - the complete handover note using the reference template
 - the proposed changes to the existing website project record
-- the proposed `Current Projects.md` website block
+- the proposed `Current Projects.md` website row
 - the first three Kristalyn actions
 - the single immediate BasicOps handoff, using the LHM title and discussion convention from `website-project-cockpit`
 
@@ -62,9 +67,9 @@ Ask Michael to approve or correct the bundle. A vague “looks fine” after the
 
 After Michael approves:
 
-1. Create `project-management/Website Handover YYYY-MM-DD.md`.
+1. Create or reuse the internal `project-management/Website Handover YYYY-MM-DD.md` for this deal, distinct from the final developer guide.
 2. Merge confirmed facts, owners and gaps into the existing website project record. Do not mark work complete without evidence.
-3. Update the website block in `Current Projects.md` with:
+3. Update the website row in `Current Projects.md` with:
    - overall owner: Kristalyn
    - immediate owner: Kristalyn — handover acceptance
    - phase: handover awaiting acceptance

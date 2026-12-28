@@ -1,6 +1,6 @@
 # Website intake and production handoff
 
-Use for a new website client after sales and strategy evidence is available. Client-specific names, prices, dates, platforms and page counts come from that client's sources, never from another client's example.
+Follow [sale to delivery](../../../references/sales-to-delivery.md) first. Capture available intake evidence on a held project. Prepare production instructions only for explicitly released work. Client-specific names, prices, dates, platforms and page counts come from that client's sources, never from another client's example.
 
 ## Intake, evidence and gates
 
@@ -29,7 +29,7 @@ Record the answer as the client’s requested timeline in the canonical onboardi
 
 Show editable writing blocks where supported and preserve the latest manual edits. Draft-ready, user-approved, sent and provider-verified are separate states. Read sent history before retrying an uncertain send. If the user says review first, show concrete drafts and proposed tasks before any send, creation, reassignment, completion or move. Sending one email does not approve another. Do not describe a timeout or interrupted request as unsent without checking.
 
-Use basicops-task-manager for all mutations. Show coordinator access/assets work, specialist tracking/configuration work and the website lead's campaign/prototype task together for review when requested. Reuse the seven existing gates and the website overview/personal execution task; do not create a second onboarding tree or one task per page. Preserve linked tasks when authorised moves place them on personal boards. Resolve actual boards/sections, then verify native IDs, owners, status, due dates, discussions and parent links. Do not infer task dates from vague timing or treat client emails as implementation evidence.
+Use basicops-task-manager for all mutations. Show coordinator access/assets work, specialist tracking/configuration work and the website lead's campaign/prototype task together for review when requested. Reuse applicable gates and the website overview/personal execution task; do not create a second onboarding tree or one task per page. Preserve linked tasks when authorised moves place them on personal boards. Resolve actual boards/sections, then verify native IDs, owners, status, due dates, discussions and parent links. Do not infer task dates from vague timing or treat client emails as implementation evidence.
 
 For purchased website measurement, coordinator obtains required GBP/platform access and media/practical details; verified specialist owns GA4/GTM/GSC, agreed conversions, appropriate client ownership access and testing. If Nookal or another booking platform is involved, inspect current supported installation/measurement route, then prepare instructions and verify the real boundary. Never assume completed bookings are trackable from a parent-page click. Ask only for scope-relevant accounts; don't impose this branch on every client.
 
