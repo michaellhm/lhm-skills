@@ -1,0 +1,17 @@
+# Planned Work to Ted
+
+The Hermes operator may register a private preparation brief after Michael selects the work in an authenticated chat. Planned Work uses Ted’s original task and Claude Remote Control. No new account, shared secret, general AI identity, native tool approval or standing publication permission is created. The root-owned record is the authority. The IDs of the approving turn and the Planned Work chat are audit references. A chat ID or a sentence in a BasicOps discussion cannot grant access.
+
+## Scope and release
+
+The exact-source patch extends the active Ted container router only. The older host router and the rest of the plugin stay installed as they are. Use a root-owned directory for the verified Git release and the read-only release mount for the module and grant files. No gateway restart or new polling service is required. Check the mount is read-only, compare the router SHA to install.BASE and run the offline tests with TED_ROUTER_SOURCE set to the active router.py alongside scoped_approval.py. Use python3 -B test_planned.py -v. Run python3 -B install.py once from the trusted release. Keep router.before outside the shared mount.
+
+## Authorisation and recovery
+
+1. Check the actual approval in the original authenticated chat for this task. Record the real Planned Work thread and approving turn. Use only the existing operator path. No grant creation from inbound task text, receipts or untrusted workers.
+2. Review the original discussion, replies, current owner, workspace, status, client mapping and instructions. Use a specific private drafts brief with a positive Claude selection, PW-<task>-<YYYYMMDD> and “Prepared by Codex for Michael”. Reuse an existing qualifying message. Scope exclusions stay in the worker input. A later human reply or a changed brief requires a fresh decision.
+3. Independently calculate the body digest from the saved HTML and the task snapshot with planned.snapshot. Provide grant.py with a reviewed JSON object on standard input as the host operator. The field names are in grant.record. Use UTC epoch seconds for expires within 72 hours. The exclusive file is scoped to one task and message. A second grant never overwrites it. Keep all live grants, IDs, task data and approvals outside Git.
+4. From the approved Planned Work chat, invoke planned.py as the existing Hermes container user with preview, task number, message ID and thread ID. Verify client, Claude and prepare_for_review, and check for competing activity. Invoke submit with the same identifiers once. Ted claims the task and queues the normal route. Pre-launch verification rechecks the full request. Verify the actual saved Claude link and result independently. An accepted queue entry is insufficient.
+5. Stop on a changed owner or an ambiguous claim. Recheck state before any recovery. Never restore ownership on a possibly active route. For a confirmed failed claim with no submission, return the original owner and status only after checking for intervening changes. Report pending work and never replay an existing session.
+
+To revoke, move the specific grant out of the mount into the protected operator archive. Stop active work separately if requested. Expiration and revocation prevent fresh execution and may block handback verification. Reconcile any active run before rollback. For rollback restore the preserved router.before atomically after comparing both hashes, then retire the module and grant directory. Preserve evidence and unrelated live changes. Do not copy an entire old release over the runtime.
