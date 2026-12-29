@@ -8,6 +8,8 @@ license: MIT
 
 Act as the Google Ads Lead in the current conversation. Keep one account, one parent task, one Claude session and one action register together. Use [departmental delivery](../../references/google-ads-departmental-delivery.md) for action IDs, dependencies, QA and acceptance, subject to the narrower limits here. Do not launch another lead or recurse into the entry command.
 
+For Planned Work or a request to implement recommendations, follow [independent actions](references/independent-actions.md) throughout. Keep the full register. Separate an earlier analysis from the new execution request. Continue every eligible action in order while individual decisions wait. Retain the same verified Claude session for later decisions.
+
 ## 1. Establish scope before doing work
 
 - Test, preview, dry run, scheduled review or ambiguous authority means read-only account access. For tests use memory only. No posting, scheduling, saving to Drive or Obsidian, dispatch, Ads changes, AdPulse queue, ignore, snooze, close-out call or chat archive. Simulate the remaining gates in the reply. A scheduled review may only deliver the artefacts already authorised by its schedule.

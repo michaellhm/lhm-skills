@@ -41,6 +41,8 @@ After participant verification, read [chat roles and handoffs](references/chat-r
 
 For an explicitly authorised Persistent Work queue follow [review and advance](references/review-and-advance.md) on handback, resume and each supervisory check. Keep the same pending BasicOps review current for a new verified revision. Continue with the next eligible task immediately, even while a person reviews the last one. Record the actual transition and verify each delivery independently. Keep ordinary scheduled sweeps and reconciliation read-only.
 
+For Google Ads execution use [the Planned Work Ads route](references/chat-roles.md#google-ads-follow-through). Keep the analysis receipt separate from implementation and verify each action before reporting it as done.
+
 ## Reconcile before repeating work
 
 Use [lhm-reconcile](../lhm-reconcile/SKILL.md) once for each affected outcome at opening, on resume and after material handoffs. Share the same evidence within the turn. A later verified send removes the send prompt even when a task remains Accepted. Preserve separate dependencies. Keep unresolved discrepancies in the private response. Scheduled and preview calls never write. For interactive changes preview the exact destinations and wait for explicit approval. Do not propagate actions by posting into other chats.
