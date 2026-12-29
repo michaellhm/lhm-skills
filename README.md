@@ -307,7 +307,7 @@ plugins/lhm-system-ops/               # Governed CTO engineering and release ope
 
 [Claude Ads close-out](plugins/lhm-system-ops/assets/task-router-closeout/README.md) verifies implementation reports against the active task and preserves both delivery receipts.
 
-[Claude client context](plugins/lhm-system-ops/assets/planned-work/README.md) selects relevant shared notes for Ted and checks Claude’s full Read results before Planned Work releases drafting.
+[Claude client context](plugins/lhm-system-ops/assets/planned-work/README.md) checks new delegated briefs for early notification risks, selects relevant shared notes for Ted and checks Claude’s full Read results before Planned Work releases drafting.
 
 **Hermes profile assets:** System Ops also governs Lily meeting preparation with bounded research, retry checkpoints and verified email delivery. This deployed profile asset does not add a desktop skill.
 
