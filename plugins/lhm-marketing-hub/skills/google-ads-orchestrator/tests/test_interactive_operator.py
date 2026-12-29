@@ -1,0 +1,118 @@
+"""Synthetic source turns and a fake service. Never read actual accounts or sessions."""
+from copy import deepcopy
+from pathlib import Path
+import os
+import sys
+import tempfile
+import time
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+import interactive_operator as op
+import test_implementation
+
+
+class Operator(unittest.TestCase):
+    def setUp(self):
+        fixture = test_implementation.Execution('test_exact_negative')
+        fixture.setUp()
+        self.addCleanup(fixture.doCleanups)
+        self.job, self.client = fixture.job, fixture.client
+        self.root = Path(fixture.folder.name)
+        self.file = self.root / 'frozen'
+        proof = self.root / 'worker'
+        proof.write_text('checked evidence')
+        change = dict(operation='add_exact_negative', target='456', before='ABSENT',
+                      after='PRESENT', term='manual', match='EXACT')
+        self.job['actions'][0]['change'] = change
+        policy = self.job['delegation']
+        policy.update(source='origin/authorise', allowed=['add_exact_negative'])
+        policy['items']['A'].update(change=deepcopy(change), observed_query='manual',
+                                  evidence=str(proof), irrelevant=True,
+                                  positive_and_brand_safe=True, conversions=0)
+        self.client.resource = 'customers/1234567890/campaignCriteria/456~789'
+        self.frozen = dict(issued=time.time()-5, expires=time.time()+60, journal=str(self.root),
+                           register=deepcopy(self.job), origin='origin', owner='pw',
+                           worker_evidence=str(proof), worker_hash=op.digest(proof.read_bytes()),
+                           approval_turn='authorise', approval_hash='instruction',
+                           delegation_turn='earlier', delegation_hash='delegated',
+                           protected={}, paused=['monitor'])
+        self.file.write_bytes(op.canonical(self.frozen))
+        self.key = op.digest(self.file.read_bytes())
+        self.latest = [[['authorise', 'instruction', 'request'],
+                        ['owner-turn', 'payload', 'PW-ONE ' + self.key]], ['delegated']]
+        for ctx in [patch.dict(os.environ, CODEX_THREAD_ID='pw'), patch.object(op, 'paused'),
+                    patch.object(op, 'check_account'), patch.object(op, 'snapshot', return_value=self.latest)]:
+            ctx.start()
+            self.addCleanup(ctx.stop)
+
+    def submit(self):
+        return op.run_one(self.job, client=self.client, journal=self.root, decision=self.file,
+                          commitment=self.key)
+
+    def test_consumed_once_with_two_checks(self):
+        self.assertEqual(self.submit()['resource'], self.client.resource)
+        self.assertEqual(self.client.calls, [True, False])
+        self.assertEqual(op.snapshot.call_count, 2)
+        self.assertEqual(op.check_account.call_count, 2)
+        self.assertEqual(op.paused.call_count, 2)
+        with self.assertRaises(ValueError):
+            self.submit()
+
+    def test_changed_before_write(self):
+        stopped = deepcopy(self.latest)
+        stopped[0][0][0] = 'new-stop'
+        op.snapshot.side_effect = [self.latest, stopped]
+        with self.assertRaises(ValueError):
+            self.submit()
+        self.assertEqual(self.client.calls, [True])
+
+    def test_modified_decision_wrong_owner_or_expiry(self):
+        with patch.dict(os.environ, CODEX_THREAD_ID='other'), self.assertRaises(ValueError):
+            self.submit()
+        with patch.object(time, 'time', return_value=self.frozen['expires']), self.assertRaises(ValueError):
+            self.submit()
+        self.file.write_bytes(b'{}')
+        with self.assertRaises(ValueError):
+            self.submit()
+        self.assertFalse(self.client.calls)
+
+    def test_no_implicit_delegation_or_retargeting(self):
+        self.latest[1] = []
+        with self.assertRaises(ValueError):
+            self.submit()
+        self.latest[1] = ['delegated']
+        self.latest[0][1][2] = 'PW-ONE other'
+        with self.assertRaises(ValueError):
+            self.submit()
+        self.job['customer_id'] = '1111111111'
+        with self.assertRaises(ValueError):
+            self.submit()
+        self.assertFalse(self.client.calls)
+
+    def test_changed_evidence_or_pilot_resume(self):
+        op.paused.side_effect = [None, ValueError('resumed')]
+        with self.assertRaises(ValueError):
+            self.submit()
+        (self.root / 'worker').write_text('superseded')
+        with self.assertRaises(ValueError):
+            self.submit()
+        self.assertEqual(self.client.calls, [True])
+
+    def test_native_origin_only(self):
+        def user(turn, content):
+            return dict(id=turn, items=[dict(type='userMessage', content=[dict(type='text', text=content)])])
+        origin = dict(id='control', turns=[user('initial', 'scope'), user('approved', 'one')])
+        packet = '<codex_delegation><source_thread_id>control</source_thread_id><input>PW-ONE abc</input></codex_delegation>'
+        item = dict(type='functionCallOutput', name='send_message_to_thread', namespace='codex_app',
+                    output=packet)
+        target = dict(id='owner', turns=[dict(id='sent', items=[item])])
+        with patch.object(op, 'read_threads', return_value=[origin, target]):
+            self.assertEqual(op.read_latest('initial', ['control', 'owner'])[0][1][2], 'PW-ONE abc')
+            item['output'] = packet.replace('control', 'other')
+            with self.assertRaises(ValueError):
+                op.read_latest('initial', ['control', 'owner'])
+            target['turns'].append(user('new', 'PW-ONE abc'))
+            with self.assertRaises(ValueError):
+                op.read_latest('initial', ['control', 'owner'])
