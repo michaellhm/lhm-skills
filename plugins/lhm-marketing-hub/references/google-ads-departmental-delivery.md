@@ -62,13 +62,13 @@ skill: keyword-optimizer
 prior_commitment_state: not_started
 dependencies: []
 mutation_scope: read_only | prepare_only | manual_execution | consequential_approval
-authority: lead | michael
+authority: lead | michael | persistent_work
 decision: pending | approved | modified | rejected | deferred
 execution_status: not_started | running | qa | waiting_approval | waiting_manual_execution | complete | blocked | uncertain
 verification_method: "Exact readback, query or human confirmation"
 ```
 
-Present up to five actions per brief summary and retain the entire register. The Lead can authorise in-scope analysis and private preparation. Every live edit requires Michael’s item-specific approval. Consequential decisions include material
+Present up to five actions per brief summary and retain the entire register. The Lead can authorise in-scope analysis and private preparation. Each live edit requires Michael’s item-specific approval or a verified [delegated Persistent Work decision](../skills/google-ads-orchestrator/references/delegated-ads.md) for that exact routine item. The delegated route never expands channel permissions. Consequential decisions include material
 budgets or reallocations, campaign pauses, conversion-definition changes, major targeting,
 commercial strategy and subjective brand claims. Silence, report delivery and BasicOps creation are
 not consequential approval.

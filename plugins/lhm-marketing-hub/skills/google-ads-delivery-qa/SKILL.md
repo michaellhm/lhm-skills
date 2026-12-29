@@ -1,6 +1,6 @@
 ---
 name: google-ads-delivery-qa
-description: Verify a bounded Google Ads action before the Google Ads Lead advances. Use after a worker returns keyword, negative, RSA, bid/budget, PMax, landing-page, conversion-tracking or implementation-pack work; when checking whether evidence supports the recommendation; or when Head of Production needs an action-level QA verdict.
+description: Verify a bounded Google Ads action before the Google Ads Lead advances. Use for delegated Ads decisions and after a worker returns keyword, negative, RSA, bid/budget, PMax, landing-page, conversion-tracking or implementation-pack work; when checking whether evidence supports the recommendation; or when Head of Production needs an action-level QA verdict.
 ---
 ## Client file routing
 
@@ -23,7 +23,7 @@ Return `needs_evidence` when a required input is absent. Do not reconstruct miss
 2. **Evidence:** every material recommendation is traceable to observed, date-bounded evidence. Flag irreproducible figures and conflicts with canonical context.
 3. **History:** the action is not stale, already complete or contradicted by a prior commitment. Describe partial implementation as partial.
 4. **Strategy:** the proposed change supports the stated business outcome and does not optimise a distorted conversion definition.
-5. **Safety:** approval boundaries were observed. A prepared file is not permission for a live mutation.
+5. **Safety:** approval boundaries were observed. A prepared file is not permission for a live mutation. For [delegated actions](../google-ads-orchestrator/references/delegated-ads.md) independently match the operator instruction, strategy and target, reproduce the threshold or irrelevance check, and verify the exact mutation, unchanged protections, fresh readback, rollback and review trigger. Reject generic approval, altered scope or missing evidence. Before a delegated pause, independently query both adjacent 90-day windows by ID and check against the worker figures, tracking, attribution lag, exposure and written strategy. Fail on recent conversion credit or incomplete evidence. Require an explanation of lost prior conversions.
 6. **Artefact:** the output is implementation-ready for its type:
    - negatives are reviewed against converting and strategically important queries, use the safest sufficient match scope and are delivered quoted one per line;
    - Editor CSVs use valid headers and represent the intended before/after state;

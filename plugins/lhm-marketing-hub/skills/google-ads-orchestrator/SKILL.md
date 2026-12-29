@@ -1,6 +1,6 @@
 ---
 name: google-ads-orchestrator
-description: "Run or resume an LHM Google Ads job through Ted on Hermes. Use for go-aheads, AdPulse connection checks and recovery, existing recommendations, desktop handoffs, Optimize or Insights sweeps, close-out and rehearsals. Check AdPulse before the first diagnostic or action."
+description: "Run or resume an LHM Google Ads job through Ted on Hermes. Use for delegated Ads decisions in Persistent Work, go-aheads, AdPulse connection checks and recovery, existing recommendations, desktop handoffs, Optimize or Insights sweeps, close-out and rehearsals. Check AdPulse before the first diagnostic or action."
 license: MIT
 ---
 
@@ -31,7 +31,7 @@ For each stable ID track entity and scope, exact before and proposed after, evid
 
 ## 3. Act in sequence
 
-Ted can answer Claude's routine questions from a verified decision or agreed boundary and progress independent analysis. Give Michael a short recommendation and the exact outstanding decision in plain English when judgement exceeds it. Do not turn Lead approval of research into permission to edit. Require Michael's distinct approval for **each live edit**, including a list change, budget, bid, rule, conversion, pause, suppression or new suggestion. An explicit decision covering an enumerated set applies only to those exact items. Honour all narrower native permission prompts.
+Ted can answer Claude's routine questions from a verified decision or agreed boundary and progress independent analysis. Give Michael a short recommendation and the exact outstanding decision in plain English when judgement exceeds it. Do not turn Lead approval of research into permission to edit. For Persistent Work use [delegated Ads decisions](references/delegated-ads.md) for each covered routine action. Verify Michael’s current delegation and have the coordinator record its exact decision without asking him again. All other live changes require Michael’s distinct approval. An explicit decision covering an enumerated set applies only to those exact items. Honour all narrower native permission prompts. For every proposed performance pause require Claude to compare the latest 90 complete account days with the preceding 90 by entity. Persistent Work independently repeats both reads, retains recent converters and holds inconclusive targets.
 
 1. Route one dependency-ready action to its owning specialist from the [action library](../../references/google-ads-zone-action-library.md). Use search term and negative conflict checks before keyword work. Confirm source, duration, count and goal status independently for conversions. Separate budget and bidding decisions. Verify targeting and asset scope before PMax or creative work.
 2. Use the approved AdPulse action if supported. Record its run ID and result. A timeout, rejection or uncertain partial result requires reconciliation before any fallback. For UI-only actions send the [Ted desktop request](references/desktop.md) inside the existing job. Never send Michael a ChatGPT prompt to operate Chrome.
