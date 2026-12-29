@@ -1,4 +1,4 @@
-"""Interactive operator integration for a reviewed negative or a personally approved label.
+"""Interactive operator integration for reviewed Ads actions.
 
 No credential discovery or standing authority. The operator independently
 reviews the original instruction and the completed Ted/Claude evidence before
@@ -154,6 +154,8 @@ def check_account(client, job, protected):
                   amount=row.campaign_budget.amount_micros, strategy=c.bidding_strategy_type.name,
                   cap=c.target_spend.cpc_bid_ceiling_micros)
     require(actual == protected, 'Protected settings changed')
+    if job['actions'][0]['change']['operation'] == 'update_rsa_copy':
+        return  # execute checks the exact ad text, group, pins and destinations
     term = job['actions'][0]['change']['term']
     # No user-supplied text enters GAQL. Inspect every returned group in this account.
     end = date.fromisoformat(job['account_today'])
@@ -294,12 +296,16 @@ def run_one(job, *, client, journal, decision, commitment):
                     operation='create_unattached_label', target=name, before='ABSENT', after='PRESENT'),
                 'One exact unattached label only')
     else:
-        require(action['change']['operation'] == 'add_exact_negative'
+        require(action['change']['operation'] in ('add_exact_negative', 'update_rsa_copy')
                 and action['authority'] == 'persistent_work'
                 and job.get('channel') == 'google_ads_api'
                 and plan(job)['next_step'] == 'verify_operator_and_submit',
-                'One covered exact negative required')
+                'One covered campaign change required')
         require(job['delegation']['source'] == reference, 'Unbound source instruction')
+    copy = action['change']['operation'] == 'update_rsa_copy'
+    if copy:
+        require(job['delegation']['copy_source'] == keys[0] + '/' + frozen['delegation_turn'],
+                'Verify the specific routine copy delegation')
     lock = root / ('instruction-' + digest(canonical([keys[0], source])))
     require(not lock.exists(), 'Source already consumed. Reconcile only')
     first = None
