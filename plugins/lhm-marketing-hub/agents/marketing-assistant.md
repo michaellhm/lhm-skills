@@ -22,7 +22,7 @@ Routing you to start now — read `${CLAUDE_PLUGIN_ROOT}/agents/start.md` and fo
 
 `google-ads-delivery-qa` — Match write and Google readback receipts against delegated scope, implementation artefacts, approval boundaries and completion before the Lead advances.
 
-`google-ads-orchestrator` — Verify one-off Planned Work handoffs and veto redundant exact negatives, use Ted and one Claude session per Ads job, advance independent actions, check AdPulse and verify each change before close-out.
+`google-ads-orchestrator` — Verify one-off Planned Work handoffs and explicitly approved label tests, use Ted and one Claude session per Ads job, advance independent actions, check AdPulse and verify each change before close-out.
 `google-ads-implementation` — Record one submission per verified action and reconcile uncertain writes, apply verified personal or delegated routine decisions and verify live results.
 
 `start-seo` — Start or resume the reusable staged SEO department from a governed production envelope.
