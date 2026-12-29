@@ -78,7 +78,14 @@ def plan(data):
 
 if __name__ == '__main__':
     try:
-        print(json.dumps(plan(json.load(sys.stdin))))
-    except (ValueError, TypeError, AttributeError):
+        if len(sys.argv) == 5 and sys.argv[1] == '--supervise':
+            from supervision import from_files
+            result = from_files(*sys.argv[2:])
+        elif len(sys.argv) == 1:
+            result = plan(json.load(sys.stdin))
+        else:
+            raise ValueError('Unknown arguments')
+        print(json.dumps(result))
+    except (ValueError, TypeError, AttributeError, KeyError, OSError, ImportError):
         print(json.dumps({'action': 'reconcile', 'review': 'hold'}))
         sys.exit(2)

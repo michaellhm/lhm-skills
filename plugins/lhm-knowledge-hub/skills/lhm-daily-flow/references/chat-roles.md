@@ -39,13 +39,13 @@ For each outcome show state, owner, cutoff and first useful step. Prepare eligib
 
 #### Persistent Work handback
 
-Apply [review and advance](review-and-advance.md) before requesting review or resuming the queue. A pending review on the same work is the destination for the latest checked version. Preserve the original message ID and prior decisions. Check the actual readback before recording delivery. In the same run move to the next authorised task in order. Track outstanding human decisions and failed deliveries independently without consuming the active slot. Keep one executor and the existing dispatch limits.
+Apply [review and advance](review-and-advance.md) before requesting review or resuming the queue. A pending review on the same work is the destination for the latest checked version. Preserve the original message ID and prior decisions. Check the actual readback before recording delivery. For an explicitly supervised queue, [Workshop supervision](supervised-work.md) takes precedence over every advancement rule below. Otherwise move to the next authorised task in the same run. Track outstanding human decisions and failed deliveries independently without consuming the active slot. Keep one executor and the existing dispatch limits.
 
 #### Google Ads follow-through
 
 For an implementation request run `lhm-marketing-hub:google-ads-orchestrator` and its independent actions procedure, `google-ads-implementation` and `google-ads-delivery-qa`. A delivered weekly review does not count as implementation. Reconcile the approved Ted route, actual Claude session, client context and action register for each account. Require evidence of each step. No substitute dispatch, silent retry or automatic grant. Protect open parent reviews. Preserve item-specific approval for live edits.
 
-Continue independent actions past individual holds. Verify actual changes, return specific corrections to the same session and retest. When only decisions or dependencies remain, give an interim update on the same authorised review, with the exact choices and resumable session link. Retain those actions separately. Move immediately to the next eligible account. On a decision, resume only the affected items and their eligible dependants. Report verified implementation, pending actions and review-only work separately.
+Continue independent actions past individual holds. Verify actual changes, return specific corrections to the same session and retest. When only decisions or dependencies remain, give an interim update on the same authorised review, with the exact choices and resumable session link. Retain those actions separately. For supervised work hold the next account until Workshop releases it. Otherwise move immediately to the next eligible account. On a decision, resume only the affected items and their eligible dependants. Report verified implementation, pending actions and review-only work separately.
 
 #### Website jobs in Planned Work and Persistent Work
 
