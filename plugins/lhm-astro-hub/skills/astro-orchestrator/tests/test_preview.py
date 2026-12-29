@@ -30,6 +30,35 @@ class TestPreview(unittest.TestCase):
         self.assertIs(result["dispatch"], False)
         return result
 
+    def test_private_decisions_do_not_accept_or_dispatch_a_live_round(self):
+        self.facts.update(rounds=["r1"], brain_tree="tree")
+        self.ctx.update(phase="later-round", feedback_revision="f1",
+                        private_decisions={"brain": "checked", "round": "batch"})
+        first = self.plan()
+        self.assertEqual(first["next"], "update-content-brain")
+        self.ctx["receipts"][first["review_key"]] = dict(
+            result="applied", brain_tree="tree", evidence="sources", skill_run="run",
+            approval="decision", change_log="entry", independent_check="checked")
+        self.assertEqual(self.plan()["next"], "hold")
+        for field in ("sitemap_evidence", "prototype_evidence"):
+            self.assertEqual(self.plan(round_approved=True, **{field: ""})["next"], "hold")
+        self.facts.update(unprocessed_client_commits=None)
+        self.assertEqual(self.plan(round_approved=True)["next"], "hold")
+
+    def test_delegated_round_contract_is_available_to_each_entry(self):
+        root = SCRIPT.parents[3]
+        ref = root / "references/private-content-decisions.md"
+        contract = ref.read_text()
+        for heading in ("Decide the Brain first", "Decide the round separately",
+                        "Verify before handback"):
+            self.assertIn("## " + heading, contract)
+        for skill in ("start-astro", "astro-orchestrator", "build-brain",
+                      "update-content-brain", "content-rollout", "website-delivery-qa"):
+            doc = root / "skills" / skill / "SKILL.md"
+            self.assertIn("(../../references/private-content-decisions.md)", doc.read_text())
+        self.assertIn("(../references/private-content-decisions.md)",
+                      (root / "agents/astro-lead.md").read_text())
+
     def test_priority_and_short_list(self):
         p = self.plan()
         self.assertEqual(p["batch"]["propose"], ["/b", "/a"])

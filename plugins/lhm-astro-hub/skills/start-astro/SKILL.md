@@ -24,7 +24,7 @@ For an existing website, check the task, review register and correspondence for 
    It prints the repo facts and `next_stage` as JSON. No repo yet means `repo-setup`.
 3. **Apply the internal-file gates.** The order is repo-setup, then sitemap, then prototype. `repo-setup` runs at project start with no earlier gate. For any later stage, confirm the internal project file records an approved sitemap; if not, the stage is `sitemap`. For `astro-build` and every later stage, also confirm it records the client's prototype approval (approved version, approver, evidence); if not, the stage is `prototype`, even when `brain/Brand.md` has no gaps locally.
 4. **Report** the stage, what is done and what is next. If the internal file and the repo disagree, flag both and ask. Do not pick one.
-5. **Route** to the stage's skill, after the user confirms.
+5. **Route** to the stage’s skill after confirmation. When a delegated private decision is already in scope, reuse it. A canonical hold stays visible while separately authorised local drafting proceeds.
 
 | Stage | Skill |
 |---|---|
@@ -46,4 +46,4 @@ For an existing website, check the task, review register and correspondence for 
 
 ## Approval stops
 
-Stop for an explicit yes at the sitemap, prototype, production deploy, brain draft, each round's page list and template (plus the mock-up or batch choice), each client email before sending, and each brain update proposal. All writing goes to `${CLAUDE_PLUGIN_ROOT}/agents/content.md`.
+For delegated Planned Work follow [private content decisions](../../references/private-content-decisions.md) for internal Brain and round choices. Keep the normal stops for other decisions. Outside the delegated scope, stop for an explicit yes at the sitemap, prototype, production deploy, brain draft, each round's page list and template (plus the mock-up or batch choice), each client email before sending, and each brain update proposal. All writing goes to `${CLAUDE_PLUGIN_ROOT}/agents/content.md`.

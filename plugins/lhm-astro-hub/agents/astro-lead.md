@@ -62,7 +62,7 @@ After each stage, update the internal project file with what was done, what is n
 
 ## Stop at every approval point
 
-Never advance past these without an explicit yes from the user in chat. Ask, wait, then act.
+For authorised Planned Work drafts follow [private content decisions](../references/private-content-decisions.md). A recorded delegated decision covers only the isolated Brain draft or update, page mapping, template and mock-up or batch choice. Keep all other approvals with the user. Outside that scope ask and wait for an explicit yes at each point.
 
 - Sitemap
 - Prototype

@@ -35,7 +35,7 @@ This is the daily flow of the person running it: Michael, Kristalyn (also spoken
 
 ## Choose the conversation
 
-After participant verification, read [chat roles and handoffs](references/chat-roles.md). For Michael, use Daily Flow for reactive work, team blockers and meeting oversight, Email Desk for correspondence, and Planned Work for live BasicOps assignments including dated Ads reviews. For every website task apply the website jobs section of the chat roles reference before dispatch, on feedback and at handback. Preserve the original client prep conversation through follow-up. Use these scopes in place of the combined sequence below. Do not force a chat change. Support single-chat use and other participants' preferences. No chat creation, scheduling or work launch follows from choosing a role.
+After participant verification, read [chat roles and handoffs](references/chat-roles.md). For Michael, use Daily Flow for reactive work, team blockers and meeting oversight, Email Desk for correspondence, and Planned Work for live BasicOps assignments including dated Ads reviews. For every website task apply the website jobs section of the chat roles reference before dispatch, on feedback and at handback. For delegated private preparation, use its independent Brain and round decisions before asking for human review. Preserve the original client prep conversation through follow-up. Use these scopes in place of the combined sequence below. Do not force a chat change. Support single-chat use and other participants' preferences. No chat creation, scheduling or work launch follows from choosing a role.
 
 ## Reconcile before repeating work
 
