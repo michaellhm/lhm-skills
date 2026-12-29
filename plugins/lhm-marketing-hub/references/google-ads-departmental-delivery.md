@@ -64,12 +64,11 @@ dependencies: []
 mutation_scope: read_only | prepare_only | manual_execution | consequential_approval
 authority: lead | michael
 decision: pending | approved | modified | rejected | deferred
-  execution_status: not_started | running | qa | waiting_approval | waiting_manual_execution | complete | blocked
+execution_status: not_started | running | qa | waiting_approval | waiting_manual_execution | complete | blocked | uncertain
 verification_method: "Exact readback, query or human confirmation"
 ```
 
-Present no more than five actions. The Lead approves routine reversible account-management actions
-at action level. Michael approves, modifies, rejects or defers consequential actions: material
+Present up to five actions per brief summary and retain the entire register. The Lead can authorise in-scope analysis and private preparation. Every live edit requires Michael’s item-specific approval. Consequential decisions include material
 budgets or reallocations, campaign pauses, conversion-definition changes, major targeting,
 commercial strategy and subjective brand claims. Silence, report delivery and BasicOps creation are
 not consequential approval.
@@ -124,7 +123,7 @@ Dispatch the returned action to `google-ads-delivery-qa`. QA does not edit the a
 
 - `pass`: Lead records the result.
 - `correction_required`: return one bounded correction to the same worker, then rerun QA.
-- `waiting_approval`: stop at Michael's exact decision or live-mutation gate.
+- `waiting_approval` holds that action and its dependants. Continue independent actions and retain the session for Michael’s decision.
 - `needs_evidence`: recover missing evidence without changing the recommendation.
 - `blocked`: persist the dependency and return point through Head of Production.
 

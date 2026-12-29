@@ -105,7 +105,7 @@ List every pending item in full. For each one give:
 - the channel it will go through: **AdPulse**, **Ted on Hermes**, or **blocked**, using the capability table below
 - whether it is consequential
 
-Then ask which items to proceed with. If Michael asks a strategy question mid-flow (for example "should we add PMax converting terms to Search?"), answer it with data before continuing.
+Continue independent authorised work immediately using [the action procedure](../google-ads-orchestrator/references/independent-actions.md). Ask only for unresolved decisions. A hold affects the matching action and its dependencies. If Michael asks a strategy question mid-flow (for example "should we add PMax converting terms to Search?"), answer it with data before continuing.
 
 ### Capability table
 

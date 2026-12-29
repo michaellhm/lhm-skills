@@ -41,6 +41,12 @@ For each outcome show state, owner, cutoff and first useful step. Prepare eligib
 
 Apply [review and advance](review-and-advance.md) before requesting review or resuming the queue. A pending review on the same work is the destination for the latest checked version. Preserve the original message ID and prior decisions. Check the actual readback before recording delivery. In the same run move to the next authorised task in order. Track outstanding human decisions and failed deliveries independently without consuming the active slot. Keep one executor and the existing dispatch limits.
 
+#### Google Ads follow-through
+
+For an implementation request run `lhm-marketing-hub:google-ads-orchestrator` and its independent actions procedure, `google-ads-implementation` and `google-ads-delivery-qa`. A delivered weekly review does not count as implementation. Reconcile the approved Ted route, actual Claude session, client context and action register for each account. Require evidence of each step. No substitute dispatch, silent retry or automatic grant. Protect open parent reviews. Preserve item-specific approval for live edits.
+
+Continue independent actions past individual holds. Verify actual changes, return specific corrections to the same session and retest. When only decisions or dependencies remain, give an interim update on the same authorised review, with the exact choices and resumable session link. Retain those actions separately. Move immediately to the next eligible account. On a decision, resume only the affected items and their eligible dependants. Report verified implementation, pending actions and review-only work separately.
+
 #### Website jobs in Planned Work and Persistent Work
 
 For every website job, identify the actual platform, scope, owner, project notes, approved sources, repo and exact revision. Review the feedback before choosing a step. Keep one owner and the existing session. Apply the dispatch contract below. For each authorised step verify the worker can actually load the relevant skill. Include its qualified name, inputs, allowed writes, stop and evidence test in the brief. Require a real skill invocation or execution of its installed instructions and checks with evidence. When unavailable, perform only authorised local steps with the verified installed skill or report a blocker. Never silently substitute a generic prompt.
