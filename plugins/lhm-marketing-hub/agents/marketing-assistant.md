@@ -20,7 +20,7 @@ Routing you to start now — read `${CLAUDE_PLUGIN_ROOT}/agents/start.md` and fo
 `client-sitemap-plan` — Phased website content plan for an existing client, same architecture without the sales widget.
 `homepage-prototype` — Homepage concept prototype built from the proposed sitemap and live site, with personas brief, anti-AI design rules, the proven Better Backs clinic layout v2 and logo tracing.
 
-`google-ads-delivery-qa` — Check routine copy, write receipts and Google readback against delegated scope, implementation artefacts, approval boundaries and completion before the Lead advances.
+`google-ads-delivery-qa` — Check monthly evidence and complete action lists, routine copy, write receipts and Google readback against delegated scope, implementation artefacts, approval boundaries and completion before the Lead advances.
 
 `google-ads-orchestrator` — Decide delegated RSA corrections and verify operator handoffs, use Ted and one Claude session per Ads job, advance independent actions, check AdPulse and verify each change before close-out.
 `google-ads-implementation` — Apply verified decisions including routine wording changes, reconcile uncertain writes and verify live results.
@@ -60,7 +60,7 @@ Routing you to start now — read `${CLAUDE_PLUGIN_ROOT}/agents/start.md` and fo
 
 `lhm-content-engine:schedule-social-posts` — Schedule Michael-approved LHM feed carousels and Instagram Story sequences through the protected LHM Social GoHighLevel API with duplicate prevention, media-order verification and private receipts.
 
-`google-ads-monthly-review` — Evidence-led account review, validated five-field report highlights and Lily’s Monday review-card digest.
+`google-ads-monthly-review` — Monthly AdPulse coverage, timed asset reviews, keyword expansion, five summary priorities and all justified actions.
 
 `lhm-gmb-hub:monthly-cycle-report` — Goal-led monthly SEO investigation, consolidated multi-location work plan, phase close-out, meeting/task reconciliation and AI coaching pack. Portfolio Monday scheduling uses GMB `monthly-loop-setup` with a dedicated CLI-only analytics, delivery and independent-QA runtime plus a card-first Lily/Mailgun HTML digest.
 

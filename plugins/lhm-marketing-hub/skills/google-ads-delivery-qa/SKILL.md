@@ -11,6 +11,10 @@ For client-specific work, first read [Client knowledge and working-file routing]
 
 Read `${CLAUDE_PLUGIN_ROOT}/references/google-ads-departmental-delivery.md` and apply its approval and evidence rules.
 
+## Scheduled monthly review
+
+Check [monthly priorities](../google-ads-monthly-review/references/monthly-priorities.md). Verify the client, pacing source, applicable zone checklist, supporting evidence for each reviewed AdPulse item and complete pagination. Account for every proposal and verify summary IDs equal the first five or fewer. Compare the full list with the BasicOps handoff. Mark gaps partial even when files arrived successfully. Check action-specific dates against verified implementation or last audit. Flag premature refreshes without evidence of an exception. Require Search Console and Keywords Everywhere findings or explicit gaps. A report cannot authorise live changes.
+
 ## Inputs
 
 Require the parent and action IDs, bounded objective, expected outcome, source windows, evidence references, worker skill, returned artefacts, approval ceiling, mutations performed or `none`, worker verification and relevant prior-commitment state.
