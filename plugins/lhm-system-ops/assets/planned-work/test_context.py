@@ -96,6 +96,17 @@ class Packet(unittest.TestCase):
         text='Under Review https://example.com/0443456789123\nMobile 0400 123 456\n'
         self.assertEqual(ctx.scoped(text,'web'),('Under Review [reference withheld]\n[Withheld 1 lines]\n',1,1))
 
+    def test_mixed_playbook(self):
+        text = ('## Brand voice\nUse plain language\nPersonal goal and clinical hours\n'
+                'GTM-ABCDE12\n## KEY TESTIMONIALS AND STORY THEMES\n### Feedback\n'
+                'Example from a review\n## Website\n- "Our sample patient quote."\nRebuild\n')
+        clean,n,_=ctx.scoped(text,'web')
+        self.assertEqual(n,6)
+        self.assertIn('Use plain language',clean)
+        self.assertIn('Rebuild',clean)
+        for value in ['GTM','Personal','Feedback','Example','sample']:
+            self.assertNotIn(value,clean)
+
     def test_private_references(self):
         text='Goal https://mail.google.com/mail/1234567890 and website\n/home/user/a\nAds performance\nID 123456789\n'
         clean,n,count=ctx.scoped(text,'web')

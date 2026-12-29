@@ -131,6 +131,15 @@ LOCAL = re.compile(r'(?:/Users/|/home/|/private/|/var/|~/|/tmp/|localhost|127\.0
                    r'\b(?:work root|knowledge root|deduplication key|gmail (?:message|search)|unsent gmail|inbox administration)\b)', re.I)
 
 
+PERSONAL = re.compile(
+    r'\b(?:personal (?:goals?|schedule|income)|clinical hours|leadership time|income target|'
+    r'(?:his|her|my) (?:family|kids|children|wife|husband|daughter|son)|family time|'
+    r'(?:G|GT|GTM|AW|UA)-[A-Z0-9]{5,}|(?:tel|sms):\S+|\d{3}[- ]\d{3}[- ]\d{4})\b|'
+    r'^#{1,6}\s+.*(?:testimonials? and story|patient (?:quotes?|feedback themes|stories)|'
+    r'review (?:extracts?|quotes?)|verbatim (?:patient|review))|'
+    r'^\s*[-*>][-*>\s]*[“"].{15,}|\b(?:patient|testimonial|review) (?:quote|excerpt|verbatim)\b', re.I)
+
+
 def scoped(text, mode):
     """Omit entire restricted lines and sections. Mark each omission in place."""
     out, omitted, depth, run, masked = [], 0, None, 0, 0
@@ -138,7 +147,8 @@ def scoped(text, mode):
         heading = re.match(r'^(#{1,6})\s', line)
         if heading and depth and len(heading[1]) <= depth:
             depth = None
-        if depth or LOCAL.search(line) or SENSITIVE.search(line) or (mode != 'ads' and OTHER.search(line)):
+        if (depth or LOCAL.search(line) or PERSONAL.search(line) or SENSITIVE.search(line)
+                or (mode != 'ads' and OTHER.search(line))):
             if heading and not depth:
                 depth = len(heading[1])
             omitted += 1
