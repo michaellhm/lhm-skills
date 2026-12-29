@@ -140,3 +140,68 @@ class Operator(unittest.TestCase):
         for kind, words, expected in [('EXACT', 'tool parts', False), ('BROAD', 'parts tool', True),
                                       ('PHRASE', 'Tool parts', True), ('PHRASE', 'tools', False)]:
             self.assertEqual(op.covers(Obj(text=words, match_type=Obj(name=kind)), term), expected)
+
+    def label_setup(self):
+        from types import SimpleNamespace as Obj
+        from unittest.mock import Mock
+        self.job.pop('delegation')
+        self.job.pop('campaign_id')
+        self.job['actions'][0].update(authority='michael', approval_ref='origin/authorise',
+            evidence=self.frozen['worker_evidence'], change=dict(operation='create_unattached_label',
+            target='Process verification', before='ABSENT', after='PRESENT'))
+        self.frozen.update(approved_label='Process verification', register=deepcopy(self.job))
+        self.file.write_bytes(op.canonical(self.frozen))
+        self.key = op.digest(self.file.read_bytes())
+        self.latest[0][1][2] = 'PW-ONE ' + self.key
+        account = patch.object(op, 'check_label_account')
+        account.start()
+        self.addCleanup(account.stop)
+        self.client = Mock()
+        service = self.client.get_service.return_value
+        observed = Obj(label=Obj(name='Process verification', status=Obj(name='ENABLED'),
+                                resource_name='customers/1234567890/labels/42'))
+        service.mutate_labels.return_value = Obj(results=[observed.label])
+        service.search.side_effect = [[], [], [observed]]
+        return service, observed
+
+    def test_personal_label_only(self):
+        service, observed = self.label_setup()
+        result = self.submit()
+        self.assertEqual(result['resource'], observed.label.resource_name)
+        self.assertEqual(result['associations_submitted'], 0)
+        calls = service.mutate_labels.call_args_list
+        self.assertEqual([c.kwargs['request']['validate_only'] for c in calls], [True, False])
+        self.assertTrue(all(c.kwargs['retry'] is None for c in calls))
+        self.client.get_type.assert_called_once_with('LabelOperation')
+        self.assertEqual(calls[1].kwargs['request']['operations'][0].create.name, 'Process verification')
+        with self.assertRaises(ValueError):
+            self.submit()
+
+    def test_existing_label_is_already_covered(self):
+        service, observed = self.label_setup()
+        service.search.side_effect = [[observed]]
+        self.assertEqual(self.submit()['submitted'], 0)
+        service.mutate_labels.assert_not_called()
+
+    def test_wrong_label_or_delegated_authority(self):
+        service, _ = self.label_setup()
+        for field, value in [('authority', 'persistent_work'), ('approval_ref', 'other')]:
+            original = deepcopy(self.job)
+            self.job['actions'][0][field] = value
+            self.frozen['register'] = self.job
+            self.file.write_bytes(op.canonical(self.frozen))
+            self.key = op.digest(self.file.read_bytes())
+            self.latest[0][1][2] = 'PW-ONE ' + self.key
+            with self.assertRaises(ValueError):
+                self.submit()
+            self.job = original
+        service.mutate_labels.assert_not_called()
+
+    def test_uncertain_label_no_retry(self):
+        service, _ = self.label_setup()
+        service.mutate_labels.side_effect = [None, TimeoutError()]
+        with self.assertRaises(RuntimeError):
+            self.submit()
+        with self.assertRaises(ValueError):
+            self.submit()
+        self.assertEqual(service.mutate_labels.call_count, 2)

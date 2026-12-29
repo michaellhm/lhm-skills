@@ -1,4 +1,4 @@
-"""Interactive operator integration for one reviewed campaign exact negative.
+"""Interactive operator integration for a reviewed negative or a personally approved label.
 
 No credential discovery or standing authority. The operator independently
 reviews the original instruction and the completed Ted/Claude evidence before
@@ -15,7 +15,7 @@ import sys
 import time
 from xml.etree import ElementTree
 
-from implementation import execute, require, sync_dir
+from implementation import execute, now, record, require, sync_dir
 from next_action import plan
 
 
@@ -71,8 +71,11 @@ def read_latest(source, keys):
                     and packet[0].text == keys[0] and not len(packet[1]),
                     'Wrong operator or handoff')
             texts = [packet[1].text]
-        require(len(texts) == 1 and texts[0], 'Ambiguous or interrupted instruction')
-        result.append([turn['id'], digest(texts[0].encode()), texts[0].splitlines()[0]])
+        require(texts and all(texts), 'Missing instruction')
+        hashes = [digest(text.encode()) for text in texts]
+        # An inline answer may extend a direct user turn. Bind all messages in order.
+        fingerprint = hashes[0] if len(hashes) == 1 else digest(canonical(hashes))
+        result.append([turn['id'], fingerprint, texts[0].splitlines()[0]])
     old, = [turn for turn in threads[0]['turns'] if turn['id'] == source]
     messages = [part['text'].strip() for item in old['items'] if item['type'] == 'userMessage'
                 for part in item['content'] if part['type'] == 'text']
@@ -184,6 +187,72 @@ def paused(keys):
                 'Pilot control changed')
 
 
+def check_label_account(client, job, protected):
+    from zoneinfo import ZoneInfo
+    cid = job['customer_id']
+    require(re.fullmatch('[0-9]{10}', cid), 'Invalid account')
+    service = client.get_service('GoogleAdsService')
+    row, = service.search(customer_id=cid, timeout=20, query=(
+        'SELECT customer.id, customer.descriptive_name, customer.currency_code, '
+        'customer.time_zone, customer.manager, customer.status FROM customer'))
+    c = row.customer
+    require(str(c.id) == cid and c.status.name == 'ENABLED' and not c.manager
+            and protected == dict(name=c.descriptive_name, currency=c.currency_code)
+            and job['time_zone'] == c.time_zone
+            and now().astimezone(ZoneInfo(c.time_zone)).date().isoformat() == job['account_today'],
+            'Account, identity or local date changed')
+
+
+def _labels(client, cid, name):
+    results = client.get_service('GoogleAdsService').search(
+        customer_id=cid, timeout=20, query='SELECT label.id, label.name, label.resource_name, '
+        "label.status FROM label WHERE label.status != 'REMOVED'")
+    return [row.label for row in results if row.label.name.strip().casefold() == name.casefold()]
+
+
+def _label(client, job, root, current):
+    """One personal verification action, with no campaign or association operation."""
+    cid = job['customer_id']
+    action, = job['actions']
+    name = action['change']['target']
+    folder = root / digest(canonical([cid, 'label', name.casefold()]))
+    require(not folder.exists(), 'Earlier label attempt. Reconcile only')
+    require(current() == job, 'Changed operator approval')
+    if _labels(client, cid, name):
+        return dict(status='already_covered', submitted=0, name=name)
+    op = client.get_type('LabelOperation')
+    op.create.name = name
+    mutate = client.get_service('LabelService').mutate_labels
+    request = dict(customer_id=cid, operations=[op], validate_only=True)
+    mutate(request=request, retry=None, timeout=30)
+    require(current() == job, 'Changed authority or evidence')
+    if _labels(client, cid, name):
+        return dict(status='already_covered', submitted=0, name=name)
+    folder.mkdir(mode=0o700)
+    sync_dir(root)
+    sent = now().isoformat()
+    record(folder / 'attempt.json', dict(at=sent, customer_id=cid, name=name,
+                                         approval=action['approval_ref'], session=job['session']))
+    try:
+        response = mutate(request=dict(request, validate_only=False), retry=None, timeout=30)
+        result, = response.results
+        resource = result.resource_name
+        record(folder / 'response.json', dict(resource=resource, at=now().isoformat()))
+        require(re.fullmatch('customers/' + cid + '/labels/[0-9]+', resource),
+                'Wrong label receipt')
+        label, = _labels(client, cid, name)
+        require(label.resource_name == resource and label.name == name
+                and label.status.name == 'ENABLED', 'Unverified label')
+        read = dict(resource=resource, name=label.name, at=now().isoformat(),
+                    status=label.status.name, source='google_ads_gaql')
+        record(folder / 'readback.json', read)
+        return dict(status='accepted', submitted=1, submitted_at=sent, resource=resource,
+                    write_ref=str(folder / 'response.json'), readback=read,
+                    read_ref=str(folder / 'readback.json'), associations_submitted=0)
+    except Exception as exc:
+        raise RuntimeError('Reconcile existing label attempt without replay at ' + str(folder)) from exc
+
+
 def run_one(job, *, client, journal, decision, commitment):
     """Use only from the owning foreground operator. Caller supplies a trusted commitment."""
     file = Path(decision)
@@ -205,17 +274,32 @@ def run_one(job, *, client, journal, decision, commitment):
     require(root.resolve() == Path(frozen['journal']).resolve(), 'Wrong attempt journal')
     require(canonical(job) == canonical(frozen['register']), 'Different operator register')
     action, = job['actions']
-    require(job['delegation']['items'][action['id']]['evidence'] == frozen['worker_evidence']
+    personal = action['change']['operation'] == 'create_unattached_label'
+    proof = action if personal else job['delegation']['items'][action['id']]
+    require(proof['evidence'] == frozen['worker_evidence']
             and digest(Path(frozen['worker_evidence']).read_bytes()) == frozen['worker_hash'],
             'Missing or changed worker evidence')
-    require(action['change']['operation'] == 'add_exact_negative'
-            and action['authority'] == 'persistent_work'
-            and job.get('channel') == 'google_ads_api'
-            and plan(job)['next_step'] == 'verify_operator_and_submit',
-            'One covered exact negative required')
     source = frozen['approval_turn']
-    require(job['delegation']['source'] == keys[0] + '/' + source,
-            'Unbound source instruction')
+    reference = keys[0] + '/' + source
+    if personal:
+        require(action['authority'] == 'michael' and action['approval_ref'] == reference
+                and action['mutation_scope'] == 'manual_execution'
+                and 'delegation' not in job and job['workflow'] == 'persistent_work'
+                and job['intent'] == 'implement' and job['mode'] == 'interactive_execution'
+                and job['channel'] == action.get('channel', job['channel']) == 'google_ads_api'
+                and plan(job)['ready'] == [action['id']], 'Explicit label approval required')
+        name = frozen['approved_label']
+        require(isinstance(name, str) and 0 < len(name) <= 80 and name.strip() == name
+                and name.isprintable() and action['change'] == dict(
+                    operation='create_unattached_label', target=name, before='ABSENT', after='PRESENT'),
+                'One exact unattached label only')
+    else:
+        require(action['change']['operation'] == 'add_exact_negative'
+                and action['authority'] == 'persistent_work'
+                and job.get('channel') == 'google_ads_api'
+                and plan(job)['next_step'] == 'verify_operator_and_submit',
+                'One covered exact negative required')
+        require(job['delegation']['source'] == reference, 'Unbound source instruction')
     lock = root / ('instruction-' + digest(canonical([keys[0], source])))
     require(not lock.exists(), 'Source already consumed. Reconcile only')
     first = None
@@ -224,7 +308,10 @@ def run_one(job, *, client, journal, decision, commitment):
         nonlocal first
         saved = approved()
         expected = saved['register']
-        check_account(client, expected, saved['protected'])
+        if personal:
+            check_label_account(client, expected, saved['protected'])
+        else:
+            check_account(client, expected, saved['protected'])
         (origin, owner), messages = snapshot(saved['delegation_turn'], keys)
         require(origin[:2] == [source, saved['approval_hash']]
                 and saved['delegation_hash'] in messages, 'Changed or superseded authority')
@@ -241,6 +328,8 @@ def run_one(job, *, client, journal, decision, commitment):
             sync_dir(root)
         return expected
 
+    if personal:
+        return _label(client, job, root, current)
     return execute(job, client=client, journal=root, confirm=current)
 
 
