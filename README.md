@@ -43,7 +43,7 @@ plugins/lhm-marketing-hub/             # The plugin
     google-ads-monthly-review/          # Account health, validated Monday summaries and verified delivery
     google-ads-delivery-qa/             # Verify Ads submission, independent readback and protected settings
     google-ads-implementation/          # Submit authorised Ads actions once and reconcile uncertain outcomes
-    google-ads-orchestrator/            # Carry Ads plans through authorised execution and independent readback
+    google-ads-orchestrator/            # Bind one authorised Ads action to its operator and verify Google readback
     quarterly-adversarial-review/       # 90-day red-team review: reconstructs prior work, tests assumptions, assigns AdPulse zone
     competitive-analysis/               # Competitor evaluation and market positioning
     keyword-research/                  # Keyword discovery, intent analysis, topic clusters
@@ -313,7 +313,7 @@ plugins/lhm-system-ops/               # Governed CTO engineering and release ope
 
 **Client Management** (3 skills): Client onboarding and profile setup, theme-led campaign-playbook strategy session preparation and coaching, and campaign playbook generation from transcripts.
 
-**Google Ads & PPC** (12 skills) includes Ted’s Google Ads orchestrator with [a Planned Work implementation procedure](plugins/lhm-marketing-hub/skills/google-ads-orchestrator/references/implementation-run.md), typed submission and readback receipts, scoped Persistent Work delegation, independent action selection, resumable decisions, AdPulse connection checks and recovery, verified Obsidian and BasicOps close-out, implementation through AdPulse and the Hermes desktop, Optimize and Insights triage, ad copy, bid and budget optimisation, keyword analysis, landing page audits, monthly review, independent delivery QA, quarterly adversarial review and PMax creative, setup and optimisation.
+**Google Ads & PPC** (12 skills) includes Ted’s Google Ads orchestrator with [a Planned Work implementation procedure](plugins/lhm-marketing-hub/skills/google-ads-orchestrator/references/implementation-run.md), a single-use interactive operator for an authorised exact negative, typed submission and readback receipts, scoped Persistent Work delegation, independent action selection, resumable decisions, AdPulse connection checks and recovery, verified Obsidian and BasicOps close-out, implementation through AdPulse and the Hermes desktop, Optimize and Insights triage, ad copy, bid and budget optimisation, keyword analysis, landing page audits, monthly review, independent delivery QA, quarterly adversarial review and PMax creative, setup and optimisation.
 
 **Strategy & Research** (3 skills): Competitive analysis with Porter's 5 Forces, keyword research with intent analysis and topic clustering, They Ask You Answer question discovery.
 

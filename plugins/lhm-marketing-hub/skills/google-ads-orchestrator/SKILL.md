@@ -10,7 +10,7 @@ Act as the Google Ads Lead in the current conversation. Keep one account, one pa
 
 For Planned Work or a request to implement recommendations, follow [independent actions](references/independent-actions.md) throughout. Keep the full register. Separate an earlier analysis from the new execution request. Continue every eligible action in order while individual decisions wait. Retain the same verified Claude session for later decisions.
 
-For Planned Work, open [implementation runs](references/implementation-run.md) at intake and after each worker result. Record the original intent and required live steps before Ted. In an authorised implementation continue from private preparation through the permitted executor, independent Google readback and QA in this run. If no executor is available, report the missing step and owner.
+For Planned Work, open [implementation runs](references/implementation-run.md) at intake and after each worker result. Record the original intent and required live steps before Ted. For one explicitly authorised campaign exact negative with the rest of the pilot paused, use the [interactive handoff](references/implementation-run.md#one-interactive-operator-handoff). In an authorised implementation continue from private preparation through the permitted executor, independent Google readback and QA in this run. If no executor is available, report the missing step and owner.
 
 ## 1. Establish scope before doing work
 
