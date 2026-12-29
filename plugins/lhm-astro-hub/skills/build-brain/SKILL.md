@@ -12,6 +12,8 @@ For website onboarding or a Brain interview, read [interview mode](references/in
 
 ## Before Starting
 
+For a private legacy migration, follow [private content decisions](../../references/private-content-decisions.md) before setup. Keep any missing source or unapproved prototype out of the evidence. Apply the canonical prerequisites below before any shared Brain workflow. Never initialise over the original site.
+
 1. **Client context** - read and follow [Client knowledge and working-file routing](../../references/obsidian-context-contract.md). Resolve the client's internal vault folder and the client repo.
 2. **Client repo** - `brain/` must exist, made by `client-repo-setup`. If not, stop and run that skill first. An older brain with `Overview.md` and no `How We Treat.md` uses the legacy layout: add the missing notes from `client-repo-setup/assets/brain/`, move the hub content into `Profile.md`, and leave `Overview.md` as a one-line pointer to Profile.
 3. **Brand** - `brain/Brand.md` is written by `astro-prototype` before this skill runs. Read it. Do not overwrite it. The only change allowed is appending to its `sources`.
@@ -58,6 +60,8 @@ Also:
 - Keep the `Anti-AI writing (LHM standard, every client)` section in `Content Rules.md` exactly as scaffolded. If an older brain lacks it, add it under Formatting preferences. `check_brain` fails without it.
 
 ## Step 3: Approval stop
+
+For delegated Planned Work use [private content decisions](../../references/private-content-decisions.md). The coordinator can accept a sourced private draft and validate it in isolation. Keep canonical creation, shared writes and publication separate. Use the following interactive approval and publication steps only for their authorised scope.
 
 Show the draft to the operator: each note, its facts with sources, the Do not publish items, the To Confirm list and every gap. Ask: "This is the brain draft. Approve it, or tell me what to change?" Do not run `check_brain`, commit or push before an explicit yes. Apply changes they ask for and show again.
 

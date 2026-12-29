@@ -46,6 +46,10 @@ Use session_state `none` without a session only after confirming there is none. 
 - **Client feedback** · Suggest [Brain learning](../update-content-brain/SKILL.md) from verified client commits first. Distinguish reusable preferences from single-page corrections. Email feedback can create a revision question but cannot establish commit authorship. Recheck after learning. Route work owed by LHM to revisions for affected pages. Wait when only the client owes feedback. For phase `later-round`, require explicit round_approved evidence before proposing a new batch.
 - **Quality** · For an existing candidate, pass candidate_head matching the exact revision and phase (`conversion`, `first-batch`, `revisions` or `later-round`). Propose independent [website delivery QA](../website-delivery-qa/SKILL.md) on that scope. Record its exact verdict under the action key. A pass goes to Aiya for review. For correction_required, blocked or waiting_approval, identify the gap and owner. Never repair inside QA.
 
+## Delegated private preparation
+
+The owning coordinator follows [private content decisions](../../references/private-content-decisions.md) outside this preview. Verify separate decisions on the exact Brain and round. Use the recorded decisions for supported local work only. Preserve remote holds, attribution limits and approval evidence. Do not supply a private decision as client approval, invent a session or treat a preview as authority.
+
 ## Feedback before content
 
 Run the preview again on feedback, revisions, later rounds and candidate checks. Include feedback from the register and correspondence even when the client made no Git commits. For an existing site missing a Brain, check for a separate registered source and propose a migration with [Build Brain](../build-brain/SKILL.md). Do not initialise over an existing site. Preserve the reviewed pages and original drafts as evidence.

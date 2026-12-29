@@ -12,7 +12,7 @@ The brain (`brain/` in the client repo) is what future content rounds read befor
 
 For every feedback pass, reconcile the exact task, page revisions, register decisions and original correspondence. Report each source checked and any unavailable sources. Independently verified direct statements can inform a scoped correction or a question for confirmation. Email, a bot summary or an agency commit cannot establish Git authorship, a page approval or a reusable voice preference. Keep proposed lessons separate from confirmed rules. A register decision with its own evidence is distinct from commit evidence.
 
-On legacy sites, check for a registered separate Brain. If missing, stop at a private migration assessment with [Build Brain](../build-brain/SKILL.md). Show what can be sourced, which notes and prerequisites are missing and what needs approval. Preserve the original site, register and cursor. Missing identity, history or approvals cannot be recorded as a successful update.
+On legacy sites, check for a registered separate Brain. If missing, begin with a private migration assessment using [Build Brain](../build-brain/SKILL.md). Show what can be sourced, which notes and prerequisites are missing and what needs approval. Preserve the original site, register and cursor. Stop at assessment unless separate private preparation is authorised. Missing identity, history or approvals cannot be recorded as a successful update.
 
 ## Before Starting
 
@@ -70,6 +70,8 @@ It snapshots the approved source text and the client's candidate diffs. It does 
 9. **Healthcare caveat.** Client-approved copy is a voice reference, not clinical substantiation or regulatory clearance. Flag risky language for the healthcare reviewer rather than turning it into a style rule. Do not teach guarantees, protected or unsupported titles, clinical testimonials or universal service availability merely because they appear in approved copy. Learning alone needs no fresh legal or medical audit; new patient-facing copy keeps its existing evidence and review gates.
 
 ## Step 5: Approval stop
+
+For delegated Planned Work use [private content decisions](../../references/private-content-decisions.md). The owning coordinator records an independent decision on each supported proposal. Apply and verify only within the private copy. Retain identity and evidence gaps. Do not advance the canonical cursor or publish. The operator approval and publication sequence below applies outside this delegated draft scope.
 
 Show the operator the proposed brain changes: each rule added, changed or superseded (ID, scope, status, before/after evidence with SHA, implication), each scoped fact and which note it changes, the presentation preferences, the Change Log entry, the new cursor SHA and the coverage and gaps. Ask: "This is the brain update. Approve it, or tell me what to change?" Write, commit and push nothing before an explicit yes. Apply requested changes and show again.
 
