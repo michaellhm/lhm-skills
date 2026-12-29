@@ -57,7 +57,13 @@ class TestPreview(unittest.TestCase):
 
     def test_learning_precedes_fixes_then_wait(self):
         self.facts.update(rounds=["v1"], awaiting_review=34, lhm_owed=1, unprocessed_client_commits=True)
+        self.facts["brain_tree"] = "tree"
+        self.ctx["feedback_revision"] = "register-v1"
         self.assertEqual(self.plan()["next"], "update-content-brain")
+        self.ctx["receipts"][self.plan()["review_key"]] = dict(
+            result="applied", brain_tree="tree", evidence="sources", skill_run="run",
+            approval="yes-ref", change_log="entry", independent_check="readback")
+        self.assertEqual(self.plan()["next"], "hold")
         self.facts.update(unprocessed_client_commits=False)
         self.assertEqual(self.plan()["next"], "content-rollout:revisions")
         self.facts.update(lhm_owed=0)
@@ -68,6 +74,63 @@ class TestPreview(unittest.TestCase):
         self.assertEqual(self.plan(phase="later-round")["next"], "hold")
         self.assertEqual(self.plan(phase="later-round", round_approved=True)["next"],
                          "content-rollout:later-round")
+
+    def test_feedback_without_client_commits_and_replay(self):
+        self.facts.update(brain_tree="tree", rounds=["r1"], lhm_owed=1)
+        self.assertEqual(self.plan(phase="revisions")["next"], "hold")
+        self.ctx.update(phase="revisions", feedback_revision="email-1")
+        p = self.plan()
+        self.assertEqual(p["next"], "update-content-brain")
+        self.assertEqual(self.plan(candidate_head="rev")["next"], "update-content-brain")
+        done = dict(result="unchanged", brain_tree="tree", evidence="sources",
+                    skill_run="run", independent_check="verified", reason="only page fixes")
+        for bad in ("pending", None, {}, dict(done, result="applied"), dict(done, result="proposed"),
+                    dict(done, independent_check=""), dict(done, reason=""), dict(done, brain_tree="old")):
+            self.assertEqual(self.plan(receipts={p["review_key"]: bad})["next"], "hold")
+        self.ctx["receipts"][p["review_key"]] = done
+        r = self.plan()
+        self.assertEqual(r["next"], "content-rollout:revisions")
+        self.ctx["receipts"][r["key"]] = "in progress"
+        self.assertEqual(self.plan()["next"], "hold")
+        for change in (dict(task="other"), dict(feedback_revision="email-2"), dict(round="two")):
+            self.assertEqual(self.plan(**change)["next"], "update-content-brain")
+        self.facts["unprocessed_client_commits"] = None
+        self.assertEqual(self.plan()["next"], "hold")
+
+    def test_existing_legacy_site_does_not_start_over(self):
+        self.facts.update(existing_site=True, brain_scaffolded=False, brain_built=False)
+        result = self.plan()
+        self.assertEqual(result["next"], "hold")
+        self.assertIn("migration", result["reason"])
+
+    def test_legacy_snapshot_with_real_git_and_no_register(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp).resolve()
+            subprocess.run(["git", "init", "-q", tmp], check=True)
+            (repo / "package.json").write_text('{"dependencies":{"astro":"5"}}')
+            subprocess.run(["git", "-C", tmp, "add", "package.json"], check=True)
+            subprocess.run(["git", "-C", tmp, "-c", "user.name=Test", "-c", "user.email=test@example.org",
+                            "commit", "-qm", "legacy fixture"], check=True)
+            data = json.loads(subprocess.check_output([sys.executable, "-IB", str(SCRIPT), tmp]))
+            self.assertFalse(data["dispatch"])
+            self.assertEqual(data["next"], "hold")
+            self.assertIn("migration", data["reason"])
+            self.assertFalse((repo / "brain").exists())
+
+    def test_feedback_before_first_batch_and_stale_source(self):
+        self.ctx.update(feedback_revision="review-1")
+        self.facts.update(brain_tree="tree")
+        p = self.plan()
+        self.assertEqual(p["next"], "update-content-brain")
+        evidence = dict(skill_run="run", independent_check="report", brain_tree="tree",
+                        result="applied", evidence="record", change_log="log")
+        self.ctx["receipts"][p["review_key"]] = evidence
+        self.assertEqual(self.plan()["next"], "hold")
+        evidence.update(approval="approval reference")
+        self.assertEqual(self.plan()["next"], "content-rollout:first-batch")
+        other = preview.plan("rev2", False, self.facts, 0, dict(self.ctx, head="rev2"))
+        self.assertEqual(other["next"], "update-content-brain")
+        self.assertNotEqual(other["review_key"], p["review_key"])
 
     def test_conversion_and_replay(self):
         self.facts.update(site_built=False)

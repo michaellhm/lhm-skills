@@ -12,6 +12,8 @@ Detect the stage, report it, then hand to the right skill. The orchestration liv
 
 For website onboarding/interview preparation, route directly to `build-brain` interview mode before stage detection; a repo or prototype is not required for preparation.
 
+For an existing website, check the task, review register and correspondence for feedback before routing to writing or candidate QA. Follow [the feedback review](../astro-orchestrator/SKILL.md#feedback-before-content) in addition to stage detection. A Git-only stage cannot clear a review. If an existing site lacks the standard Brain, reconcile its layout and any registered separate Brain, then propose a migration before setup. Never scaffold over the site.
+
 ## Steps
 
 1. **Resolve the client and the repo.** Confirm the client name and the client repo path. Read the internal project file (`20 Clients/<client>/project-management/` and `Current Projects.md` in LHM Knowledge) and `brain/Project.md`.

@@ -1,6 +1,6 @@
 ---
 name: astro-orchestrator
-description: "Preview one Ted and Claude Remote handover for Astro. Use when the user says 'Astro orchestrator', 'preview Ted for Astro', 'prepare Aiya’s website queue' or 'rehearse a website handoff'. Read-only planning only."
+description: "Preview one Ted and Claude Remote handover for Astro. Use when the user says 'Astro orchestrator', 'preview Ted for Astro', 'prepare Aiya’s website queue' or 'rehearse a website handoff', 'Persistent Work website feedback' or 'review the next content round'. Read-only planning only."
 ---
 
 # Astro orchestrator preview
@@ -45,6 +45,17 @@ Use session_state `none` without a session only after confirming there is none. 
 - **First content batch** · The build owner chooses services, conditions or a mix. Rank approved sitemap routes by depth of discussion in the strategy and service interviews. Prioritise core services and conditions. Cite the source for each choice. Count existing pages toward 10–15 total. Flag shortfalls without padding the list. The owner can accept or change the proposed list. Follow [content rollout](../content-rollout/SKILL.md) approval and specialist requirements in any later execution.
 - **Client feedback** · Suggest [Brain learning](../update-content-brain/SKILL.md) from verified client commits first. Distinguish reusable preferences from single-page corrections. Email feedback can create a revision question but cannot establish commit authorship. Recheck after learning. Route work owed by LHM to revisions for affected pages. Wait when only the client owes feedback. For phase `later-round`, require explicit round_approved evidence before proposing a new batch.
 - **Quality** · For an existing candidate, pass candidate_head matching the exact revision and phase (`conversion`, `first-batch`, `revisions` or `later-round`). Propose independent [website delivery QA](../website-delivery-qa/SKILL.md) on that scope. Record its exact verdict under the action key. A pass goes to Aiya for review. For correction_required, blocked or waiting_approval, identify the gap and owner. Never repair inside QA.
+
+## Feedback before content
+
+Run the preview again on feedback, revisions, later rounds and candidate checks. Include feedback from the register and correspondence even when the client made no Git commits. For an existing site missing a Brain, check for a separate registered source and propose a migration with [Build Brain](../build-brain/SKILL.md). Do not initialise over an existing site. Preserve the reviewed pages and original drafts as evidence.
+
+The coordinator supplies `feedback_revision`, a stable reference to the checked source set (bounded Git range, register version and latest relevant correspondence). Include it for feedback before the first round too. Revisions and later rounds require it. Do not use a constant placeholder. A change of evidence invalidates the old result. If the detector cannot attribute commits or locate prerequisites, report the precise gap. Never infer a new round from a feedback message.
+
+1. At `next=update-content-brain` the authorised owner invokes the [actual skill](../update-content-brain/SKILL.md) separately and records the attempt under `review_key` before proceeding. Inspect sourced proposals, scope, unresolved questions and exclusions. A proposed change or unanswered request holds the work.
+2. For applied changes, obtain explicit approval first. Verify the resulting rules, scoped notes, log, cursor, validation and remote revision. Rerun the preview on that clean revision. Bind the checked outcome to its current `review_key` only after comparing the old and new source sets. Reconcile a prior run before attempting anything again. For a candidate commit, recheck the Brain tree and intervening feedback before carrying forward an unchanged result.
+3. In `receipts[review_key]` supply an object with `skill_run`, `evidence`, `independent_check` (private references to the actual execution, sources and readback), and `brain_tree` from the snapshot. For `result=applied`, include the explicit `approval` and `change_log` references. For `result=unchanged`, include the verified `reason` no learning applies. Unknown attribution, unresolved proposals and missing evidence cannot be called unchanged. The planner checks structure and revision only. The coordinator must independently verify each reference.
+4. Reconcile older action receipts before adopting this contract. Resume a confirmed step once. A new recommendation does not execute it. Report the skill, inputs, output version, evidence, unresolved checks and next owner for each step. A browser pass alone cannot certify a content round.
 
 ## Return to the team privately
 

@@ -34,6 +34,8 @@ The order is repo-setup, then sitemap, then prototype, then the build. The repo 
 
 Confirm the stage with the user, then run its skill.
 
+For feedback and follow-up content, apply the [feedback review](../skills/astro-orchestrator/SKILL.md#feedback-before-content) before selecting a writing step. Verify a current Brain outcome and the actual specialist evidence independently. A detected stage is only one input.
+
 | Stage | What runs |
 |---|---|
 | sitemap | `astro-sitemap` |

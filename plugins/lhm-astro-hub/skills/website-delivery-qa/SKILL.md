@@ -13,6 +13,10 @@ Independently verify the named Lead (`astro-lead`) and the required entry skill 
 
 Return exactly one verdict: `pass`, `correction_required`, `waiting_approval`, or `blocked`, with evidence. Missing entry-skill evidence is `correction_required`; unavailable destination or permission is `blocked`; prepared but unapproved publishing is `waiting_approval`. A production deploy without explicit approval is `correction_required`.
 
+## Content revisions
+
+For a content round verify the actual [content-rollout](../content-rollout/SKILL.md) run, [feedback review](../astro-orchestrator/SKILL.md#feedback-before-content), Brain revision and applicable rules, authorised pages and templates, `copywriting` work and `content-quality-auditor` results. Cross-check the actual diff against the feedback and previously reviewed pages. Distinguish human decisions from generated work. Missing execution evidence requires correction. Keep a pending Brain decision at waiting_approval. Check the same candidate in desktop and mobile browsers, inspect screenshots, navigation, FAQ interactions, metadata, images, layout and safe CTA destinations. Identify the build and untested areas. Repeat affected checks after corrections. Separate private renders, staging and published results. No form submission or external action.
+
 ## Completed-site handback
 
 For a finished website, apply [Website completion QA](../../references/website-completion-qa.md). Verify the combined `site-launch-qa` report includes source-linked approved client requests, browser evidence, Jaimee’s actual real-device results, performance, full-page SEO coverage, sitemap/robots validation and any repair/live/GSC submission state, and GTM/GA4/event/GSC evidence, required production rechecks and fix/retest disposition. Use the declared scope for an intermediate prototype/build handback; do not require live-site evidence for that stage or label an intermediate pass as project completion.
