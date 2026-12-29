@@ -140,6 +140,9 @@ PERSONAL = re.compile(
     r'^\s*[-*>][-*>\s]*[“"].{15,}|\b(?:patient|testimonial|review) (?:quote|excerpt|verbatim)\b', re.I)
 
 
+RESIDUAL_ID = re.compile(r'\b[A-Za-z]*[0-9a-f]{14,}\b|[0-9]{9,}', re.I)
+
+
 def scoped(text, mode):
     """Omit entire restricted lines and sections. Mark each omission in place."""
     out, omitted, depth, run, masked = [], 0, None, 0, 0
@@ -158,11 +161,15 @@ def scoped(text, mode):
             out.append(f'[Withheld {run} lines]\n')
             run = 0
         line, count = REFERENCE.subn('[reference withheld]', line)
+        if RESIDUAL_ID.search(line):
+            out.append('[Mail reference line withheld for diagnostic privacy]\n')
+            omitted += 1
+            continue
         masked += count
         out.append(line)
     if run:
         out.append(f'[Withheld {run} lines]\n')
-    require(any(l.strip() and not l.startswith('[Withheld ') for l in out), 'No safe excerpt')
+    require(any(l.strip() and not l.startswith(('[Withheld ', '[Mail reference line withheld')) for l in out), 'No safe excerpt')
     return ''.join(out), omitted, masked
 
 

@@ -96,6 +96,14 @@ class Packet(unittest.TestCase):
         text='Under Review https://example.com/0443456789123\nMobile 0400 123 456\n'
         self.assertEqual(ctx.scoped(text,'web'),('Under Review [reference withheld]\n[Withheld 1 lines]\n',1,1))
 
+    def test_residual_mail_references(self):
+        text = 'Under Review\nSent draft r12345678901234567890\nMessage xyz1234abcdefabcd\n'
+        clean,n,_=ctx.scoped(text,'web')
+        self.assertEqual(n,2)
+        self.assertIn('Under Review',clean)
+        self.assertNotIn('1234',clean)
+        self.assertRaises(ValueError,ctx.scoped,'draft r12345678901234567890','web')
+
     def test_mixed_playbook(self):
         text = ('## Brand voice\nUse plain language\nPersonal goal and clinical hours\n'
                 'GTM-ABCDE12\n## KEY TESTIMONIALS AND STORY THEMES\n### Feedback\n'
