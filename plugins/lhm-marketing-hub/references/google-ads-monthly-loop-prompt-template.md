@@ -5,6 +5,9 @@ description: Parameterized prompt registered via the scheduled-tasks MCP by skil
 
 # Template
 
+For scheduled reviews follow [monthly priorities](../skills/google-ads-monthly-review/references/monthly-priorities.md). The existing rotation runs each client monthly. End at verified report and task delivery. All execution sections require a separate implementation request.
+
+
 Copy the block below, substitute every `{{PLACEHOLDER}}`, and pass the result as the `prompt` argument to `create_scheduled_task`.
 
 Placeholders:
@@ -32,14 +35,14 @@ Pull AdPulse zone inputs directly (budget id `{{ADPULSE_BUDGET_ID}}`) per `refer
 
 Use the matched zone's Execution Checklist (from `skills/google-ads-monthly-review/SKILL.md`) to ground what this cycle's priorities actually are.
 
-## Step 2 — Resolve the top five
-After the mandatory and evidence-triggered specialists return, select no more than five resolved actions. State the exact change, retention decision or bounded investigation, why, expected outcome, producing/owning skill and whether a live mutation requires approval. Do not return “run a skill”, “confirm whether”, “review” or “clean up” when a specialist can resolve the recommendation now.
+## Step 2 — Prioritise all supported work
+After the mandatory and evidence-triggered specialists return, rank all supported recommendations. State the exact change, retention decision or bounded investigation, why, expected outcome, producing/owning skill and whether a live mutation requires approval. Do not return “run a skill”, “confirm whether”, “review” or “clean up” when a specialist can resolve the recommendation now.
 
 ## Step 3 — Optional second opinion
 Do not make an external panel a dependency of the scheduled review. Only obtain a second opinion when Michael has requested it or the evidence produces a genuinely borderline strategic call. Disclose the model and result; an unavailable connector must not block the handoff.
 
 ## Step 4 — Hermes decision brief
-Preserve Hermes' concise presentation: four-line state summary, short campaign breakdown, headline findings, separate performance-zone and measurement-confidence lines, and the numbered top five. Include the structured YAML handback from the operating model so the flow can resume in a later conversation.
+Preserve Hermes' concise presentation: four-line state summary, short campaign breakdown, headline findings, separate performance-zone and measurement-confidence lines, and up to five executive priorities and the full action register. Include the structured YAML handback from the operating model so the flow can resume in a later conversation.
 
 ## Step 5 — Output
 Never make changes in Google Ads directly. Finish with:
@@ -52,7 +55,7 @@ Never make changes in Google Ads directly. Finish with:
    - Project id `{{BASICOPS_PROJECT_ID}}`, section id `{{BASICOPS_SECTION_ID}}`
    - Task title: "{{CLIENT_NAME}} - Month Flow"
    - Task **description**: use the exact semicolon-delimited `LHM metadata:` line required by `lhm-project-hub:basicops-task-manager`. For this handoff set `handoff_trigger=waiting; next_handoff=Michael via Hermes; handoff_channel=basicops; orchestration_owner=hermes; workflow_state=waiting-on-michael-via-hermes; approval_status=pending-michael`, then add only useful report/workflow URLs. Do not create a second metadata format.
-   - Post key metrics, the campaign breakdown with bid-strategy verdicts, performance zone, measurement confidence, resolved top five, matched-zone optional checklist, the combined review URL, applicable implementation-file URLs and the exact approval question as a discussion message. State that Michael should respond through Hermes and that Hermes will resume from the structured state.
+   - Post key metrics, the campaign breakdown with bid-strategy verdicts, performance zone, measurement confidence, full ranked plan, matched-zone checklist, the combined review URL, applicable implementation-file URLs and the exact approval question as a discussion message. State that Michael should respond through Hermes and that Hermes will resume from the structured state.
    - Do **not** create execution subtasks before approval. After approval, Hermes may create/link only the approved execution subtasks and must follow the BasicOps task-creation rules.
 
 3. **Optional email** — only when this loop was explicitly configured to send one. Keep it to the performance zone, measurement confidence, key findings, and links. Say that proposals await Michael's direction through Hermes; do not claim a decision has been made.

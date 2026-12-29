@@ -25,3 +25,38 @@ class ReportValidation(unittest.TestCase):
         for card in [dict(self.card, highlights=['Bookings rose.']*5),dict(self.card,light='purple')]:
             with self.assertRaises(ValueError): v.validate_report(self.report(card))
 if __name__ == '__main__': unittest.main()
+
+class MonthlyPlan(unittest.TestCase):
+    def pack(self, n=8):
+        card = ReportValidation()
+        card.setUp()
+        plan = ['- GA-%02d | High | test action' % i for i in range(1,n+1)]
+        def rows(items):
+            return '\n'.join(items) or 'None justified given recent changes'
+        return card.report() + '\n' + '\n'.join([
+            '## Review coverage', 'Complete. AdPulse on pace.',
+            '## AdPulse recommendations', 'Optimize 0 / Insights 0 verified',
+            '## Zone checklist', 'Green, working as planned.',
+            '## Optimisation history', 'Copy landing sitelinks callouts snippets competitors structure unknown',
+            '## Keyword expansion', 'Search Console and Keywords Everywhere checked.',
+            '## Top opportunities', rows(plan[:5]), '## Full action plan', rows(plan),
+            '## Next review', 'Check the new landing page next month.'])
+
+    def test_zero_short_and_long_plans(self):
+        for n in (0,1,5,6,15):
+            self.assertEqual(v.validate_monthly(self.pack(n))['action_count'], n)
+
+    def test_preserve_partial_findings(self):
+        report = self.pack().replace('Optimize 0', 'Optimize unavailable')
+        with self.assertRaises(ValueError):
+            v.validate_monthly(report)
+        self.assertEqual(v.validate_monthly(report.replace('Complete.', 'Partial.'))['coverage'], 'partial')
+
+    def test_detect_mismatch_missing_duplicate_and_unranked(self):
+        for report in (self.pack().replace('GA-01','GA-09',1),
+                       self.pack().replace('GA-07','GA-06'),
+                       self.pack().replace('GA-08 | High','GA-08 | Critical'),
+                       self.pack().replace('## Next review','## To do'),
+                       self.pack().replace('snippets','')):
+            with self.assertRaises(ValueError):
+                v.validate_monthly(report)

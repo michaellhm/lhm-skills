@@ -18,10 +18,9 @@ commitments and campaign-level exceptions determine the final actions.
    campaign exception; never relabel the whole account to justify the action.
 4. Reconcile prior commitments before creating new actions. Continue a partial or unverified
    commitment under its existing history rather than presenting it as a fresh discovery.
-5. Select no more than five actions. Every action must cite account-specific evidence, expected
+5. Keep all justified actions, ranked by impact. Show up to five in the executive summary. Every action must cite account-specific evidence, expected
    outcome, owning skill, dependencies, authority class and verification method.
-6. Do not select a checklist item merely because it appears in the matched zone. Omit unsupported,
-   irrelevant or lower-value candidates.
+6. Do not select a checklist item merely because it appears in the matched zone. Record each finding and explain exclusions, deferrals and unavailable evidence.
 
 ## Candidate-to-skill routes
 

@@ -1,5 +1,7 @@
 """Bounded client-only historical context for the scheduled Ads reader (no network)."""
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+from calendar import monthrange
 import fcntl
 import json
 import time
@@ -8,73 +10,99 @@ from pathlib import Path
 import re
 
 
+def next_due(last, activity):
+    """Calculate review eligibility only. No scheduler or change authority."""
+    if activity in ('copy', 'landing_page'):
+        return last + timedelta(days=90)
+    months = {'sitelinks': 6, 'callouts': 6, 'snippets': 6, 'competitors': 3, 'structure': 3}[activity]
+    year, month = divmod(last.year * 12 + last.month - 1 + months, 12)
+    return last.replace(year=year, month=month+1, day=min(last.day, monthrange(year, month+1)[1]))
+
+
 def recent_change_evidence(vault, client, now=None, max_files=10, max_bytes=60000):
     root = Path(vault).resolve()
     prefix = Path(client['evidence_prefix'])
-    if prefix.is_absolute() or '..' in prefix.parts or len(prefix.parts) < 2:
+    if prefix.is_absolute() or '..' in prefix.parts or len(prefix.parts) != 2 or prefix.parts[0] != '20 Clients':
         raise ValueError('invalid client history scope')
-    home = root / prefix
-    if home.is_symlink() or not home.resolve().is_relative_to(root):
-        raise ValueError('client history escapes vault')
+    home = confined(root, prefix, prefix)
     now = now or datetime.now(timezone.utc)
-    cutoff = now - timedelta(days=100)
-    existing = set(client.get('evidence_files', []))
-    candidates, skipped = [], []
+    month = now.astimezone(ZoneInfo('Australia/Melbourne')).strftime('%Y-%m')
+    reviews, receipts, skipped = {}, [], []
     for folder in ('project-management', 'Task Close-outs'):
         base = home / folder
         if not base.is_dir() or base.is_symlink():
             continue
         for path in base.rglob('*.md'):
             relative = path.relative_to(root).as_posix()
-            if relative in existing:
+            if relative in client.get('evidence_files', []):
                 continue
-            # Reject linked files and linked parent directories, including cross-client links.
-            if any(p.is_symlink() for p in (path, *path.parents) if p != root):
-                skipped.append({'path': relative, 'reason': 'linked_path'})
+            # Select by exact monthly report period rather than sync mtime.
+            match = re.fullmatch(r'(?:google[-_ ]ads[-_ ])?monthly[-_ ]review[-_ ](20\d\d-(?:0[1-9]|1[0-2]))(?:-\d\d)?', path.stem, re.I)
+            if not match and folder != 'Task Close-outs' and not re.search(
+                    r'(?:google.?ads|adpulse).*(?:applied|change|implementation|close.?out)', path.stem, re.I):
                 continue
-            if not path.resolve().is_relative_to(home.resolve()):
+            if match and match[1] >= month:
                 continue
-            # Only Ads-related filenames/directories; close-outs must mention Ads in their text.
             try:
-                if path.stat().st_size > 120000:
-                    skipped.append({'path': relative, 'reason': 'history_limit'})
-                    continue
+                confined(root, relative, prefix)
+                if not path.is_file() or path.stat().st_size > 120000:
+                    raise ValueError
                 data = path.read_bytes()
                 text = data.decode('utf-8')
-            except (OSError, UnicodeError):
-                skipped.append({'path': relative, 'reason': 'unreadable'})
+                stamp = datetime.fromtimestamp(path.stat().st_mtime, timezone.utc)
+            except (OSError, ValueError):
+                skipped.append({'path': relative, 'reason': 'unsafe_large_or_unreadable'})
                 continue
-            if not re.search(r'google.?ads|adpulse|implementation.log|monthly.review', str(path.relative_to(home)) + '\n' + text[:3000], re.I):
+            if not re.search(r'google.?ads|adpulse', path.stem + '\n' + text[:3000], re.I):
                 continue
-            dates = re.findall(r'20\d{2}-\d{2}(?:-\d{2})?', path.name)
-            try:
-                stamp = datetime.fromisoformat(dates[-1] + ('-01' if len(dates[-1]) == 7 else '')).replace(tzinfo=timezone.utc) if dates else datetime.fromtimestamp(path.stat().st_mtime, timezone.utc)
-            except (ValueError, OSError):
-                skipped.append({'path': relative, 'reason': 'invalid_date'})
-                continue
-            if cutoff <= stamp <= now:
-                if len(data) > 20000:
-                    # Preserve the baseline and applied-change sections of long review packs.
-                    chunks = re.split(r'(?m)(?=^#{1,6} )', text)
-                    relevant = [c for c in chunks[1:] if re.search(
-                        r'change|implementation|applied|commitment|outcome|test|decision|action',
-                        c.split('\n', 1)[0], re.I)]
-                    excerpt = chunks[0][:5000] + '\n' + '\n'.join(relevant)
-                    text = '[Bounded excerpt; full-source SHA-256 supplied. Omitted sections are not evidence of no work.]\n' + excerpt.encode('utf-8')[:19000].decode('utf-8', errors='ignore')
-                    skipped.append({'path': relative, 'reason': 'excerpted_long_record'})
-                candidates.append((folder == 'Task Close-outs', stamp, relative, data, text))
+            row = (stamp, relative, data, text)
+            if match:
+                # A canonical report takes precedence over copies of the same period.
+                period = match[1]
+                weight = (path.stem == 'google-ads-monthly-review-' + period, stamp, relative)
+                if period not in reviews or weight > reviews[period][0]:
+                    reviews[period] = weight, row
+            elif now - timedelta(days=200) <= stamp <= now:
+                receipts.append(row)
+
+    periods = sorted(reviews, reverse=True)[:3]
     evidence, used = [], 0
-    for _, _, relative, data, text in sorted(candidates, key=lambda x: (x[0], x[1], x[2]), reverse=True):
-        content_bytes = len(text.encode('utf-8'))
-        if used + content_bytes > max_bytes or len(evidence) >= max_files:
+    rows = [reviews[m][1] for m in periods] + sorted(receipts, reverse=True)
+    for i, (_, relative, data, text) in enumerate(rows):
+        # Reserve space for each prior review and recent Ads implementation receipts.
+        limit = min(14000 if i < len(periods) else 6000, max_bytes-used)
+        if len(evidence) >= max_files or limit < 500:
             skipped.append({'path': relative, 'reason': 'history_limit'})
             continue
+        if len(data) > limit:
+            chunks = re.split(r'(?m)(?=^#{1,6} )', text)
+            relevant = [c for c in chunks if re.search(
+                r'optimisation history|change|implementation|applied|commitment|outcome|test|decision|action|next review',
+                c.split('\n', 1)[0], re.I)]
+            # Retain the most recent outcomes and review dates even if a single section fills the budget.
+            tail = min(2000, limit // 4)
+            selected = (text[:350] + '\n' + '\n'.join(relevant)).encode()[:limit-110-tail]
+            excerpt = selected.decode(errors='ignore') + '\n' + data[-tail:].decode(errors='ignore')
+            text = '[Bounded excerpt. Check omitted history before inferring no work.]\n' + excerpt.encode()[:limit-100].decode(errors='ignore')
+            skipped.append({'path': relative, 'reason': 'excerpted_long_record'})
         evidence.append({'path': relative, 'sha256': hashlib.sha256(data).hexdigest(), 'content': text})
-        used += content_bytes
-    coverage = {'lookback_days': 100, 'included': [e['path'] for e in evidence], 'skipped': skipped,
-                'limitation': 'Bounded registered-client Ads history; absence is not proof no changes occurred.'}
-    evidence.append({'path': 'host:ads-history-coverage', 'sha256': hashlib.sha256(json.dumps(coverage, sort_keys=True).encode()).hexdigest(),
-                     'content': __import__('json').dumps(coverage, ensure_ascii=False)})
+        used += len(text.encode())
+    today = now.astimezone(ZoneInfo('Australia/Melbourne')).date()
+    # Supply exact calendar thresholds (including leap months) as date guidance.
+    thresholds = {}
+    for activity in ('copy','landing_page','competitors','structure','sitelinks','callouts','snippets'):
+        cursor = today
+        while next_due(cursor, activity) > today:
+            cursor -= timedelta(days=1)
+        thresholds[activity] = cursor.isoformat()
+    coverage = {'review_date_melbourne': today.isoformat(),
+                'review_if_last_verified_on_or_before': thresholds,
+                'prior_review_months': periods, 'missing_review_count': 3-len(periods),
+                'receipt_lookback_days': 200, 'included': [e['path'] for e in evidence],
+                'skipped': skipped[:25], 'skipped_count': len(skipped),
+                'limitation': 'Missing or excerpted evidence cannot establish when work last occurred.'}
+    body = json.dumps(coverage, sort_keys=True)
+    evidence.append({'path': 'host:ads-history-coverage', 'sha256': hashlib.sha256(body.encode()).hexdigest(), 'content': body})
     return evidence
 
 
@@ -121,18 +149,24 @@ def load_refreshed_evidence(client, vault=REFRESHED_VAULT, status_path=REFRESH_S
         if (status.get('status') != 'ready' or status.get('source') != 'lhm-knowledge:'
                 or Path(status.get('cache', '')).resolve() != root or not 0 <= observed - refreshed <= 900):
             raise ValueError('Shared Obsidian cache unavailable or stale; no fallback to the legacy vault')
-        paths = list(dict.fromkeys([*client['evidence_files'], (prefix / 'Goals.md').as_posix()]))
-        # Match TED's overview/profile/goals/current-projects context where available.
+        # Validate all registered paths even when they are outside this review's scope.
+        for rel in client['evidence_files']:
+            confined(root, rel, prefix)
         overview = prefix / (prefix.name + '.md')
-        if confined(root, overview, prefix).is_file() and overview.as_posix() not in paths:
-            paths.append(overview.as_posix())
+        paths = [overview.as_posix(), (prefix / 'client_profile.md').as_posix(),
+                 (prefix / 'Goals.md').as_posix()]
+        services = [rel for rel in client['evidence_files']
+                    if Path(rel).name in ('Google Ads.md', 'Google Ads and Landing Pages.md')]
+        if len(services) != 1:
+            raise ValueError('Exactly one registered Google Ads service record required')
+        paths.extend(services)
         evidence, missing, excerpted = [], [], []
         for relative in paths:
             path = confined(root, relative, prefix)
             if path.suffix != '.md' or not path.is_file():
-                if str(relative) not in client['evidence_files'] and path.name == 'Goals.md':
+                if str(relative) not in client['evidence_files'] and path.name in ('Goals.md', overview.name, 'client_profile.md'):
                     missing.append(str(relative))
-                    continue  # Some internal accounts have no separate goals record; disclose, never invent.
+                    continue  # Some internal accounts have no separate profile or goals record; disclose, never invent.
                 raise ValueError('Required shared Obsidian record missing: ' + str(relative))
             if path.stat().st_size > 512000:
                 raise ValueError('Required shared Obsidian record exceeds bounded source limit: ' + str(relative))
@@ -141,13 +175,13 @@ def load_refreshed_evidence(client, vault=REFRESHED_VAULT, status_path=REFRESH_S
                              'content': data.decode('utf-8')})
 
         # Keep the same per-record and overall limits. Reserve small records first.
-        # Trim general project context ahead of Ads facts and goals.
+        # Trim overview context ahead of Ads facts and goals.
         sizes = [len(row['content'].encode()) for row in evidence]
         limits = [min(size, 32000) for size in sizes]
         excess = sum(limits) - 120000
         def priority(i):
             name = Path(evidence[i]['path']).name
-            return (name in ('Google Ads.md', 'Goals.md'), name != 'Current Projects.md', -limits[i])
+            return (name in ('Google Ads.md', 'Google Ads and Landing Pages.md', 'Goals.md'), name != overview.name, -limits[i])
         for i in sorted(range(len(limits)), key=priority):
             if excess <= 0:
                 break
@@ -172,9 +206,9 @@ def load_refreshed_evidence(client, vault=REFRESHED_VAULT, status_path=REFRESH_S
         receipt = {'source': 'lhm-knowledge:', 'knowledge_root': str(root),
                    'refreshed_at': refreshed, 'max_age_seconds': 900,
                    'canonical_files': [p for p in paths if p not in missing],
-                   'missing_context': missing, 'excerpted': excerpted, 'history': 'Recent Ads records; latest task close-outs first',
+                   'missing_context': missing, 'excerpted': excerpted, 'history': 'Three previous Ads review periods plus relevant change receipts',
                    'limitations': 'Bounded snapshot. Missing history is not proof no changes occurred. '
-                                  'Task snapshots do not update automatically after launch. Missing goals must be '
+                                  'Task snapshots do not update automatically after launch. Missing records must be '
                                   'reported as an evidence gap, not assumed from outdated records.'}
         body = json.dumps(receipt, sort_keys=True)
         evidence.append({'path': 'host:obsidian-source-coverage',

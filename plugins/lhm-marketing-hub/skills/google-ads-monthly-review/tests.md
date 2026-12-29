@@ -72,7 +72,7 @@ Given Ads requires an Astro landing-page tracking change, the Google Ads Lead re
 ## 15. Zone candidates map to skills, not automatic checklist work
 
 Given a mechanically Yellow account with profitable PMax under pacing but a failing Search campaign,
-retain Yellow as the account zone, label the Search campaign exception, and select up to five actions
+retain Yellow as the account zone, label the Search campaign exception, and select all justified actions
 from the zone library only where live evidence supports them. It is valid to select Orange repair
 candidates for the failing campaign. Every selected action must name its owning skill, dependencies,
 authority class and verification method. Do not select five Yellow scaling tasks merely to fill the
@@ -114,7 +114,7 @@ the exact campaign-goal exclusion rather than the impossible account-level mutat
 
 ## 21. Active Search keyword diagnostic
 
-Given any active Search campaign, run `keyword-optimizer` before finalising the five, even when the
+Given any active Search campaign, run `keyword-optimizer` before ranking actions, even when the
 first pass does not reveal obvious waste. Return exact pause/retain/add decisions, an explicit keep
 finding or a bounded evidence blocker. Produce the Editor CSV and negative TXT only when evidence
 supports changes; do not invent work to force those files.
@@ -124,8 +124,8 @@ supports changes; do not invent work to force those files.
 A completed monthly review must save and verify one `google-ads-monthly-review-YYYY-MM.md` containing
 the executive review, conversion, bid/budget, keyword and PMax findings, other triggered evidence,
 the implementation checklist and a separate consequential-approval section. The BasicOps discussion
-must repeat key metrics, the campaign table with bid verdicts, resolved top five and the matched-zone
-optional checklist, then link the combined review and applicable implementation files.
+must repeat key metrics, the campaign table with bid verdicts, all ranked actions and the matched-zone
+checklist, then link the combined review and applicable implementation files.
 
 ## 23. Review-only execution ceiling
 

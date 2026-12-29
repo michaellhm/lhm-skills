@@ -68,13 +68,13 @@ class ContextTests(unittest.TestCase):
         self.assertEqual(receipt['missing_context'], ['20 Clients/Example/Goals.md'])
         self.assertNotIn('20 Clients/Example/Goals.md', receipt['canonical_files'])
     def test_explicitly_registered_missing_record_stops(self):
-        (self.home / 'Current Projects.md').unlink()
-        with self.assertRaisesRegex(ValueError, 'Current Projects.md'): self.pack()
+        (self.home / 'client_profile.md').unlink()
+        with self.assertRaisesRegex(ValueError, 'client_profile.md'): self.pack()
     def test_large_canonical_record_matches_ted_bounded_snapshot(self):
-        p = self.home / 'Current Projects.md'
+        p = self.home / 'client_profile.md'
         p.write_text('# Context\n' + 'x' * 50000 + '\n## Latest decision\nNew budget verified')
         pack = self.pack()
-        row = next(r for r in pack if r['path'].endswith('/Current Projects.md'))
+        row = next(r for r in pack if r['path'].endswith('/client_profile.md'))
         self.assertIn('New budget verified', row['content'])
         self.assertIn('Bounded extract', row['content'])
         self.assertLess(len(row['content'].encode()), 32000)
@@ -89,14 +89,14 @@ class ContextTests(unittest.TestCase):
         p = self.home / 'Task Close-outs/closeout.md'; p.parent.mkdir()
         p.write_text('# Google Ads changes'); os.utime(p, (self.now - 100, self.now - 100))
         for i in range(12):
-            r = self.home / ('project-management/monthly-review-' + str(i) + '.md')
-            r.write_text('# Google Ads report'); os.utime(r, (self.now - 50, self.now - 50))
+            r = self.home / ('Task Close-outs/ads-' + str(i) + '.md')
+            r.write_text('# Google Ads report'); os.utime(r, (self.now - 500, self.now - 500))
         pack = self.pack()
         self.assertIn(str(p.relative_to(self.vault)), [r['path'] for r in pack])
         coverage = json.loads(next(r['content'] for r in pack if r['path'] == 'host:ads-history-coverage'))
         self.assertTrue(coverage['skipped'])
     def test_long_history_preserves_implementation_and_discloses_excerpt(self):
-        p = self.home / 'project-management/monthly-review.md'
+        p = self.home / 'project-management/google-ads-monthly-review-2026-10.md'
         p.write_text('# Review\n' + 'x' * 21000 + '\n## Applied changes\nBudget implemented')
         os.utime(p, (self.now - 100, self.now - 100))
         row = next(r for r in self.pack() if r['path'] == str(p.relative_to(self.vault)))
@@ -107,7 +107,7 @@ class ContextTests(unittest.TestCase):
             path.write_text('Header' + 'é' * 20000 + 'Latest decision')
         pack = self.pack()
         rows = [r for r in pack if not r['path'].startswith('host:')]
-        self.assertEqual(len(rows), 5)
+        self.assertEqual(len(rows), 4)
         self.assertLessEqual(sum(len(r['content'].encode()) for r in rows), 120000)
         for row in rows:
             self.assertTrue(row['content'].startswith('Header'))
@@ -115,6 +115,38 @@ class ContextTests(unittest.TestCase):
             self.assertIn(row['path'], json.loads(pack[-1]['content'])['excerpted'])
             if row['path'].endswith(('Google Ads.md', 'Goals.md')):
                 self.assertGreater(len(row['content'].encode()), 30000)
+
+    def test_internal_account_without_registered_profile_or_goals(self):
+        self.client['evidence_files'] = ['20 Clients/Example/Example.md',
+                                         '20 Clients/Example/project-management/Google Ads.md']
+        for name in ('client_profile.md', 'Goals.md'):
+            (self.home/name).unlink()
+        receipt = json.loads(self.pack()[-1]['content'])
+        self.assertEqual(receipt['missing_context'], ['20 Clients/Example/client_profile.md',
+                                                      '20 Clients/Example/Goals.md'])
+        self.assertEqual(receipt['canonical_files'], self.client['evidence_files'])
+
+    def test_months_are_distinct_and_separate_from_general_projects(self):
+        for period in ['2026-05','2026-06','2026-08','2026-08-20','2026-11','2026-12','2027-01']:
+            f = self.home / ('project-management/google-ads-monthly-review-' + period + '.md')
+            f.write_text('Google Ads\n' + 'x' * 23000 + '\n## Actions\nHold copy')
+        (self.home/'project-management/meeting.md').write_text('Mention Google Ads on first line')
+        rows = self.pack()
+        paths = [row['path'] for row in rows]
+        self.assertFalse(any('meeting.md' in p or 'Current Projects.md' in p for p in paths))
+        history = next(json.loads(r['content']) for r in rows if r['path']=='host:ads-history-coverage')
+        self.assertEqual(history['prior_review_months'], ['2026-11','2026-08','2026-06'])
+        self.assertEqual(len(history['included']), 3)
+        self.assertTrue(all('Hold copy' in row['content'] for row in rows if 'monthly-review' in row['path']))
+
+    def test_review_intervals(self):
+        from datetime import date
+        for key in ('copy','landing_page'):
+            self.assertEqual(context.next_due(date(2026,12,1),key),date(2027,3,1))
+        for key in ('sitelinks','callouts','snippets'):
+            self.assertEqual(context.next_due(date(2027,8,31),key),date(2028,2,29))
+        for key in ('competitors','structure'):
+            self.assertEqual(context.next_due(date(2026,11,30),key),date(2027,2,28))
 
     def test_installer_changes_only_ads_branch(self):
         # Simulate the load inside the dispatcher function.

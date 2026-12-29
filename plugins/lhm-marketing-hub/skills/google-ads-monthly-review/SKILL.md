@@ -1,6 +1,6 @@
 ---
 name: google-ads-monthly-review
-description: "Analyse Google Ads performance, determine the AdPulse zone and measurement confidence, reconcile prior commitments, and return up to five evidence-backed actions with specialist skill routes. Use for monthly reviews, zone checks, account health checks, or the review stage of a Google Ads Lead session. The Google Ads Lead owns subsequent action selection and skill chaining."
+description: "Analyse Google Ads performance, determine the AdPulse zone and measurement confidence, reconcile prior commitments, and rank all justified recommendations for small accounts. Use this for monthly AdPulse reviews, optimisation timing and keyword expansion. Use for monthly reviews, zone checks, account health checks, or the review stage of a Google Ads Lead session. The Google Ads Lead owns subsequent action selection and skill chaining."
 license: MIT
 ---
 ## Client file routing
@@ -17,8 +17,14 @@ For a direct or scheduled run, follow the [AdPulse preflight](../google-ads-orch
 ## Purpose
 
 Analyse Google Ads account performance, determine the performance zone and measurement confidence,
-run the mandatory diagnostic specialists, and return no more than five resolved actions. The
+run the mandatory diagnostic specialists, and return the full ranked action plan. Only the executive summary shows up to five. The
 persistent `google-ads` Lead owns authority classification, sequencing and subsequent implementation.
+
+## Monthly operating rules
+
+Read [Monthly priorities](references/monthly-priorities.md) before analysis. This is the required frequency, coverage and output contract for monthly runs. Include the three previous Ads reviews and relevant implementation evidence. Keep unrelated project context out. Scheduled delivery ends at the verified BasicOps handoff.
+
+During every monthly run start with alerts, then review the budget, all paginated AdPulse Optimize and Insights items, and the zone checklist. Check all monthly performance signals in this one pass. Hold routine copy and landing-page optimisation until 90 days, sitelinks, callouts and structured snippets until six calendar months, competitors and campaign structure until three calendar months. Keep healthy work unchanged. Verify Search Console queries and use Keywords Everywhere within the established limits. Prioritise every justified opportunity. Include the short learning recap and keep the first five only in the executive summary. See the monthly priorities contract for details.
 
 ## When to Use
 
@@ -71,12 +77,12 @@ Judge `Good` or `Poor` against the canonical business target CPA/ROAS. Show curr
 | Budget Pacing | Performance | Zone |
 |--------------|-------------|------|
 | >110% | Poor (CPA >110% of target or ROAS <90% of target) | Red — CRITICAL |
-| 90-110% | Poor | Orange — High |
+| ≤110% | Poor | Orange — High |
 | <90% | Good (CPA ≤110% of target or ROAS ≥90% of target) | Yellow — Scaling |
 | >110% | Good | Blue — Low |
 | 90-110% | Good | Green — Maintain |
 
-**Gap: Under-pacing (<90%) + Poor performance has no defined cell.** Follow `references/adpulse-integration.md` and state the rationale. Keep this performance judgement separate from measurement confidence.
+Under pace with poor performance is Orange. Resolve the cause before scaling. Keep this performance judgement separate from measurement confidence.
 
 Assign measurement confidence independently:
 
@@ -92,7 +98,7 @@ See the **Zone Reference** section below for full zone decision trees and execut
 
 ### Step 5: Run the mandatory diagnostic specialists
 
-Before selecting the top five, dispatch these read-only or prepare-only skill slices and return each
+Before ranking recommendations, dispatch these read-only or prepare-only skill slices and return each
 result to the Lead:
 
 1. Run `bid-budget-optimizer` for every active campaign. Return the current bid strategy, observed
@@ -114,14 +120,14 @@ result to the Lead:
 These diagnostics do not authorise live mutations. They resolve preliminary observations into exact
 recommendations for the Lead.
 
-### Step 6: Generate the top five resolved actions
+### Step 6: Rank the full action plan
 
-Use the matched zone as a candidate library, not a mandatory checklist. Rank its highest-impact
+Cover every matched checklist item. A finding can support keeping an existing setting. Rank its highest-impact
 candidates first, then filter them through live evidence, client economics, prior commitments and
 campaign-level exceptions. A failing campaign may justify Orange/Red repair actions inside a Yellow
 account, but the account's mechanical zone must remain unchanged.
 
-Provide no more than five prioritised action items after the relevant diagnostic skill has run. A
+Provide every justified action in priority order after the relevant diagnostic skill has run. A
 final action must state the actual change, retention decision, or bounded investigation. Do not use
 “run [skill]”, “confirm whether”, “review”, or “clean up” as the action when the available specialist
 can resolve it now. Each recommendation must include:
@@ -153,7 +159,7 @@ If the destination is missing, dispatch is unavailable, either connector is unav
 
 ### Weekly highlights and Monday email
 
-For scheduled reviews, the report must contain exactly one literal `ads_digest` fenced JSON object with exactly these five keys: `light`, `status_reason`, `stage`, `highlights`, `next_action`. `light` is red/orange/yellow/blue/green/unknown; `highlights` contains one to four strings copied verbatim from `## Highlights`; `next_action` is copied verbatim from `## Start here`. Keep analytics, actions and handback metadata outside this object. Do not wrap it in an `ads_digest` envelope or label the fence `json ads_digest`. Read `references/monday-digest.md` in this skill even when it is not supplied in the evidence pack. Run `scripts/validate-report.py REPORT_PATH` before returning the report; correct formatting against the existing evidence rather than rerunning research. A consequential action awaiting approval does not prevent delivery of its review.
+For scheduled reviews, the report must contain exactly one literal `ads_digest` fenced JSON object with exactly these five keys: `light`, `status_reason`, `stage`, `highlights`, `next_action`. `light` is red/orange/yellow/blue/green/unknown; `highlights` contains one to four strings copied verbatim from `## Highlights`; `next_action` is copied verbatim from `## Start here`. Keep analytics, actions and handback metadata outside this object. Do not wrap it in an `ads_digest` envelope or label the fence `json ads_digest`. Read `references/monday-digest.md` in this skill even when it is not supplied in the evidence pack. Have the router run `scripts/validate-report.py REPORT_PATH` before delivery when the reader cannot run it directly; correct formatting against the existing evidence rather than rerunning research. A consequential action awaiting approval does not prevent delivery of its review.
 
 For the scheduled weekly flow, follow `references/monday-digest.md`. Include a short Highlights section and Start here action in the report and return the matching `ads_digest` JSON block. The registered deterministic email script sends one Lily HTML/text digest only after terminal child results and verified delivery receipts. Report-only requests never send email.
 
@@ -161,7 +167,7 @@ For the scheduled weekly flow, follow `references/monday-digest.md`. Include a s
 
 Return the compact overview and structured handback defined in the operating model after the delivery
 worker returns all verified links. Put the key metrics, campaign breakdown including bid-strategy
-verdicts, performance zone, measurement confidence, resolved top five, matched-zone optional
+verdicts, performance zone, measurement confidence, full ranked action list, matched-zone
 checklist, artefact URLs, authority classes and any exact consequential decision in the BasicOps
 discussion; do not create execution subtasks merely
 from report delivery. If a Michael decision is actually required, set the governed waiting-on-Michael
@@ -186,9 +192,9 @@ For every selected action, name the skill that produced or owns it:
 
 Include specific parameters to pass to the next skill.
 
-### Step 10: Sequential specialist execution
+### Separate interactive execution requests
 
-Once the report is saved and the Lead has classified action authority, hand off to the shared guided
+Scheduled runs stop at delivery. Only for a separately authorised interactive implementation, hand off to the shared guided
 task execution protocol. Lead-authorised actions may begin immediately; Michael-authorised actions
 wait at their exact consequential gate:
 
@@ -246,11 +252,11 @@ Date: [Today's Date]
 
 Measurement confidence: [High/Medium/Low] — [one-line reason]
 
-### Highlights
+## Highlights
 - [Evidence-backed result or change, with the comparison period]
 - [Main issue or opportunity, preserving measurement uncertainty]
 
-### Start here
+## Start here
 [First concrete action or exact approval needed]
 
 ### Key Metrics
@@ -268,12 +274,30 @@ Measurement confidence: [High/Medium/Low] — [one-line reason]
 |----------|-------|------|-----|-----------|--------------|---------|
 | ... | ... | ... | ... | ... | ... | ... |
 
-### Priority Actions
-1. [Action] — [Impact] — [Reasoning]
-2. ...
+## Top opportunities
+- GA-01 | High | [Highest-impact supported action]
 
-### Optional [Zone] Checklist
-[Mark each matched-zone candidate Done, Selected, Not supported, or Optional]
+## Review coverage
+[Complete or Partial, then evidence and blockers]
+
+## AdPulse recommendations
+[Counts, IDs, decisions and reasons for Optimize and Insights]
+
+## Zone checklist
+[Every relevant finding, with status, evidence and any action ID]
+
+## Optimisation history
+[Last verified work, outcomes, due dates and exceptions]
+
+## Keyword expansion
+[Search Console, Keywords Everywhere, demand, overlap and budget fit]
+
+## Full action plan
+- GA-01 | High | [Finding, impact, owner, authority, verification, date]
+[Continue for every justified recommendation]
+
+## Next review
+[Dates, pending tests, decisions and evidence to collect]
 
 ## Conversion Tracking Findings
 [Current versus recommended goal state, firing/import evidence, confidence and exact action.]
@@ -300,7 +324,7 @@ Measurement confidence: [High/Medium/Low] — [one-line reason]
 
 ## Tips
 
-- Run at month start (days 1-5 is ideal)
+- Follow the registered monthly rotation for each client
 - Do not skip consequential approval gates
 - Follow zone priorities: Red/Orange before Yellow/Green
 - For execution across skills, return to the persistent `google-ads` Lead
@@ -325,16 +349,18 @@ Measurement confidence: [High/Medium/Low] — [one-line reason]
 | Budget Pacing | Performance | Zone | Priority |
 |--------------|-------------|------|----------|
 | >110% (Over) | >110% CPA or <90% ROAS (Poor) | Red | CRITICAL |
-| 90-110% (On Pace) | >110% CPA or <90% ROAS (Poor) | Orange | High |
+| ≤110% (Under or on pace) | >110% CPA or <90% ROAS (Poor) | Orange | High |
 | <90% (Under) | ≤110% CPA or ≥90% ROAS (Good) | Yellow | Medium |
 | >110% (Over) | ≤110% CPA or ≥90% ROAS (Good) | Blue | Low |
 | 90-110% (On Pace) | ≤110% CPA or ≥90% ROAS (Good) | Green | Maintain |
+
+Use these lists as diagnostic questions within the monthly cadence. Proposals must respect history, minimum intervals and existing approval limits. Never make changes during a scheduled run.
 
 ### Red Zone Execution Checklist
 
 Stabilise the patient: check vitals, treat life-threatening issues first, then stabilise.
 
-**One-off**
+**Check baseline or changed circumstances**
 - [ ] Budget reduced to 80-90% of ideal daily calculation
 - [ ] Budget allocation tweaked to favour best performers
 - [ ] Conversion actions are firing (check GA4 directly via `analytics-mcp` before asking the client — see "Conversion quality before volume" in the philosophy doc)
@@ -346,18 +372,18 @@ Stabilise the patient: check vitals, treat life-threatening issues first, then s
 - [ ] Competitor analysis - check ads and special deals
 - [ ] Best campaigns - can they be expanded? (duplicate with different bid strategy / match type upgrade / demographics / audiences / geo)
 
-**Daily**
+**Account health in this monthly review**
 - [ ] Budget reduced to 80-90% of ideal daily calculation
 - [ ] Budget allocation tweaked to favour best performers
 - [ ] All ads approved
 - [ ] No 404 errors on landing pages
 
-**Weekly**
+**Delivery and traffic in this monthly review**
 - [ ] Budgets lasting all day - adjust bids down if not
 - [ ] Search terms - wasted spend focus
 - [ ] Check troubleshooter to find weak metrics
 
-**Monthly**
+**Investigate performance within the monthly review**
 - [ ] Check performance & add bid modifiers on anomalies (devices / locations / audiences / demographics)
 - [ ] Pause/exclude poor performers (landing pages / ad groups / ads / keywords / search terms)
 - [ ] Bid strategy - change/experiment?
@@ -368,7 +394,7 @@ Stabilise the patient: check vitals, treat life-threatening issues first, then s
 
 Flip the Red Zone priorities: performance fixes on top, budget increases only once performance is back on track.
 
-**One-off**
+**Check baseline or changed circumstances**
 - [ ] Budget allocation tweaked to favour best performers
 - [ ] Conversion actions are firing (check GA4 directly via `analytics-mcp` before asking the client — see "Conversion quality before volume" in the philosophy doc)
 - [ ] Feed issues checked
@@ -380,17 +406,17 @@ Flip the Red Zone priorities: performance fixes on top, budget increases only on
 - [ ] Competitor analysis - check ads and special deals
 - [ ] Best campaigns - can they be expanded? (duplicate with different bid strategy / match type upgrade / demographics / audiences / geo)
 
-**Daily**
+**Account health in this monthly review**
 - [ ] Budget allocation tweaked to favour best performers
 - [ ] All ads approved
 - [ ] No 404 errors on landing pages
 
-**Weekly**
+**Delivery and traffic in this monthly review**
 - [ ] Budgets lasting all day - adjust bids down if not
 - [ ] Search terms - wasted spend focus
 - [ ] Check troubleshooter to find weak metrics
 
-**Monthly**
+**Investigate performance within the monthly review**
 - [ ] Check performance & add bid modifiers on anomalies (devices / locations / audiences / demographics)
 - [ ] Pause/exclude poor performers (landing pages / ad groups / ads / keywords / search terms)
 - [ ] Bid strategy - change/experiment?
@@ -401,7 +427,7 @@ Flip the Red Zone priorities: performance fixes on top, budget increases only on
 
 Easy zone: increase budgets where impactful, expand existing campaigns, then add new campaign types/networks.
 
-**One-off**
+**Check baseline or changed circumstances**
 - [ ] Budget allocation - increase where impactful
 - [ ] Raise bids in best campaigns
 - [ ] Blocked search terms checked
@@ -413,24 +439,24 @@ Easy zone: increase budgets where impactful, expand existing campaigns, then add
 - [ ] Add new campaign types?
 - [ ] New networks (Bing)?
 
-**Daily**
+**Account health in this monthly review**
 - [ ] Budget allocation - ensure top performers are not limited
 - [ ] All ads approved
 - [ ] No 404 errors on landing pages
 
-**Weekly**
+**Delivery and traffic in this monthly review**
 - [ ] Budgets lasting all day? Increase budgets if not
 
-**Monthly**
+**Investigate performance within the monthly review**
 - [ ] Check performance & add positive bid modifiers on anomalies (devices / locations / audiences / demographics)
 - [ ] Bid strategy - change/experiment?
 
 ### Blue Zone Actions (ordered steps)
 
-The whitepaper gives Blue no checklist. Run these in order until spend is back in line:
+Assess the Blue options in order. Record where the sequence should stop.
 
-1. [ ] Ask the client for more budget (performance is good - more leads/sales is an easy conversation)
-2. [ ] Decrease bids, starting with poorer performers (10%/day until spend drops)
+1. [ ] Assess the commercial case for more budget
+2. [ ] Consider lower bids on weaker campaigns, then exclusions for verified poor segments
 3. [ ] Decrease budget on poorer performers if bids alone do not pull spend back
 4. [ ] Turn off worst-performing keywords / ad groups / campaigns as a last resort
 

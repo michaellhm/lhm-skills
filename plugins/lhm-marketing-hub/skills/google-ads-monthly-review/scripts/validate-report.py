@@ -58,17 +58,71 @@ def validate_report(report):
     return card
 
 
+def validate_monthly(report):
+    """Check the human plan separately from the unchanged newsletter format."""
+    validate_report(report)
+    content = re.sub(r'^```[^\n]*\n.*?^```[ \t]*$', '', report, flags=re.M | re.S)
+    headings = ('Review coverage', 'Top opportunities', 'AdPulse recommendations',
+                'Zone checklist', 'Optimisation history', 'Keyword expansion',
+                'Full action plan', 'Next review')
+    sections = {}
+    for title in headings:
+        body = re.findall(r'^#{2,4}[ \t]+' + title + r'[ \t]*\r?\n(.*?)(?=^#{1,6} |\Z)',
+                          content, re.M | re.S | re.I)
+        if len(body) != 1 or not normal(body[0]):
+            raise ValueError('Expected one populated section: ' + title)
+        sections[title] = body[0]
+    coverage = normal(sections['Review coverage']).lower()
+    state = re.match(r'(complete|partial)\b', coverage)
+    if not state:
+        raise ValueError('Declare Complete or Partial in Review coverage')
+    adpulse = normal(sections['AdPulse recommendations']).lower()
+    if not re.search(r'optimi[sz]e\b', adpulse) or 'insights' not in adpulse:
+        raise ValueError('Account for both Optimize and Insights')
+    if state[1] == 'complete' and (not re.search(r'adpulse', coverage) or
+            re.search(r'unavailable|not connected|manual fallback|incomplete coverage|not checked|not accessible|missing pages|not available|partial coverage',
+                      coverage + ' ' + adpulse)):
+        raise ValueError('Incomplete AdPulse reads must be labelled Partial')
+    history = sections['Optimisation history'].lower()
+    for item in ('copy', 'landing', 'sitelink', 'callout', 'snippet', 'competitor', 'structure'):
+        if item not in history:
+            raise ValueError('Missing optimisation history: ' + item)
+
+    def ids(title):
+        rows = sections[title].strip()
+        if re.match('none justified', normal(rows), re.I):
+            if re.search(r'^[-*] ', rows, re.M):
+                raise ValueError('Conflicting empty plan')
+            return []
+        items = [re.match(r'^[-*]\s+([A-Za-z0-9_.-]+)\s*\|\s*(Critical|High|Medium|Opportunity)\s*\|\s*\S',
+                          line.strip().replace('**', ''), re.I)
+                 for line in rows.splitlines() if line.strip()]
+        if not items or not all(items):
+            raise ValueError('Use one bullet per action: - ID | Priority | detail in ' + title)
+        return [(m[1].lower(), m[2].lower()) for m in items]
+
+    plan = ids('Full action plan')
+    if len({item[0] for item in plan}) != len(plan):
+        raise ValueError('Duplicate action ID')
+    order = ('critical', 'high', 'medium', 'opportunity')
+    if plan != sorted(plan, key=lambda item: order.index(item[1])):
+        raise ValueError('Order actions by priority')
+    if ids('Top opportunities') != plan[:5]:
+        raise ValueError('Summary must match first five or fewer ranked actions')
+    return {'coverage': state[1], 'action_count': len(plan)}
+
+
 def main():
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('report')
     args = parser.parse_args()
     try:
-        validate_report(Path(args.report).read_text())
+        metadata = validate_monthly(Path(args.report).read_text())
     except (ValueError, OSError) as exc:
         print(json.dumps({'state': 'correction_required', 'error': str(exc)}))
         return 1
-    print(json.dumps({'state': 'report_format_passed', 'sending': False,
+    print(json.dumps({'state': 'report_format_passed', 'sending': False, **metadata,
                       'limitation': 'Format and human-summary agreement only; evidence and arithmetic require QA.'}))
     return 0
 
