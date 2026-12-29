@@ -116,3 +116,27 @@ class Operator(unittest.TestCase):
             target['turns'].append(user('new', 'PW-ONE abc'))
             with self.assertRaises(ValueError):
                 op.read_latest('initial', ['control', 'owner'])
+
+    def test_shared_phrase_veto_even_if_term_status_is_none(self):
+        from types import SimpleNamespace as Obj
+
+        def get(query):
+            if 'FROM campaign_shared_set' in query:
+                return [Obj(shared_set=Obj(id=22, status=Obj(name='ENABLED'),
+                                            type_=Obj(name='NEGATIVE_KEYWORDS')))]
+            if 'FROM shared_criterion' in query:
+                self.assertIn('IN (22)', query)
+                key = Obj(text='Spare Part', match_type=Obj(name='PHRASE'))
+                return [Obj(shared_criterion=Obj(keyword=key))]
+            return []
+
+        with self.assertRaisesRegex(ValueError, 'Existing shared exclusion'):
+            op.check_exclusions(get, '456', 'buy spare part online')
+        op.check_exclusions(get, '456', 'buy spare replacement part')
+
+    def test_matching_existing_negatives(self):
+        from types import SimpleNamespace as Obj
+        term = 'order tool parts'
+        for kind, words, expected in [('EXACT', 'tool parts', False), ('BROAD', 'parts tool', True),
+                                      ('PHRASE', 'Tool parts', True), ('PHRASE', 'tools', False)]:
+            self.assertEqual(op.covers(Obj(text=words, match_type=Obj(name=kind)), term), expected)

@@ -85,6 +85,49 @@ def snapshot(source, keys):
     return json.loads(data.stdout)
 
 
+def covers(keyword, term):
+    """Conservative veto for existing exclusions, never a positive eligibility test."""
+    words = re.findall(r"\w+", keyword.text.casefold())
+    query = re.findall(r"\w+", term.casefold())
+    require(words and query, 'Check unusual keyword syntax')
+    kind = keyword.match_type.name
+    if kind == 'EXACT':
+        return words == query
+    if kind == 'PHRASE':
+        return any(query[n:n + len(words)] == words for n in range(len(query)))
+    require(kind == 'BROAD', 'Unrecognised negative type')
+    return set(words).issubset(query)
+
+
+def check_exclusions(get, campaign, term):
+    """Read active campaign, group, shared and account exclusions separately."""
+    links = get('SELECT shared_set.id, shared_set.type, shared_set.status '
+                'FROM campaign_shared_set WHERE campaign.id = ' + campaign +
+                " AND campaign_shared_set.status = 'ENABLED'")
+    ids = {str(r.shared_set.id) for r in links if r.shared_set.status.name == 'ENABLED'
+           and r.shared_set.type_.name == 'NEGATIVE_KEYWORDS'}
+    account = get('SELECT customer_negative_criterion.type, '
+                  'customer_negative_criterion.negative_keyword_list.shared_set '
+                  'FROM customer_negative_criterion')
+    for row in account:
+        item = row.customer_negative_criterion
+        if item.type_.name == 'NEGATIVE_KEYWORD_LIST':
+            ids.add(item.negative_keyword_list.shared_set.split('/')[-1])
+    require(all(re.fullmatch('[0-9]+', i) for i in ids), 'Invalid shared list')
+    if ids:
+        rows = get('SELECT shared_set.id, shared_criterion.keyword.text, '
+                   'shared_criterion.keyword.match_type FROM shared_criterion '
+                   'WHERE shared_set.id IN (' + ','.join(sorted(ids)) + ')')
+        for row in rows:
+            require(not covers(row.shared_criterion.keyword, term), 'Existing shared exclusion')
+    for table in ('ad_group_criterion', 'campaign_criterion'):
+        rows = get(f'SELECT {table}.keyword.text, {table}.keyword.match_type FROM {table} '
+                   f"WHERE campaign.id = {campaign} AND {table}.type = 'KEYWORD' "
+                   f"AND {table}.negative = TRUE AND {table}.status != 'REMOVED'")
+        for row in rows:
+            require(not covers(getattr(row, table).keyword, term), 'Existing local exclusion')
+
+
 def check_account(client, job, protected):
     """Verify campaign, original observed query and absence of new conversion credit."""
     customer, campaign = job['customer_id'], job['campaign_id']
@@ -125,6 +168,7 @@ def check_account(client, job, protected):
             require(r.search_term_view.status.name == 'NONE', 'Term already targeted or excluded')
             found |= r.metrics.clicks > 0 and r.search_term_view.search_term == term
     require(found, 'No matching paid query')
+    check_exclusions(get, campaign, term)
 
 
 def paused(keys):
