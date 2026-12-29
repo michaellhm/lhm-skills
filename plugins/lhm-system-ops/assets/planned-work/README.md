@@ -45,3 +45,7 @@ python3 -B client_context.py verify ROUTE CLIENT UUID web --packet REVISION --si
 ### Operator release
 
 Run python3 -B test_context.py and python3 -B install_context.py check BACKUP in a root-owned copy of the verified release. The installer checks both original router hashes. Apply once with python3 -B install_context.py apply BACKUP and a new protected backup path outside the release. Verify installed bytes, a synthetic launch and read-only inspect. The next dispatch loads the new code. Do not restart workers. To undo a matching installation use python3 -B install_context.py rollback BACKUP from that same release. Keep the helper and existing evidence for active sessions. Review divergent files before any further installation.
+
+### Review mixed client records
+
+Check the selected extracts for owner-only goals, staff schedules, raw testimonial material and analytics identifiers before transfer. The filter omits recognised sensitive lines and testimonial sections. Check that the retained material still includes project status, approved decisions, brand guidance and review boundaries. Escalate unresolved omissions. A changed filter requires a new manifest and fresh receipts.
