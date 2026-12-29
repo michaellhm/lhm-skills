@@ -1,4 +1,4 @@
-"""Offline check for early notifications on a new Planned Work brief.
+"""Offline check for early notifications and conflicting instructions on a new Planned Work brief.
 
 This never verifies authority, submits work or edits an existing message.
 """
@@ -21,6 +21,12 @@ def check(task, day, body):
             or 'Prepared by Codex for Michael' not in plain
             or re.findall(r'\bPW-\d+-\d+\b', plain) != [f'PW-{task}-{day}']):
         raise ValueError('Check the Claude private scope, task marker and attribution')
+    # Mirror the private draft wording restriction without modifying the body
+    # or replacing the router's current authority, ownership and stop checks.
+    if re.search(r"\b(do not|don['’]t|never|implement|execute|approved|approve|publish)\b",
+                 plain, re.I):
+        raise ValueError('Private draft wording conflicts with the router. Preserve all holds and limits. '
+                         'Check the original instruction before posting.')
 
 
 if __name__ == '__main__':

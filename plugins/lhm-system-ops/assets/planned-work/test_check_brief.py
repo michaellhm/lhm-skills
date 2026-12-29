@@ -25,3 +25,16 @@ class Brief(unittest.TestCase):
                      self.brief.replace('Codex', 'someone'),
                      self.brief.replace('Claude', 'someone')):
             self.assertRaises(ValueError, check, '27', '20261229', body)
+
+    def test_draft_scope_before_posting(self):
+        for sentence in ('Do not replay that intake.', 'do&nbsp;not publish',
+                         'Do   NOT change settings.', 'Never relaunch.', "Don't restart.",
+                         'Don’t start.', 'Implement now.', 'Execute.', 'Approved.', 'Approve.',
+                         'Publish.'):
+            with self.subTest(sentence=sentence):
+                self.assertRaisesRegex(ValueError, 'Preserve all holds', check,
+                                       '27', '20261229', self.brief + '<p>' + sentence + '</p>')
+
+    def test_diagnostic_work_with_explicit_limits(self):
+        check('27', '20261229', self.brief + '<p>Read-only checks. No live actions, '
+              'budget changes, submissions, spending, publication or contact.</p>')
