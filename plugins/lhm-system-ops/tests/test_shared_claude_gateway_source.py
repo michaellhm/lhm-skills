@@ -784,3 +784,41 @@ def test_acl_repair_failure_terminates_worker_and_persists_explicit_failure(tmp_
     final = json.loads((run_dir / "final.json").read_text())
     assert final["status"] == "failed"
     assert "failed closed" in final["error"]
+
+
+@pytest.mark.parametrize("ads", [True, False])
+def test_ads_evidence_uses_stdin_without_changing_other_routes(tmp_path, monkeypatch, ads):
+    import runpy
+
+    worker = PLUGIN / MANIFEST["assets"]["worker"]["source"]
+    marker = "end of client knowledge ✓"
+    payload = {
+        "profile": "google_ads_readonly" if ads else "marketing_orchestrator_readonly",
+        "agent_id": "lhm-marketing-hub:google-ads" if ads else "lhm-marketing-hub:start",
+        "client_name": "Synthetic",
+        "objective": "Inspect synthetic data",
+        "evidence_pack": [{"path": "facts.md", "content": "é" * 95000 + marker}],
+    }
+    (tmp_path / "prompt.json").write_text(json.dumps(payload))
+    monkeypatch.setattr(sys, "argv", [str(worker), str(tmp_path), "600"])
+
+    class Captured(BaseException):
+        pass
+
+    def capture(command, **options):
+        assert command[1] == "-p"
+        assert "--allowedTools" in command and "--max-budget-usd" in command
+        assert options["timeout"] == 600
+        if ads:
+            assert marker in options["input"]
+            assert len(options["input"].encode()) > 131072
+            assert all(len(arg.encode()) < 131072 and marker not in arg for arg in command)
+            assert command[2] == "--append-system-prompt"
+        else:
+            assert options["input"] is None
+            assert "Inspect synthetic data" in command[2]
+        raise Captured
+
+    monkeypatch.setattr(subprocess, "run", capture)
+    with pytest.raises(Captured):
+        runpy.run_path(str(worker))

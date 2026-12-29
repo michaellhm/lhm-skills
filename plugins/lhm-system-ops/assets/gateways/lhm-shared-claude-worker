@@ -131,13 +131,20 @@ elif is_gsc:
 elif not (is_drive or is_basicops or is_baton or is_observer):
     command.extend(['--strict-mcp-config', '--mcp-config', '/home/claudeworker/.config/lhm-bridge/google-ads-readonly.mcp.json'])
 
+# A full Ads evidence pack can exceed Linux's single-argument limit.
+# Keep the system instructions, tools and budgets separate from the text input.
+prompt_input = None
+if is_google_ads:
+    command.remove(user_prompt)
+    prompt_input = user_prompt
+
 env = os.environ.copy()
 env['PATH'] = '/home/claudeworker/.local/bin:/usr/local/bin:/usr/bin:/bin'
 worker_home = '/home/claudeworker-repair' if (is_drive or is_basicops or is_baton or is_observer) else '/home/claudeworker'
 env['HOME'] = worker_home
 emit('started', 'Bounded HTML artifact production started.' if is_producer else 'Search Console read-only run started.' if is_gsc else 'Scoped Google Drive repair started.' if is_drive else 'Scoped BasicOps discussion repair started.' if is_basicops else 'Delegate-first specialist run started.' if is_specialist else 'Claude read-only run started.')
 try:
-    completed = subprocess.run(command, cwd=worker_home, env=env, text=True, capture_output=True, timeout=timeout_seconds)
+    completed = subprocess.run(command, input=prompt_input, cwd=worker_home, env=env, text=True, capture_output=True, timeout=timeout_seconds)
     raw = completed.stdout.strip()
     skill_calls = []
     if is_observed_skill_profile:
