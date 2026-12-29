@@ -4,6 +4,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from ads_receipt import valid_receipt
+
 KINDS = ('check', 'private', 'live')
 RECEIPTS = ('revision', 'report', 'qa', 'review', 'note', 'fyi')
 
@@ -18,18 +20,37 @@ def require(condition):
         raise ValueError('Reconcile the dated scope, identities and report format')
 
 
-def audit(row):
+def audit(row, parent, dated):
     required = row['required']
     require(isinstance(required, dict) and required and all(
         text(key) and kind in KINDS for key, kind in required.items()))
     results = row.get('results', {})
     require(isinstance(results, dict) and results.keys() <= required.keys())
+    live = {step for step, kind in required.items() if kind == 'live'}
+    ads = row.get('ads_scope', {})
+    require(isinstance(ads, dict))
+    # Keep old, already issued release digests readable. New live work declares its service.
+    if dated >= '2026-12-30' and live and row.get('service') not in ('google_ads', 'other'):
+        return ['service']
+    if row.get('service') == 'google_ads' or 'ads_scope' in row:
+        if row.get('intent') not in ('review', 'implement') or bool(live) != (row['intent'] == 'implement'):
+            return ['reconcile implementation intent']
+        if set(ads) != live or row.get('service') != 'google_ads':
+            return ['ads scope']
     missing = []
+    writes = set()
     for step, kind in required.items():
         result = results.get(step)
         if not (isinstance(result, dict) and result.get('kind') == kind
                 and text(result.get('proof'))):
             missing.append('step/' + step)
+        elif step in ads:
+            scope, receipt = ads[step], result.get('receipt')
+            if (not valid_receipt(scope, receipt) or scope['parent_id'] != parent
+                    or scope['action_id'] != step or receipt['write_ref'] in writes):
+                missing.append('receipt/' + step)
+            else:
+                writes.add(receipt['write_ref'])
     missing.extend(key for key in RECEIPTS if not text(row.get(key)))
     gaps = row.get('gaps')
     if gaps is None:
@@ -48,7 +69,7 @@ def check(data, today, thread, release=None):
     require(isinstance(order, list) and order and all(map(text, order))
             and isinstance(tasks, dict) and len(set(order)) == len(order)
             and set(order) == set(tasks))
-    missing = {key: audit(tasks[key]) for key in order}
+    missing = {key: audit(tasks[key], key, today) for key in order}
     current = next((key for key in order if missing[key]), None)
     prefix = order[:order.index(current)] if current else order
     result = dict(total=len(order), complete=sum(not issues for issues in missing.values()),
@@ -56,6 +77,8 @@ def check(data, today, thread, release=None):
     if prefix:
         context = [today, thread, [(key, tasks[key]['required']) for key in order],
                    [tasks[key] for key in prefix]]
+        if any('service' in tasks[k] or 'ads_scope' in tasks[k] for k in order):
+            context.append([(k, tasks[k].get('service'), tasks[k].get('intent'), tasks[k].get('ads_scope')) for k in order])
         digest = hashlib.sha256(json.dumps(context, sort_keys=True).encode()).hexdigest()
         candidate = dict(date=today, thread=thread, through=prefix[-1],
                          next=current, digest=digest)

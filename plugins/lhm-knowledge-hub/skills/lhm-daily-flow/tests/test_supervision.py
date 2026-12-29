@@ -7,6 +7,7 @@ import tempfile
 import unittest
 
 scripts = Path(__file__).resolve().parents[1] / 'scripts'
+sys.path.insert(0, str(scripts))
 spec = importlib.util.spec_from_file_location('supervision', scripts / 'supervision.py')
 gate = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gate)

@@ -104,7 +104,7 @@ List every pending item in full. For each one give:
 
 - what the change is, in plain words, including the exact entities (campaign, ad group, keyword, list, IDs)
 - the evidence behind it
-- the channel it will go through: **AdPulse**, **Ted on Hermes**, or **blocked**, using the capability table below
+- the channel it will go through: **AdPulse**, **Ted on Hermes**, **existing authorised direct operator**, or **blocked**, using the capability table below
 - whether it is consequential
 
 Continue independent authorised work immediately using [the action procedure](../google-ads-orchestrator/references/independent-actions.md). Ask only for unresolved decisions. A hold affects the matching action and its dependencies. If Michael asks a strategy question mid-flow (for example "should we add PMax converting terms to Search?"), answer it with data before continuing.
@@ -127,6 +127,8 @@ UI availability describes Google Ads itself. Check Ted’s installed operations 
 | Account default call conversion action | **no** | yes |
 | Conversion action primary/secondary, goals | **no** | yes |
 | RSA copy edits and new assets | limited (`adCreate`) | yes |
+
+For Planned Work follow [implementation runs](../google-ads-orchestrator/references/implementation-run.md). Separate a private Ted return from the outstanding edit. Use the chosen authorised route once. For an expressly authorised existing direct Google Ads operator, use the bounded adapter for covered decisions and skip the AdPulse submission of that action. Preserve preflight, sweep, QA and handback. Never change routes on an uncertain result.
 
 ## Step 5: Apply through AdPulse
 
