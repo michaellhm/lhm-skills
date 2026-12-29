@@ -21,6 +21,14 @@ from pathlib import Path
 
 PARITY_GROUPS = [
     {
+        "name": "Ads implementation receipt",
+        "reason": "The action register and supervised queue must check the same evidence.",
+        "files": [
+            "plugins/lhm-marketing-hub/skills/google-ads-orchestrator/scripts/ads_receipt.py",
+            "plugins/lhm-knowledge-hub/skills/lhm-daily-flow/scripts/ads_receipt.py",
+        ],
+    },
+    {
         "name": "sitemap HTML generator",
         "reason": "prospect-sitemap-opportunity and client-sitemap-plan ship the same "
                   "generator; the mode is chosen by the JSON, not by the code.",

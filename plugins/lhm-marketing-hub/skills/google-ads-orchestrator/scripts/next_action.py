@@ -3,10 +3,37 @@ import json
 import sys
 
 from delegation import covered
+from ads_receipt import scope_for, valid_receipt
 
 
 def text(value):
     return isinstance(value, str) and bool(value.strip())
+
+
+def transition(job, rows, groups):
+    """Name the next responsibility, without granting permission to carry it out."""
+    if groups['reconcile']:
+        return 'reconcile_without_retry'
+    if groups['ready']:
+        row = rows[groups['ready'][0]]
+        if row['mutation_scope'] in ('read_only', 'prepare_only'):
+            return 'finish_preparation'
+        if job.get('intent') != 'implement' or job.get('mode') != 'interactive_execution':
+            return 'needs_authorised_executor'
+        channel = row.get('channel', job.get('channel'))
+        if channel in ('adpulse', 'ted_ui'):
+            return 'verify_channel_and_submit'
+        if channel == 'google_ads_api' and row.get('authority') == 'persistent_work':
+            return 'verify_operator_and_submit'
+        return 'needs_authorised_executor'
+    if job.get('intent') == 'implement':
+        live = {k for k, r in rows.items() if r['mutation_scope'] in
+                ('manual_execution', 'consequential_approval')}
+        if not live:
+            return 'missing_implementation_plan'
+        if not live.issubset(groups['verified']):
+            return 'report_unfinished'
+    return 'review_outcomes'
 
 
 def plan(register):
@@ -45,14 +72,22 @@ def plan(register):
             if not live:
                 raise ValueError('Delegated edits require live scope')
             authorised = covered(register, row)
-        if state in ('running', 'uncertain', 'qa'):
+        if state in ('running', 'uncertain', 'qa') or (
+                live and state != 'complete' and any(row.get(field) for field in
+                                                     ('attempt_ref', 'write_receipt', 'receipt'))):
             bucket = 'reconcile'
         elif state == 'complete':
             verified = (decision == 'approved' and row.get('qa') == 'pass'
                         and text(row.get('evidence')))
             if live:
                 verified = (verified and text(row.get('live_readback'))
-                            and authorised)
+                            and authorised and text(row.get('write_receipt'))
+                            and isinstance(row.get('change'), dict)
+                            and text(register.get('campaign_id'))
+                            and valid_receipt(scope_for(register, row), row.get('receipt'))
+                            and row['receipt']['qa_ref'] == row['evidence']
+                            and row['receipt']['write_ref'] == row['write_receipt']
+                            and row['receipt']['readback']['ref'] == row['live_readback'])
             bucket = 'verified' if verified else 'held'
         elif state not in ('not_started', 'waiting_approval', 'blocked', 'waiting_manual_execution'):
             raise ValueError('Unknown execution status')
@@ -88,8 +123,11 @@ def plan(register):
     # Never dispatch across an unresolved run or ambiguous write.
     pending = groups['reconcile'] or groups['ready']
     mode = 'reconcile' if groups['reconcile'] else 'check_next' if pending else 'handoff'
+    step = transition(register, rows, groups)
     return dict(groups, mode=mode, next_id=pending[0] if pending else None,
-                all_verified=len(verified) == len(rows))
+                next_step=step,
+                all_verified=(len(verified) == len(rows)
+                              and step == 'review_outcomes'))
 
 
 if __name__ == '__main__':

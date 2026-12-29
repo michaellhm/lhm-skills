@@ -53,7 +53,8 @@ class QueueTests(unittest.TestCase):
         self.rows[0].update(live_readback='actual setting')
         self.assertEqual(plan(self.job)['held'], ['0'])
         self.rows[0].update(authority='michael', approval_ref='decision-1')
-        self.assertEqual(plan(self.job)['next_id'], '1')
+        self.assertEqual(plan(self.job)['next_id'], '2')
+        self.assertIn('0', plan(self.job)['held'])
 
     def test_reconcile_before_replay(self):
         for status in ('uncertain', 'running', 'qa'):

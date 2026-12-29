@@ -8,6 +8,8 @@ A weekly review answers what happened. A request to carry out the recommendation
 2. For delegated work use the approved Ted route. Reuse the verified session, or dispatch once if eligible. If Ted cannot claim a parent under review, preserve that review. Only where authorised and supported, check for an existing linked execution subtask before creating one, with one parent, account and route. Reconcile ambiguous submissions before retrying. Verify actual claim, session, context packet and cited readback before supplying work. Never issue authority on a timer. Report any route failure separately and keep independent permitted checks moving. A local check cannot stand in for a requested Claude job.
 3. Follow the orchestrator's AdPulse preflight and current evidence checks. Keep all recommendations, even when there are more than five. Split a diagnostic, preparation and any proposed live edit into separate IDs when they have different evidence or authority. A missing decision holds only that action and its genuine dependants. An unavailable tool holds only checks that need it. Keep the execution session available for the next decision.
 
+For Persistent Work follow [implementation runs](implementation-run.md) before dispatch and on every return. Set intent, operating mode and verified channel. Act on the helper’s next_step. A completed preparation row can never discharge an outstanding implementation.
+
 ## Select one action at a time
 
 Use the departmental register. For a deterministic check run `python3 -B scripts/next_action.py` from the orchestrator folder with JSON on standard input. Use string IDs. No client names, credentials or personal records are needed.

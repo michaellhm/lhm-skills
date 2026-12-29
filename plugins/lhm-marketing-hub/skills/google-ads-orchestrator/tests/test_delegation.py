@@ -186,7 +186,8 @@ class Delegation(unittest.TestCase):
         self.assertFalse(plan(self.job)['all_verified'])
         self.row.update(write_receipt='write-1', verified_change=self.item['change'])
         self.item['unused'] = False
-        self.assertTrue(plan(self.job)['all_verified'])
+        # Free text and a write ID alone must no longer pass.
+        self.assertFalse(plan(self.job)['all_verified'])
         self.row['execution_status'] = 'not_started'
         self.assertFalse(plan(self.job)['ready'])
 

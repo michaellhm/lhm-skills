@@ -34,6 +34,8 @@ Return `needs_evidence` when a required input is absent. Do not reconstruct miss
 7. **Verification:** completion is supported by live readback, an observed artefact readback, or explicit human confirmation for a manual UI action. Instructions alone are not completion.
 8. **Next state:** the result has one exact next owner, action and handoff trigger.
 
+For Planned Work inspect the original write, independent Google readback and exact [implementation scope](../google-ads-orchestrator/references/implementation-run.md#receipt-and-handback) before issuing a QA reference. Match the actual before and after, operator, resource, campaign and account. Return needs_evidence for a private plan, unexplained history or missing submission on a required edit. Count retained settings as checks.
+
 ## Verdict
 
 Return exactly one:
