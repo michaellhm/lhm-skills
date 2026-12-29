@@ -1,6 +1,6 @@
 ---
 name: lhm-daily-flow
-description: Run or resume the user's daily operating review across BasicOps, email, calendar and chosen work, then close the day with learning and Obsidian context capture. Use when the user says 'run through my day', 'plan today', 'daily flow', 'Email Desk', 'Planned Work', 'Persistent Work website feedback', 'today’s scheduled tasks', 'urgent fix', 'what should I focus on', 'what is next', 'wrap up today', or 'end of day learn' in an active daily session. Pre-sweep full task and email threads, prepare suggested replies or next actions, handle one decision at a time, remember dispositions across chats, and coordinate existing specialist skills without repeating the weekly review.
+description: Run or resume the user's daily operating review across BasicOps, email, calendar and chosen work, then close the day with learning and Obsidian context capture. Use when the user says 'run through my day', 'plan today', 'daily flow', 'Email Desk', 'Planned Work', 'Persistent Work website feedback', 'update the existing review', 'move to the next task', 'today’s scheduled tasks', 'urgent fix', 'what should I focus on', 'what is next', 'wrap up today', or 'end of day learn' in an active daily session. Pre-sweep full task and email threads, prepare suggested replies or next actions, handle one decision at a time, remember dispositions across chats, and coordinate existing specialist skills without repeating the weekly review.
 ---
 
 **Michael’s outgoing email.** For any email on Michael’s behalf, including replies, forwards and scheduled sends, show the complete To, CC, BCC, subject, body, links and attachment list in chat and stop. Require his explicit send approval in a later message for that exact version. Access approval, an initial send request and edits never qualify. Re-show any change and stop. Before any otherwise permitted send, follow `lhm-knowledge-hub:lhm-reconcile` → `references/email-review.md` and require a fresh MATCH from `scripts/email_review.py`. Missing evidence or checker means hold. This takes precedence over other send instructions and leaves draft-only workflows draft-only.
@@ -36,6 +36,10 @@ This is the daily flow of the person running it: Michael, Kristalyn (also spoken
 ## Choose the conversation
 
 After participant verification, read [chat roles and handoffs](references/chat-roles.md). For Michael, use Daily Flow for reactive work, team blockers and meeting oversight, Email Desk for correspondence, and Planned Work for live BasicOps assignments including dated Ads reviews. For every website task apply the website jobs section of the chat roles reference before dispatch, on feedback and at handback. For delegated private preparation, use its independent Brain and round decisions before asking for human review. Preserve the original client prep conversation through follow-up. Use these scopes in place of the combined sequence below. Do not force a chat change. Support single-chat use and other participants' preferences. No chat creation, scheduling or work launch follows from choosing a role.
+
+## Planned Work review and queue
+
+For an explicitly authorised Persistent Work queue follow [review and advance](references/review-and-advance.md) on handback, resume and each supervisory check. Keep the same pending BasicOps review current for a new verified revision. Continue with the next eligible task immediately, even while a person reviews the last one. Record the actual transition and verify each delivery independently. Keep ordinary scheduled sweeps and reconciliation read-only.
 
 ## Reconcile before repeating work
 
