@@ -130,6 +130,8 @@ UI availability describes Google Ads itself. Check Ted’s installed operations 
 
 For Planned Work follow [implementation runs](../google-ads-orchestrator/references/implementation-run.md). Separate a private Ted return from the outstanding edit. Use the chosen authorised route once. For an expressly authorised existing direct Google Ads operator, use the bounded adapter for covered decisions and skip the AdPulse submission of that action. Preserve preflight, sweep, QA and handback. Never change routes on an uncertain result.
 
+For [delegated routine RSA copy](../google-ads-orchestrator/references/delegated-ads.md#routine-responsive-search-ad-wording), Planned Work owns the decision. Use the verified in-place operator. Preserve pins, URLs, order and unrelated text. Check the returned ad and review status separately. Do not ask again for covered text edits.
+
 ## Step 5: Apply through AdPulse
 
 Follow `references/adpulse-actions.md`.

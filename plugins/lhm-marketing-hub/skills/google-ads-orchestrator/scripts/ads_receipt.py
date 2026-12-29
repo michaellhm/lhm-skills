@@ -14,13 +14,43 @@ def scope_for(job, row):
                 channel=row.get('channel', job.get('channel')))
 
 
+def valid_rsa_change(change):
+    """Allow one text substitution per array on one existing, unpinned search ad."""
+    try:
+        if (set(change) != {'operation', 'target', 'group_id', 'before', 'after'}
+                or change['operation'] != 'update_rsa_copy'
+                or any(not re.fullmatch('[0-9]+', change[key]) for key in ('target', 'group_id'))):
+            return False
+        before, after = change['before'], change['after']
+        fields = {'headlines', 'descriptions'}
+        if before == after or not all(isinstance(v, dict) and set(v) == fields for v in (before, after)):
+            return False
+        for field, minimum, maximum, limit in [('headlines', 3, 15, 30), ('descriptions', 2, 4, 90)]:
+            old, new = before[field], after[field]
+            if not (isinstance(old, list) and isinstance(new, list)
+                    and minimum <= len(old) == len(new) <= maximum
+                    and all(present(t) and t.strip() == t and t.isprintable() and len(t) <= limit
+                            for t in old + new)
+                    and len({t.casefold() for t in new}) == len(new)):
+                return False
+            edits = [(a, b) for a, b in zip(old, new) if a != b]
+            if len(edits) > 1 or any('{' in a+b or '}' in a+b for a, b in edits):
+                return False
+        return True
+    except (TypeError, KeyError, AttributeError):
+        return False
+
+
 def valid_receipt(scope, receipt):
     try:
         if not all(present(scope[k]) for k in ('parent_id', 'customer_id', 'campaign_id',
                                                'session', 'action_id', 'approval_ref')):
             return False
         change = scope['change']
-        if (not all(present(change[k]) for k in ('operation', 'target', 'before', 'after'))
+        copy = change['operation'] == 'update_rsa_copy'
+        values_ok = valid_rsa_change(change) if copy else all(
+            present(change[k]) for k in ('operation', 'target', 'before', 'after'))
+        if (not values_ok
                 or change['before'] == change['after'] or scope != receipt['scope']):
             return False
         cid, campaign = scope['customer_id'], scope['campaign_id']
@@ -32,6 +62,8 @@ def valid_receipt(scope, receipt):
             return False
         target = change['target']
         op = change['operation']
+        if copy and resource != prefix + 'ads/' + target:
+            return False
         if op in ('pause_ad_group', 'pause_keyword') and (
                 change['before'] != 'ENABLED' or change['after'] != 'PAUSED'):
             return False

@@ -37,7 +37,7 @@ This is the daily flow of the person running it: Michael, Kristalyn (also spoken
 
 After participant verification, read [chat roles and handoffs](references/chat-roles.md). For Michael, use Daily Flow for reactive work, team blockers and meeting oversight, Email Desk for correspondence, and Planned Work for live BasicOps assignments including dated Ads reviews. For every website task apply the website jobs section of the chat roles reference before dispatch, on feedback and at handback. For delegated private preparation, use its independent Brain and round decisions before asking for human review. Preserve the original client prep conversation through follow-up. Use these scopes in place of the combined sequence below. Do not force a chat change. Support single-chat use and other participants' preferences. No chat creation, scheduling or work launch follows from choosing a role.
 
-For a Planned Work Ads request record review or implementation intent before Ted and follow [the handoff](references/chat-roles.md#google-ads-follow-through). Keep live steps open through private preparation. On a supervised day use [the typed receipts](references/supervised-work.md#ads-implementation-evidence).
+For a Planned Work Ads request record review or implementation intent before Ted and follow [the handoff](references/chat-roles.md#google-ads-follow-through). Keep live steps open through private preparation. Route routine ad wording to Planned Work for a decision under verified delegation. On a supervised day use [the typed receipts](references/supervised-work.md#ads-implementation-evidence).
 
 ## Planned Work review and queue
 

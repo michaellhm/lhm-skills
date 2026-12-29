@@ -2,6 +2,8 @@
 from datetime import date, timedelta
 from decimal import Decimal
 
+from ads_receipt import valid_rsa_change
+
 
 def present(value):
     return isinstance(value, str) and value.strip().lower() not in (
@@ -143,6 +145,28 @@ def covered(job, row):
             return False
         if op in ('pause_ad_group', 'pause_keyword'):
             return performance(change, item, policy['thresholds'][op], job)
+        if op == 'update_rsa_copy':
+            if not valid_rsa_change(change) or not present(policy.get('copy_source')):
+                return False
+            if any(other['id'] != row['id'] and other.get('change', {}).get('target') == change['target']
+                   for other in job['actions']):
+                return False
+            if not all(item[k] is True for k in ('existing_ad', 'unpinned', 'single_group',
+                                                'unchanged_offer', 'no_new_claims', 'sources_agree',
+                                                'editorial_pass', 'verified_destination')):
+                return False
+            if not all(present(item[k]) for k in ('worker_ref', 'independent_ref', 'source_fact')):
+                return False
+            protected = item['protected_ad']
+            if (not isinstance(protected, list) or len(protected) != 6
+                    or not all(isinstance(urls, list) and all(map(present, urls)) for urls in protected[:2])
+                    or not protected[0] or not all(isinstance(t, str) for t in protected[2:])):
+                return False
+            if item['worker_ref'] == item['independent_ref']:
+                return False
+            if item['purpose'] == 'booking_cta':
+                return item['capacity_confirmed'] is True and present(item['capacity_ref'])
+            return item['purpose'] == 'correct_hours_or_availability' and item['removes_unsupported_claim'] is True
         if op == 'add_exact_negative':
             return (set(change) == {'operation', 'target', 'before', 'after', 'term', 'match'}
                     and change['target'] == job['campaign_id'] and present(change['term'])

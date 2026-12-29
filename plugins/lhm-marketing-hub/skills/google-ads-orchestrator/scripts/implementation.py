@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 from zoneinfo import ZoneInfo
 
-from ads_receipt import present, scope_for, valid_receipt
+from ads_receipt import present, scope_for, valid_receipt, valid_rsa_change
 from next_action import plan
 
 
@@ -42,13 +42,28 @@ def sync_dir(folder):
 
 
 def build(client, scope):
-    """Only three delegated operations. Derive every resource from the verified IDs."""
+    """Only the listed delegated operations. Derive every resource from the verified IDs."""
     cid, campaign = scope['customer_id'], scope['campaign_id']
     change = scope['change']
     key, target = change['operation'], change['target']
     require(re.fullmatch('[0-9]{10}', cid) and re.fullmatch('[0-9]+', campaign), 'Invalid IDs')
     base = 'customers/' + cid + '/'
-    if key == 'pause_ad_group':
+    if key == 'update_rsa_copy':
+        require(valid_rsa_change(change), 'Unexpected RSA fields')
+        model, method = 'Ad', 'mutate_ads'
+        resource = base + 'ads/' + target
+        op = client.get_type('AdOperation')
+        op.update.resource_name = resource
+        for field in ('headlines', 'descriptions'):
+            if change['before'][field] == change['after'][field]:
+                continue
+            assets = getattr(op.update.responsive_search_ad, field)
+            for text in change['after'][field]:
+                asset = client.get_type('AdTextAsset')
+                asset.text = text
+                assets.append(asset)
+            op.update_mask.paths.append('responsive_search_ad.' + field)
+    elif key == 'pause_ad_group':
         require(re.fullmatch('[0-9]+', target), 'Invalid group')
         model, method = 'AdGroup', 'mutate_ad_groups'
         resource = base + 'adGroups/' + target
@@ -93,6 +108,31 @@ def inspect_live(client, scope, resource):
             'Wrong account or inactive campaign')
     settings = [match.customer.time_zone, match.campaign.campaign_budget,
                 match.campaign_budget.amount_micros, match.campaign.bidding_strategy_type.name]
+    if change['operation'] == 'update_rsa_copy':
+        # AdService edits the underlying ad. Refuse an ad reused by another group.
+        query = ('SELECT campaign.id, ad_group.id, ad_group.status, ad_group_ad.status, '
+                 'ad_group_ad.ad.type, ad_group_ad.ad.resource_name, ad_group_ad.ad.final_urls, '
+                 'ad_group_ad.ad.final_mobile_urls, ad_group_ad.ad.tracking_url_template, '
+                 'ad_group_ad.ad.final_url_suffix, ad_group_ad.ad.responsive_search_ad.path1, '
+                 'ad_group_ad.ad.responsive_search_ad.path2, ad_group_ad.ad.responsive_search_ad.headlines, '
+                 'ad_group_ad.ad.responsive_search_ad.descriptions FROM ad_group_ad '
+                 "WHERE ad_group_ad.status != 'REMOVED' AND ad_group_ad.ad.id = " + change['target'])
+        row, = service.search(customer_id=cid, query=query, timeout=30)
+        ad = row.ad_group_ad.ad
+        require(str(row.campaign.id) == campaign and str(row.ad_group.id) == change['group_id']
+                and row.ad_group.status.name == 'ENABLED' and row.ad_group_ad.status.name == 'ENABLED'
+                and ad.type_.name == 'RESPONSIVE_SEARCH_AD' and ad.resource_name == resource,
+                'Unexpected ad, group or status')
+        rsa = ad.responsive_search_ad
+        settings.extend([list(ad.final_urls), list(ad.final_mobile_urls), ad.tracking_url_template,
+                         ad.final_url_suffix, rsa.path1, rsa.path2])
+        observed = {}
+        for field in ('headlines', 'descriptions'):
+            assets = getattr(rsa, field)
+            require(all(asset.pinned_field.name == 'UNSPECIFIED' for asset in assets),
+                    'Pinned assets require separate review')
+            observed[field] = [asset.text for asset in assets]
+        return observed, ad.resource_name, settings
     if change['operation'] == 'add_exact_negative':
         rows = search('campaign_criterion.resource_name, campaign_criterion.keyword.text, '
                       'campaign_criterion.keyword.match_type', 'campaign_criterion',
@@ -132,9 +172,11 @@ def execute(job, *, client, journal, confirm):
     cid = scope['customer_id']
     identity = [cid, scope['campaign_id'], change['operation'], change['target'],
                 change.get('term', '').casefold()]
+    if change['operation'] == 'update_rsa_copy':
+        identity.append(change['after'])
     root = Path(journal)
     require(root.is_absolute() and root.is_dir(), 'Missing private operator journal')
-    key = hashlib.sha256(json.dumps(identity).encode()).hexdigest()
+    key = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
     folder = root / key
     require(not folder.exists(), 'Reconcile the recorded attempt first')
     mutate, op, expected = build(client, scope)
@@ -142,6 +184,9 @@ def execute(job, *, client, journal, confirm):
     require(confirm() == job, 'No matching current operator authority')
     mutate(request=request, retry=None, timeout=30)
     before, target, settings = inspect_live(client, scope, expected)
+    if change['operation'] == 'update_rsa_copy':
+        proof = job['delegation']['items'][row['id']]
+        require(settings[4:] == proof['protected_ad'], 'Destination or tracking drift')
     require(before == change['before'] and target == expected, 'Drift or pre-existing result')
     require(settings[0] == job['time_zone'] and
             now().astimezone(ZoneInfo(settings[0])).date().isoformat() == job['account_today'],

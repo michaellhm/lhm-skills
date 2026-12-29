@@ -36,6 +36,8 @@ Return `needs_evidence` when a required input is absent. Do not reconstruct miss
 
 For Planned Work inspect the original write, independent Google readback and exact [implementation scope](../google-ads-orchestrator/references/implementation-run.md#receipt-and-handback) before issuing a QA reference. Match the actual before and after, operator, resource, campaign and account. Return needs_evidence for a private plan, unexplained history or missing submission on a required edit. Count retained settings as checks.
 
+Check [routine RSA wording](../google-ads-orchestrator/references/delegated-ads.md#routine-responsive-search-ad-wording) against current facts, capacity when relevant, editorial clearance, complete before and after arrays and all associations. Require the independent Google resource read. Saved, approved and serving are separate findings.
+
 ## Verdict
 
 Return exactly one:
