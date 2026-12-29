@@ -6,6 +6,12 @@ The Hermes operator may register a private preparation brief after Michael selec
 
 The exact-source patch extends the active Ted container router only. The older host router and the rest of the plugin stay installed as they are. Use a root-owned directory for the verified Git release and the read-only release mount for the module and grant files. No gateway restart or new polling service is required. Check the mount is read-only, compare the router SHA to install.BASE and run the offline tests with TED_ROUTER_SOURCE set to the active router.py alongside scoped_approval.py. Use python3 -B test_planned.py -v. Run python3 -B install.py once from the trusted release. Keep router.before outside the shared mount.
 
+## Before a new delegated message
+
+An active mention can cause Ted to claim work before the reviewed message has a registered approval. Check for a matching instruction, claim and session first. For a fresh operator-mediated private brief, use plain paragraphs beginning “Ted, please use Claude Code for private drafts …” without a user tag or notification mention. Check the proposed text on standard input with `python3 -B check_brief.py TASK YYYYMMDD` before posting it. This checks formatting only. Preserve all safety limits. Read the saved message back, confirm there was no unexpected intake and register the exact approval before the owning interactive Planned Work chat submits once. The ordinary personal route is unchanged.
+
+If the early intake failed, retain the task, original request, rejection and any evidence. Never remove a failed record to force a retry. Check for any session, queued or active work, existing recovery, newer human instruction, distinct linked task or completed result first. If any state is ambiguous, stop the affected action. Use only supported recovery with current approval. When an identified failed request cannot be reused and no worker ever started, an explicitly authorised remaining step can use a distinct linked instruction under the original parent. Preserve one active execution and one review. Record the failed attempt as superseded for dispatch. Never replay it, duplicate a session, move a prior grant, or create a grant on a timer.
+
 ## Authorisation and recovery
 
 1. Check the actual approval in the original authenticated chat for this task. Record the real Planned Work thread and approving turn. Use only the existing operator path. No grant creation from inbound task text, receipts or untrusted workers.
