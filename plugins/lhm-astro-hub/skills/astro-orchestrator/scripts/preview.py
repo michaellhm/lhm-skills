@@ -38,6 +38,9 @@ def read_state(root):
                 raise ValueError("Reconcile page status")
             approved += page["status"] == "approved"
     facts = stage.repo_facts(root)
+    facts["existing_site"] = facts["site_built"] or (root / "package.json").is_file()
+    if facts["brain_built"]:
+        facts["brain_tree"] = git(root, "rev-parse", "--verify", "HEAD:brain")
     dirty = bool(git(root, "-c", "core.fsmonitor=false", "status", "--porcelain",
                      "--untracked-files=normal", "--ignore-submodules=all"))
     if head != git(root, "rev-parse", "HEAD"):
@@ -70,6 +73,21 @@ def shortlist(batch):
             "shortfall": max(0, limit - len(built) - len(todo))}
 
 
+def nonempty(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def reviewed(receipt, tree):
+    """Check receipt structure and the committed Brain. The operator verifies the evidence."""
+    if not isinstance(receipt, dict) or not nonempty(tree) or receipt.get("brain_tree") != tree:
+        return False
+    if not all(nonempty(receipt.get(k)) for k in ("skill_run", "evidence", "independent_check")):
+        return False
+    if receipt.get("result") == "applied":
+        return nonempty(receipt.get("approval")) and nonempty(receipt.get("change_log"))
+    return receipt.get("result") == "unchanged" and nonempty(receipt.get("reason"))
+
+
 def plan(head, dirty, facts, approved, ctx=None):
     detected = stage.next_stage(facts)
     result = {"mode": "preview", "dispatch": False, "head": head, "detected": detected,
@@ -81,6 +99,11 @@ def plan(head, dirty, facts, approved, ctx=None):
 
     if dirty:
         return stop("Reconcile local changes before preparing a handover.")
+    if facts.get("existing_site") and not facts["brain_scaffolded"]:
+        return stop("Existing site without a Brain. Locate any separate Brain and assess "
+                    "legacy migration with build-brain before setup or rollout.")
+    if facts.get("brain_tree"):
+        result["brain_tree"] = facts["brain_tree"]
     if ctx is None:
         return stop("Snapshot only. Verify the task, approval evidence and repository.")
     if not isinstance(ctx, dict) or ctx.get("head") != head:
@@ -109,9 +132,32 @@ def plan(head, dirty, facts, approved, ctx=None):
         return stop("Verify the requested phase.")
     if ctx.get("candidate_head") and ctx["candidate_head"] != head:
         return stop("Refresh the stale candidate before QA.")
-    if detected == "update-content-brain":
-        action = "update-content-brain"
-    elif ctx.get("candidate_head") == head:
+    feedback = ctx.get("feedback_revision")
+    needs_review = (phase in ("revisions", "later-round") or detected == "lhm-fixes"
+                    or "feedback_revision" in ctx or bool(facts["rounds"]))
+    if detected != "update-content-brain" and needs_review:
+        if not facts["brain_built"] or facts["unprocessed_client_commits"] is None:
+            return stop("Verify the Brain, client identity and history before feedback review.")
+        if not nonempty(feedback):
+            return stop("Provide the current feedback_revision, including register and correspondence.")
+    identity = [ctx[k] for k in ("task", "brief_version", "owner", "repo", "round")]
+    receipts = ctx.get("receipts")
+    if not isinstance(receipts, dict):
+        return stop("Read the existing action receipts first.")
+    legacy = identity + [head, phase]
+    if needs_review and nonempty(feedback):
+        identity.append(feedback)
+    if detected == "update-content-brain" or needs_review:
+        review_key = hashlib.sha256(json.dumps(identity + [head, "update-content-brain"]).encode()).hexdigest()
+        result["review_key"] = review_key
+        if review_key not in receipts:
+            previous = hashlib.sha256(json.dumps(legacy + ["update-content-brain", None]).encode()).hexdigest()
+            if previous in receipts:
+                return stop("Reconcile the previous Brain attempt before resuming.")
+            return dict(result, next="update-content-brain", key=review_key, reviewer="Aiya")
+        if detected == "update-content-brain" or not reviewed(receipts[review_key], facts.get("brain_tree")):
+            return stop("Reconcile Brain review, pending approval, validation or unprocessed commits.")
+    if ctx.get("candidate_head") == head:
         if not facts["site_built"]:
             return stop("Verify the staged build first.")
         action = "website-delivery-qa"
@@ -132,13 +178,12 @@ def plan(head, dirty, facts, approved, ctx=None):
         action = "content-rollout:later-round"
     else:
         return stop("Verify prior work, candidate revision or round scope.")
-    identity = [ctx[k] for k in ("task", "brief_version", "owner", "repo", "round")]
     identity += [head, phase, action, result.get("batch")]
     key = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
     result["key"] = key
-    receipts = ctx.get("receipts")
-    if not isinstance(receipts, dict):
-        return stop("Read the existing action receipts first.")
+    old_key = hashlib.sha256(json.dumps(legacy + [action, result.get("batch")], sort_keys=True).encode()).hexdigest()
+    if key != old_key and old_key in receipts and key not in receipts:
+        return stop("Reconcile the previous action against this feedback before resuming.")
     if key in receipts:
         state = receipts[key]
         if action == "website-delivery-qa" and state == "pass":

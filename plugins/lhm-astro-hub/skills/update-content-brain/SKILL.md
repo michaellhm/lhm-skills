@@ -8,6 +8,12 @@ The brain (`brain/` in the client repo) is what future content rounds read befor
 
 **Only commits made by the client's GitHub identity count as learning evidence.** LHM commits, including LHM edits made at the client's request, are never evidence of client preference. They are visible context at most. The client's own approvals, answers and review comments in the register are evidence of what they decided.
 
+## Review feedback without a matching commit
+
+For every feedback pass, reconcile the exact task, page revisions, register decisions and original correspondence. Report each source checked and any unavailable sources. Independently verified direct statements can inform a scoped correction or a question for confirmation. Email, a bot summary or an agency commit cannot establish Git authorship, a page approval or a reusable voice preference. Keep proposed lessons separate from confirmed rules. A register decision with its own evidence is distinct from commit evidence.
+
+On legacy sites, check for a registered separate Brain. If missing, stop at a private migration assessment with [Build Brain](../build-brain/SKILL.md). Show what can be sourced, which notes and prerequisites are missing and what needs approval. Preserve the original site, register and cursor. Missing identity, history or approvals cannot be recorded as a successful update.
+
 ## Before Starting
 
 1. **Client context** - read and follow [Client knowledge and working-file routing](../../references/obsidian-context-contract.md). Resolve the client's internal vault folder, the registered client work root and the client repo. Treat missing or conflicting context as an explicit gap.
@@ -59,7 +65,7 @@ It snapshots the approved source text and the client's candidate diffs. It does 
 4. **Never remove or reword** the `Anti-AI writing (LHM standard, every client)` section of `Content Rules.md`. Client rules are added alongside it.
 5. **Presentation and functionality preferences** (layout, media, booking and form behaviour) are kept apart from writing rules, in their own section of `Content Rules.md`.
 6. **Scoped facts** (services, practitioner names and roles, prices, funding, hours, clinical sign-offs) belong in the matching brain note (`Services.md`, `Staff.md`, `What We Do.md`, `Who We Serve.md`, `Profile.md`), with the source SHA and date added to its `sources`. A newer explicit correction supersedes an older assumption only for the evidenced subject. Do not generalise a fee, clinician or clinic correction across services. Flag any discrepancy with the internal vault record; do not rewrite it.
-7. **No new evidence means no change.** If there are no new client commits and no newly approved pages since the cursor, keep the brain as it is and report no change. Repeat runs at the same head must not add duplicate lessons: deduplicate by rule scope and source evidence.
+7. **No new evidence means no change.** If there are no new attributable client commits, approvals or verified register decisions since the last checked source set, keep the brain as it is and report no change. Repeat runs at the same head must not add duplicate lessons: deduplicate by rule scope and source evidence.
 8. Preserve existing rule IDs, explicit client instructions and supersession history. Keep unresolved conflicts visible; do not blend opposites.
 9. **Healthcare caveat.** Client-approved copy is a voice reference, not clinical substantiation or regulatory clearance. Flag risky language for the healthcare reviewer rather than turning it into a style rule. Do not teach guarantees, protected or unsupported titles, clinical testimonials or universal service availability merely because they appear in approved copy. Learning alone needs no fresh legal or medical audit; new patient-facing copy keeps its existing evidence and review gates.
 
@@ -93,7 +99,7 @@ The next content round, `content-rollout`, reads `brain/Content Rules.md` plus t
 
 ## Self-review before finishing
 
-- [ ] Only the client's confirmed GitHub identity supplied evidence; LHM and merge commits were ignored.
+- [ ] Only the client's confirmed GitHub identity supplied commit evidence; LHM and merge commits were ignored.
 - [ ] If approvals exist but no client-attributed commits do, "client commits not attributable" is listed as a gap.
 - [ ] Every rule has an ID, scope, status and SHA-linked evidence; no proposed rule was promoted.
 - [ ] Scoped facts sit in their own notes with the SHA and date in `sources`.
