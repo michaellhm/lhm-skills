@@ -18,12 +18,13 @@
     "worker": {
       "source": "assets/gateways/lhm-shared-claude-worker",
       "destination": "/usr/local/libexec/lhm-claude-worker",
-      "sha256": "10c681dccdfdcb78df154c35816c11e45a7a51e8b381dadeb5e3bbb83c665401",
+      "sha256": "955ee1c8e2f01e4f07f3e2e9785c8002e7d15cd3b04329b3f09dd94fc68e1330",
       "previous_sha256": "10c681dccdfdcb78df154c35816c11e45a7a51e8b381dadeb5e3bbb83c665401",
       "owner": "root",
       "group": "root",
       "mode": "0755",
-      "size_bytes": 28274
+      "size_bytes": 28545,
+      "transport_update": "0.9.125 · Scheduled Google Ads prompt via stdin"
     },
     "dispatch_unit": {
       "source": "assets/systemd/lhm-claude-dispatch.service",
