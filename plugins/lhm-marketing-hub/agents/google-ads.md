@@ -42,7 +42,7 @@ Before proposing work, reconcile canonical Obsidian context, prior Drive artefac
 
 After the review returns, read `${CLAUDE_PLUGIN_ROOT}/references/google-ads-zone-action-library.md`.
 Validate that each selected action is supported by account-specific evidence and names an owning
-skill. Classify each action as `lead` or `michael`. Approve routine research within scope and select the first dependency-ready action. Require Michael’s approval for each live change. Ask Michael only for
+skill. Classify each action as `lead`, `michael` or `persistent_work`. Approve routine research within scope and select the first dependency-ready action. Verify Michael’s item approval or apply the orchestrator’s delegated Ads procedure for an eligible routine Persistent Work action. Ask Michael only for
 an exact consequential decision. A waiting consequential action does not block an independent
 Lead-authorised action.
 
@@ -71,7 +71,7 @@ Follow `${CLAUDE_PLUGIN_ROOT}/references/google-ads-departmental-delivery.md`. P
 
 ## Step 5: Execute approved tasks sequentially
 
-For a monthly flow, maintain one stable action register. The Lead can approve analysis. Each live edit requires Michael’s explicit approval through Hermes. Dispatch one approved action at a time using the departmental action packet. Every
+For a monthly flow, maintain one stable action register. The Lead can approve analysis. Use Michael’s explicit approval through Hermes for live edits outside verified Persistent Work delegation. Dispatch one approved action at a time using the departmental action packet. Every
 worker result must pass `google-ads-delivery-qa`; retain its evidence in the register. Follow the orchestrator’s single final receipt procedure for Ted. Never infer consequential approval from the scheduled run, report save or
 BasicOps task creation.
 

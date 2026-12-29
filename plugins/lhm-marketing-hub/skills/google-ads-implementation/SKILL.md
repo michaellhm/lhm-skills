@@ -1,6 +1,6 @@
 ---
 name: google-ads-implementation
-description: "Reconcile a Google Ads implementation brief and apply each separately approved AdPulse action with live verification. Use inside the Google Ads orchestrator for action-level execution and Ted desktop handbacks."
+description: "Reconcile a Google Ads implementation brief and apply each directly approved or delegated routine Ads action with live verification. Use inside the Google Ads orchestrator for action-level execution and Ted desktop handbacks."
 license: MIT
 ---
 
@@ -10,7 +10,7 @@ For a direct Ted or BasicOps request start with the [orchestrator](../google-ads
 
 ## Purpose
 
-Turn a Google Ads BasicOps task (usually a monthly review with proposed actions) into verified, logged account changes, with Michael approving every change.
+Turn a Google Ads BasicOps task (usually a monthly review with proposed actions) into verified, logged account changes, with a separate verified decision for every change.
 
 The review skills decide *what* should change. This skill does the *doing*:
 
@@ -33,7 +33,7 @@ Supporting references in this skill folder:
 
 ## Hard rules
 
-- **Nothing changes in the account without Michael's explicit approval for that item.** A proposal in a task, a review manifest or an AdPulse recommendation is not approval. Approval covers only the item it names.
+- **Verify direct item approval or an eligible [delegated Ads decision](../google-ads-orchestrator/references/delegated-ads.md).** Before executing a delegated change match the exact typed request and trusted source, then recheck current evidence, limits, locks and eligibility. A proposal in a task, a review manifest or an AdPulse recommendation is not approval. Approval covers only the item it names.
 - **Budget, bidding strategy, conversion settings and campaign pauses are always consequential.** Only Michael can approve them. Ask for them by name.
 - **Verify every change in Google Ads.** An AdPulse run with no errors is not proof. Read the change back with GAQL, or with a fresh Ted receipt for UI-only settings.
 - **Keep one register.** Use the authorised final receipt for the task. Never duplicate the broker’s message.
@@ -81,6 +81,8 @@ Before proposing anything, confirm the task still matches reality using the Goog
 - the campaign negatives and shared negative lists attached to each campaign, with member counts
 - the conversion actions: primary vs secondary, and included in conversions or not
 - the account default call conversion: `customer.call_reporting_setting.call_conversion_action`
+
+**Before proposing a performance pause**, follow the [two-period check](../google-ads-orchestrator/references/delegated-ads.md#compare-two-periods-before-any-delegated-performance-pause). Claude returns per-ID evidence for the last 90 complete account days versus the preceding 90 alongside the agreed strategy test. Include conversion timing, actual exposure and a reasoned keep, hold or pause decision for each candidate. Wait for the independent Persistent Work check before any delegated pause.
 
 **Report drift before acting.** Examples found on Any Stage Physio:
 
@@ -130,7 +132,7 @@ UI availability describes Google Ads itself. Check Ted’s installed operations 
 
 Follow `references/adpulse-actions.md`.
 
-1. Submit only the current individually approved action via `actionsQueueGoogle`. Keep its run ID.
+1. Submit only the current verified action with its personal or delegated decision via `actionsQueueGoogle`. Keep its run ID.
 2. Wait about 45-60 seconds, then check `actionRunInfo` for `ActionRunStatusRan` with an empty `errors` list.
 3. Verify each change with GAQL (keyword status, ad group status, shared set `member_count`, `campaign.bidding_strategy_type`, budget).
 4. Anything you can't read back (such as RSA final URLs): request a scoped readback through Ted.

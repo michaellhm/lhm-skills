@@ -2,6 +2,8 @@
 import json
 import sys
 
+from delegation import covered
+
 
 def text(value):
     return isinstance(value, str) and bool(value.strip())
@@ -38,6 +40,11 @@ def plan(register):
         if decision not in ('pending', 'approved', 'modified', 'deferred', 'rejected'):
             raise ValueError('Unknown decision')
         live = scope in ('manual_execution', 'consequential_approval')
+        authorised = (row.get('authority') == 'michael' and text(row.get('approval_ref')))
+        if row.get('authority') == 'persistent_work':
+            if not live:
+                raise ValueError('Delegated edits require live scope')
+            authorised = covered(register, row)
         if state in ('running', 'uncertain', 'qa'):
             bucket = 'reconcile'
         elif state == 'complete':
@@ -45,7 +52,7 @@ def plan(register):
                         and text(row.get('evidence')))
             if live:
                 verified = (verified and text(row.get('live_readback'))
-                            and row.get('authority') == 'michael' and text(row.get('approval_ref')))
+                            and authorised)
             bucket = 'verified' if verified else 'held'
         elif state not in ('not_started', 'waiting_approval', 'blocked', 'waiting_manual_execution'):
             raise ValueError('Unknown execution status')
@@ -54,8 +61,7 @@ def plan(register):
         elif state in ('blocked', 'waiting_manual_execution'):
             bucket = 'held'
         elif (decision != 'approved' or state == 'waiting_approval'
-              or (live and not (row.get('authority') == 'michael'
-                                and text(row.get('approval_ref'))))):
+              or (live and not authorised)):
             bucket = 'decisions'
         elif row.get('eligible') is not True:
             bucket = 'held'
