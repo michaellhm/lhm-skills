@@ -1,6 +1,6 @@
 {
   "name": "lhm-persistent-work",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Run a dated work queue with Chief of Staff, Google Ads, Web Delivery, Strategy and Automation Workshop. Verify execution and hand back each revision for review.",
   "author": {"name": "LHM Digital"},
   "keywords": ["planned-work", "operations", "review", "workflow"]
