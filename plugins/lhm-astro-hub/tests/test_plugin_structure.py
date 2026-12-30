@@ -89,6 +89,16 @@ class PluginStructure(unittest.TestCase):
             for bad in FORBIDDEN:
                 self.assertNotIn(bad, text, f"{f} references {bad}")
 
+    def test_shared_staging_rules(self):
+        reference = "references/cloudflare-staging.md"
+        for skill in ("client-repo-setup", "astro-build", "content-rollout", "website-delivery-qa"):
+            with self.subTest(skill=skill):
+                self.assertIn(reference, (PLUGIN_ROOT / "skills" / skill / "SKILL.md").read_text())
+        rules = (PLUGIN_ROOT / reference).read_text()
+        for rule in ("clientname.pages.dev", "push directly to `main`", "Git integration",
+                     "Direct Upload", "GitHub Actions", "explicit launch approval", "remote commit"):
+            self.assertIn(rule, rules)
+
     def test_links_resolve(self):
         link_re = re.compile(r"\]\(([^)\s]+)\)")
         root_re = re.compile(r"\$\{CLAUDE_PLUGIN_ROOT\}/([^\s)\"'`]+)")
