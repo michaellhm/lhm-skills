@@ -41,6 +41,8 @@ For a Planned Work Ads request record review or implementation intent before Ted
 
 ## Planned Work review and queue
 
+For a newly requested supervised Persistent Work day use the installed `lhm-persistent-work:chief-of-staff` in the owning Planned Work thread and `lhm-persistent-work:automation-workshop` in the separate Workshop thread. Resolve status first. Daily Flow receives review links. It does not dispatch on behalf of these threads. Preserve the original policy for existing queues, including pauses and expired windows. If the plugin is unavailable, keep a new request as a prepared, unsent plan. Never silently start a replacement schedule.
+
 For an explicitly authorised Persistent Work queue follow [review and advance](references/review-and-advance.md) on handback, resume and each supervisory check. Keep the same pending BasicOps review current for a new verified revision. For Workshop supervision use [supervised work](references/supervised-work.md) before each start and on each result. Report completed and missing actions separately and wait for the matching Workshop release before advancing to another job. Otherwise continue immediately while a person reviews the last task. Record the actual transition and verify each delivery independently. Keep ordinary scheduled sweeps and reconciliation read-only.
 
 For Google Ads execution use [the Planned Work Ads route](references/chat-roles.md#google-ads-follow-through). Check the orchestrator’s delegated Ads procedure before asking Michael for a routine decision. Keep the analysis receipt separate from implementation and verify each action before reporting it as done.

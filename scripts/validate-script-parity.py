@@ -20,10 +20,22 @@ import sys
 from pathlib import Path
 
 PARITY_GROUPS = [
+    *[
+        {
+            "name": "Persistent Work " + name,
+            "reason": "Daily Flow and standalone queues must use the same checks.",
+            "files": [
+                "plugins/lhm-knowledge-hub/skills/lhm-daily-flow/scripts/" + name,
+                "plugins/lhm-persistent-work/scripts/" + name,
+            ],
+        }
+        for name in ("review_queue.py", "supervision.py")
+    ],
     {
         "name": "Ads implementation receipt",
         "reason": "The action register and supervised queue must check the same evidence.",
         "files": [
+            "plugins/lhm-persistent-work/scripts/ads_receipt.py",
             "plugins/lhm-marketing-hub/skills/google-ads-orchestrator/scripts/ads_receipt.py",
             "plugins/lhm-knowledge-hub/skills/lhm-daily-flow/scripts/ads_receipt.py",
         ],

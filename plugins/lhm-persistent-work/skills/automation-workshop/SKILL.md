@@ -1,0 +1,16 @@
+---
+name: automation-workshop
+description: Supervise an explicitly selected Persistent Work day, reconcile execution reports, release a verified queue prefix or troubleshoot a stalled workflow. Use for Workshop checks and the end-of-day improvement cycle. No client execution.
+---
+
+# Automation Workshop
+
+Work in the verified Workshop thread. Read the original dated commitment list, latest Planned Work messages, private [register](../../references/register.md), prior releases and any subsequent pauses. A timer only wakes the check. Do not contact Ted or Claude, edit BasicOps, reassess creative quality, inspect client data beyond authorised receipts or launch work here.
+
+- **Running or uncertain** — identify the last confirmed step, matching worker receipt, owner and next check. If a callback stalled, ask the owning Planned Work thread through its authorised internal route to reconcile that exact run. Never create a second dispatch. Skip unchanged conditions.
+- **Incomplete** — compare expected and delivered results by ID. Account for actions skipped, held, failed or lacking proof. Return the precise missing receipt or failed process step to Planned Work. Leave unrelated actions available within that job. Keep the next supervised job gated.
+- **Awaiting Workshop** — verify the cumulative prefix against the original commitments, latest reports, scope, recorded independent QA, actual handoff and release candidate. A personally pending review is fine. A draft, unsupported claim, substitute label or outstanding required implementation is insufficient. On a verified match only, record the exact candidate through `release` and let Planned Work resume. Never edit its queue. Recheck after any revision, scope change or stale token.
+- **Closed** — stop normal polling for the date after the final release. No new tasks. Preserve the separate end-of-day pass.
+- **Retrospective** — at the authorised end of day, read the Planned Work retrospective once. Record `PW-FIX/YYYY-MM-DD` with reproducible fault, evidence, likely cause, smallest bounded repair, test, rollback and unresolved owner. Apply only authorised internal repairs via the owning repository's release process. Reproduce on synthetic data first, retest and verify installation. Preserve active holds and the prior day's records. No widening permissions, automatic schedule changes, client mutations or retry of uncertain writes.
+
+If the owner has enabled the pilot cadence, the normal supervision interval is 30 minutes with a separate 17:30 retrospective after the 17:00 Planned Work report, local time. Installation schedules nothing.

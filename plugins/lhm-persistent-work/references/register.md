@@ -1,0 +1,62 @@
+# Operating the local register
+
+Use Python 3.9+ on macOS or Linux. From a skill directory the entrypoint is `../../scripts/work.py`. Resolve it in the installed plugin, never relative to an arbitrary client checkout. Use a protected, local, unsynchronised private directory outside the plugin. Store references to evidence, never client documents or credentials. The helper performs no provider operations. It validates records, not the truth or authority of a receipt. Independently verify the sources and the actual caller at every step.
+
+## Open a day
+
+Use the user's approved local zone (Australia/Melbourne by default). Confirm the active time window and current thread from the host, including on resumes. Use a single writer per role. The original Planned Work thread owns init, pause, resume and record. The original Workshop thread alone owns release. Both may read status.
+
+```sh
+python3 -B scripts/work.py init "$PRIVATE_DIR" "$PLANNED_THREAD" < "$PRIVATE_PLAN"
+python3 -B scripts/work.py status "$PRIVATE_DIR" "$PLANNED_THREAD"
+```
+
+An example private plan for a synthetic day follows. Replace the references from the verified selection. Use the real stable task ID as a string.
+```json
+{
+  "workshop":"workshop-thread",
+  "selection":"dated-commitments-reference",
+  "jobs":[
+    {"task":"site","client":"demo","route":"web-delivery","intent":"prepare","outcome":"Private preview of two pages","pages":["/","/team/"]},
+    {"task":"review","client":"demo","route":"google-ads","intent":"review","customer":"1234567890","outcome":"Ranked diagnostic report"},
+    {"task":"plan","client":"demo","route":"strategy","intent":"prepare","outcome":"Compare two capacity plans"}
+  ]
+}
+```
+
+The optional required object maps additional agreed step IDs to check or private. For an authorised Ads implementation specify intent implement and required live IDs, e.g. `"required":{"GA-07":"live","coverage":"check"}`. Freeze the complete scope and preserve all recommendations, including no-ops, in the action register. Never use review to substitute for implementation. No live web release here.
+
+Each invocation uses today's PW-YYYY-MM-DD.json and separate .release.json in this directory. Never repurpose a pilot register. Use the original Daily Flow `scripts/review_queue.py --supervise YYYY-MM-DD THREAD_ID PATH` for its existing supervised days. Ordinary existing queues can use the bundled `scripts/review_queue.py` with their original stdin schema. Do not switch an active queue between policies.
+
+## Record one verified transition
+
+Run `python3 -B scripts/work.py COMMAND "$PRIVATE_DIR" "$ACTUAL_THREAD"` with one JSON object on stdin. For another timezone add `--zone Area/City` consistently. Read the status after any error. Use its current token on each write. Never retry blindly. A stale token is a conflict. The register starts paused. Pause or resume takes token and ref for the controlling instruction. No command schedules or launches work.
+
+For record always include token, task and op. The task must be the exact current parent. Supply only observed evidence. The response shows the next state.
+
+| Status | Operation and evidence |
+|---|---|
+| prepare | brief with ref to the scoped brief |
+| reserve | reservation with ref to the durable deduplication record |
+| reconcile_ted | ted with ref to the verified claim, even when resuming |
+| reconcile_claude | session with ref to the matched Claude session ID |
+| verify_context | context with ref to checked sources and client facts |
+| work | result with step and proof for one ready item |
+| blocked | unhold with step and verified resolution to resume |
+| resolve_gaps | gaps with an explicit gaps list, empty only after all actual gaps are settled |
+| handback | handback with six separate references for revision, qa, report, review, note and fyi |
+| await_workshop | Workshop verifies the cumulative prefix and runs release with token, through and inspection reference |
+| closed | Stop execution for this date |
+
+Example record payloads (substitute current values on every call):
+```json
+{"token":"current-token","task":"site","op":"result","step":"brain_qa","brain":"checked-brain-revision","proof":"independent-diff-review"}
+```
+```json
+{"token":"current-token","task":"site","op":"handback","revision":"build-id","qa":"qa-ref","report":"result-ref","review":"review-ref","note":"note-ref","fyi":"daily-flow-ref"}
+```
+
+- Web steps run in order. brain proof is the revision. brain_qa and rollout also take brain matching that revision. rollout proof is the build. rollout, desktop and mobile each take pages mapping every approved path to evidence. Both viewports require build matching rollout and distinct evidence. The handback revision must equal the verified rollout build.
+- Strategy runs sources, options and decision. Ads runs diagnosis and action_register. For a live Ads step, first record bind with step and scope from the approved orchestrator. Scope contains parent_id, action_id, customer_id, campaign_id, session, approval_ref, channel and exact change. Then record result with step, proof and receipt from the verified operator. See the synthetic receipt in tests/test_work.py. Never generate a receipt from a proposal. New live scope may invalidate a previous Workshop release. Recheck before executing.
+- Record hold with step and reason. Continue other ready steps. Use unhold only with a verified resolution. On failed checks use rework with step and reason to invalidate that result and downstream checks, retaining prior references. If Workshop returns an incomplete handback before release, Planned Work can record rework against the through parent with the correction reference, step and reason. Use step handback for a handoff-only repair. Never discard a verified write. Reconcile material changes to the frozen plan with the owner outside this helper. Do not silently reset the day.
+- Review the record before each new dispatch. A reservation means check the same run, never another send. If a job is partial, retain proof of successful actions and store the interim PW-RESULT independently. A pending personal review is compatible with handback. A required unexecuted change stays open.
