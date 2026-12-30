@@ -125,6 +125,8 @@ Monday coordination uses a separate receipt-gated board reconciliation after the
 - `lhm-astro-hub` — Astro website delivery: sitemap, prototype, build, client brain, content rounds (start with /lhm-astro-hub:start-astro)
 - `inner-pages-prototype` — Standard About, Services, service, condition and Contact prototype pages from an approved homepage, with homepage components, house section flows and no-repeat background rhythm.
 
+- `lhm-astro-hub:content-rollout` and `lhm-astro-hub:website-delivery-qa` — Verify service and condition detail pages against the original family prototypes before briefing and after rendering.
+
 ### Astro client website review releases (`lhm-astro-hub`)
 
 - `lhm-astro-hub:client-review-release` — Install portable client review skills, scan new/changed/pending pages, propose release questions for operator approval, preserve explicit client approvals and prepare GitHub/local-project instructions with three reusable quoted install, review and finish/share prompts for the verified client tool, preserving sender edits and verified sharing routes.
