@@ -158,8 +158,14 @@ def state(data, release):
         return dict(result, action="paused")
     if decision["action"] == "await_workshop":
         return dict(result, through=decision["candidate"]["through"])
+    # gate.check has validated the release against the whole completed prefix.
+    if decision["action"] == "closed":
+        return dict(result, monitor="stop", retired=release["through"])
     if not result["task"]:
         return result
+    if release and release["next"] == result["task"]:
+        result.update(monitor="follow_next", retired=release["through"],
+                      release_digest=release["digest"], selection=data["selection"])
     row = data["tasks"][result["task"]]
     result.update(route=row["route"], intent=row["intent"], holds=row.get("holds", {}))
     for key, step in (
@@ -411,12 +417,22 @@ def load(path):
 
 def wake(path, data, current, event, now):
     """Reserve one internal notice under the day lock. No network or queue edits."""
-    fields(event, ("source_turn", "permission_turn", "target", "session", "task", "kind"))
+    fields(event, ("source_turn", "permission_turn", "target", "task", "kind"))
     require(event["target"] == data["thread"], "Wrong Planned Work thread")
     require(event["task"] == current.get("task") and event["idle"] is True,
             "Wrong parent or owner busy")
     row = data["tasks"][event["task"]]
-    require(event["session"] == row.get("session"), "Wrong worker session")
+    advance = event["kind"] == "advance"
+    if advance:
+        require(current.get("monitor") == "follow_next" and current["action"] == "prepare"
+                and event.get("through") == current["retired"]
+                and event.get("release_digest") == current["release_digest"]
+                and event.get("selection") == current["selection"]
+                and event.get("session") is None and "reservation" not in row,
+                "Expected a released, unstarted next commitment")
+    else:
+        fields(event, ("session",))
+        require(event["session"] == row.get("session"), "Wrong worker session")
     start, end = (datetime.fromisoformat(event[k]) for k in ("start", "end"))
     require(all(t.tzinfo and t.date() == now.date() and t.utcoffset() == now.utcoffset()
                 for t in (start, end)) and now.date().isoformat() == data["date"]
@@ -424,7 +440,9 @@ def wake(path, data, current, event, now):
     steps = event["steps"]
     require(isinstance(steps, list) and all(map(gate.text, steps))
             and len(set(steps)) == len(steps), "Invalid steps")
-    if event["kind"] == "approval":
+    if advance:
+        require(steps == ["prepare"], "Advance only to preparation")
+    elif event["kind"] == "approval":
         require(current["action"] in ("blocked", "work") and steps
                 and set(steps) <= set(current["holds"]) & set(current["remaining"]),
                 "Approval must match outstanding holds")
@@ -434,7 +452,7 @@ def wake(path, data, current, event, now):
                 "Only handback may remain")
     # One source turn per parent and purpose, independent of changed tokens or step order.
     key = digest([data["date"], data["thread"], data["workshop"], event["task"],
-                  event["kind"], event["source_turn"]])
+                  event["kind"], None if advance else event["source_turn"]])
     file = path.with_suffix(".wake-" + key + ".json")
     require(not file.is_symlink(), "Unsafe wake path")
     if file.exists():
@@ -442,8 +460,13 @@ def wake(path, data, current, event, now):
         require(prior["key"] == key and prior["target"] == data["thread"],
                 "Reconcile wake record")
         return dict(action="reconcile", key=key, turn=prior.get("turn"))
-    notice = {k: event[k] for k in ("task", "session", "source_turn", "permission_turn",
+    notice = {k: event[k] for k in ("task", "source_turn", "permission_turn",
                                      "target", "kind", "steps", "token", "start", "end")}
+    if advance:
+        notice.update(through=current["retired"], release_digest=current["release_digest"],
+                      selection=current["selection"])
+    else:
+        notice["session"] = event["session"]
     notice.update(key=key, workshop=data["workshop"], at=now.isoformat())
     write(file, notice)
     return dict(action="notify_owner_once", **notice)

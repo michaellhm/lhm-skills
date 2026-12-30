@@ -13,11 +13,11 @@ Routing you to start now — read `${CLAUDE_PLUGIN_ROOT}/agents/start.md` and fo
 
 For expressly supervised commitments, use the installed Persistent Work plugin in its owning threads.
 
-- `lhm-persistent-work:chief-of-staff` resumes the original job after a verified decision, checks five-minute monitoring and coordinates delivery and review.
+- `lhm-persistent-work:chief-of-staff` coordinates delivery and review, resumes approved work and moves five-minute checks to the next commitment or stops them.
 - `lhm-persistent-work:google-ads` separates analysis from applied changes and checks independent Google readback.
 - `lhm-persistent-work:web-delivery` checks the Brain, exact rollout and desktop and mobile evidence.
 - `lhm-persistent-work:strategy` compares options and records decisions against client goals.
-- `lhm-persistent-work:automation-workshop` returns decisions to the owning chat once, supervises active takeovers and verifies completion before release.
+- `lhm-persistent-work:automation-workshop` verifies delivery, returns decisions and wakes the owner once for the next released commitment.
 
 
 `lhm-astro-hub:icon-design` — Required during every website prototype run: research brand-fit families, prefer solid people silhouettes, and build or extend one coherent SVG family with matching custom additions, licence records and visual previews.

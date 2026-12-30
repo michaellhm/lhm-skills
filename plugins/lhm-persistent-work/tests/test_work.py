@@ -340,6 +340,44 @@ class Flow(unittest.TestCase):
             clock.now.return_value = datetime.fromisoformat(DAY+"T12:30:00+11:00")
             return work.transact(self.root, DAY, who, "wake", args)
 
+    def test_stop_after_final_release_only(self):
+        self.start(WEB)
+        self.web()
+        self.finish()
+        self.assertNotIn("monitor", self.status)
+        self.release()
+        self.assertEqual(self.status["action"], "closed")
+        self.assertEqual(self.status["monitor"], "stop")
+        self.assertEqual(self.call("status", BOSS)["retired"], "site")
+        self.assertIsNone(self.status["task"])
+
+    def test_wake_only_released_successor_once(self):
+        self.start(WEB, PLAN, ADS)
+        self.web()
+        self.finish()
+        advance = dict(kind="advance", steps=["prepare"], selection="decision",
+                       task="plan", session=None, through="site")
+        with self.assertRaises(ValueError):
+            self.relay(**advance)
+        self.release()
+        self.assertEqual(self.status["monitor"], "follow_next")
+        advance.update(release_digest=self.status["release_digest"])
+        for wrong in (dict(through="ads"), dict(task="ads"), dict(session="session-ref"),
+                      dict(steps=["work"]), dict(selection="other"), dict(release_digest="old")):
+            with self.assertRaises(ValueError):
+                self.relay(**dict(advance, **wrong))
+        self.call("pause", ref="owner-stop")
+        with self.assertRaises(ValueError):
+            self.relay(**advance)
+        self.call("resume", ref="owner-resume")
+        notice = self.relay(**advance)
+        self.assertEqual(notice["action"], "notify_owner_once")
+        self.assertNotIn("session", notice)
+        self.assertEqual(self.relay(**advance, source_turn="later")["action"], "reconcile")
+        self.record("brief", ref="plan-only")
+        with self.assertRaises(ValueError):
+            self.relay(**advance)
+
     def test_approval_after_ended_turn(self):
         self.start(ADS)
         self.dispatch()
