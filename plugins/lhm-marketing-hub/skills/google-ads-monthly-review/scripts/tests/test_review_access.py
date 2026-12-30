@@ -15,7 +15,7 @@ class ReferenceTests(unittest.TestCase):
         self.assertEqual(pack.count('--- REFERENCE '), len(access.PACK))
         for token in ('monthly-learning-and-growth.md','monday-digest.md','monthly-checklist.md',
                       'adpulse-preflight.md','budgetCampaignBudgets(budgetId:', 'InsightInterface',
-                      'BLOCKED_CONVERTERS', 'offsetInfo', 'resultType:enabled_only'):
+                      'scan_meeting_summaries tool first', 'BLOCKED_CONVERTERS', 'offsetInfo', 'resultType:enabled_only'):
             self.assertIn(token, pack)
         self.assertNotIn('Return at most five ranked new tests', pack)
         self.assertNotIn('mutation {',pack)
