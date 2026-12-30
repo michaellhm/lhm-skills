@@ -310,11 +310,11 @@ plugins/lhm-system-ops/               # Governed CTO engineering and release ope
 
 ### [Persistent Work](plugins/lhm-persistent-work/README.md)
 
-- `lhm-persistent-work:chief-of-staff` adopts in-progress work, verifies five-minute checks and coordinates Ted, Claude and review.
+- `lhm-persistent-work:chief-of-staff` resumes the original job after a verified decision, checks five-minute monitoring and coordinates delivery and review.
 - `lhm-persistent-work:google-ads` separates analysis from applied changes and checks independent Google readback.
 - `lhm-persistent-work:web-delivery` checks the Brain, exact rollout and desktop and mobile evidence.
 - `lhm-persistent-work:strategy` compares options and records decisions against client goals.
-- `lhm-persistent-work:automation-workshop` checks progress every 15 minutes during authorised takeovers and verifies completion before release.
+- `lhm-persistent-work:automation-workshop` returns decisions to the owning chat once, supervises active takeovers and verifies completion before release.
 
 
 [Ted Ads pilot](plugins/lhm-system-ops/assets/ted-ads-pilot/README.md) tracks a single approved conversion change through login, recovery and independent verification.

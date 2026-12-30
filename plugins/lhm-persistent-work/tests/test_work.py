@@ -328,5 +328,65 @@ class Flow(unittest.TestCase):
         self.assertEqual(self.status["action"], "closed")
 
 
+    def relay(self, who=BOSS, **kw):
+        from unittest.mock import patch
+        from datetime import datetime
+        args = dict(task="ads", session="session-ref", kind="approval", target=OWNER,
+                    source_turn="decision", permission_turn="routing", idle=True,
+                    steps=["GA-01"], token=self.status["token"],
+                    start=DAY+"T09:00:00+11:00", end=DAY+"T16:55:00+11:00")
+        args.update(kw)
+        with patch.object(work, "datetime", wraps=datetime) as clock:
+            clock.now.return_value = datetime.fromisoformat(DAY+"T12:30:00+11:00")
+            return work.transact(self.root, DAY, who, "wake", args)
+
+    def test_approval_after_ended_turn(self):
+        self.start(ADS)
+        self.dispatch()
+        self.record("hold", step="GA-01", reason="operator")
+        original = self.status
+        notice = self.relay()
+        self.assertEqual(notice["action"], "notify_owner_once")
+        self.assertEqual(self.relay()["action"], "reconcile")
+        self.assertEqual(self.call("status"), original)
+        self.record("unhold", step="GA-01", resolution="verified by owner")
+        event = dict(key=notice["key"], turn="resumed", target=OWNER)
+        self.assertEqual(work.transact(self.root, DAY, BOSS, "ack-wake", event)["action"],
+                         "delivered")
+        with self.assertRaises(ValueError):
+            work.transact(self.root, DAY, BOSS, "ack-wake", dict(event, turn="retry"))
+        with self.assertRaises(ValueError):
+            self.relay()
+
+    def test_no_unsafe_wake(self):
+        self.start(ADS)
+        self.dispatch()
+        self.record("hold", step="GA-01", reason="operator")
+        for change in (dict(who=OWNER), dict(task="other"), dict(target=BOSS),
+                       dict(session="other"), dict(token="old"), dict(steps=["audit"]),
+                       dict(steps=[]), dict(idle=False), dict(permission_turn=""),
+                       dict(end=DAY+"T12:30:00+11:00"), dict(kind="handback", steps=["handback"])):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.relay(**change)
+        self.call("pause", ref="stop")
+        with self.assertRaises(ValueError):
+            self.relay()
+        self.assertFalse(list(self.root.glob("*.wake-*")))
+
+    def test_handback_does_not_replay_work(self):
+        self.start(WEB)
+        self.web()
+        args = dict(task="site", kind="handback", steps=["handback"])
+        self.assertEqual(self.relay(**args)["action"], "notify_owner_once")
+        self.record("gaps", gaps=[])
+        self.assertEqual(self.relay(**args)["action"], "reconcile")
+        self.finish()
+        with self.assertRaises(ValueError):
+            self.relay(**args)
+        self.release()
+        with self.assertRaises(ValueError):
+            self.relay(**args)
+
+
 if __name__ == "__main__":
     unittest.main()

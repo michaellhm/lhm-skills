@@ -23,3 +23,7 @@ Follow [the register instructions](references/register.md) and [the handoff proc
 Installing the plugin creates no schedules, accounts or background workers. A host may invoke the two owning chats on an explicitly authorised schedule. When you authorise monitoring at start or takeover, Chief of Staff [sets up or reuses a five-minute check](references/register.md#schedule-checks) in Planned Work. For active takeovers, request supervision in Workshop every 15 minutes. Each needs a host with thread scheduling and an approved end time. Use the approved local window and stop on pauses or completion. Never continue an expired pilot automatically.
 
 The local checks are portable. Live execution requires approved provider integrations. The LHM setup uses Daily Flow and System Ops for selection and grants, Project Hub for Ted and BasicOps, Claude for execution, the relevant Marketing, Astro or WordPress specialists and a separate reviewer. Other teams must map equivalent roles and tools, validate authority and use their own private workspace. Never include personal configuration or customer data in the package.
+
+## Decisions after a run ends
+
+When explicitly authorised to relay decisions, Workshop [returns the decision reference once](references/register.md#return-a-decision) to the original idle Planned Work conversation. That conversation verifies the user's answer and continues the same job within its original limits. This requires a host with permission to read and message that thread. Monitoring alone cannot run client operations.

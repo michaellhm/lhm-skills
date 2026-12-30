@@ -409,7 +409,61 @@ def load(path):
     return json.loads(path.read_text(), object_pairs_hook=gate.unique)
 
 
-def transact(directory, today, thread, command, event):
+def wake(path, data, current, event, now):
+    """Reserve one internal notice under the day lock. No network or queue edits."""
+    fields(event, ("source_turn", "permission_turn", "target", "session", "task", "kind"))
+    require(event["target"] == data["thread"], "Wrong Planned Work thread")
+    require(event["task"] == current.get("task") and event["idle"] is True,
+            "Wrong parent or owner busy")
+    row = data["tasks"][event["task"]]
+    require(event["session"] == row.get("session"), "Wrong worker session")
+    start, end = (datetime.fromisoformat(event[k]) for k in ("start", "end"))
+    require(all(t.tzinfo and t.date() == now.date() and t.utcoffset() == now.utcoffset()
+                for t in (start, end)) and now.date().isoformat() == data["date"]
+            and start <= now < end, "Outside local execution window")
+    steps = event["steps"]
+    require(isinstance(steps, list) and all(map(gate.text, steps))
+            and len(set(steps)) == len(steps), "Invalid steps")
+    if event["kind"] == "approval":
+        require(current["action"] in ("blocked", "work") and steps
+                and set(steps) <= set(current["holds"]) & set(current["remaining"]),
+                "Approval must match outstanding holds")
+    else:
+        require(event["kind"] == "handback" and steps == ["handback"]
+                and current["action"] in ("resolve_gaps", "handback"),
+                "Only handback may remain")
+    # One source turn per parent and purpose, independent of changed tokens or step order.
+    key = digest([data["date"], data["thread"], data["workshop"], event["task"],
+                  event["kind"], event["source_turn"]])
+    file = path.with_suffix(".wake-" + key + ".json")
+    require(not file.is_symlink(), "Unsafe wake path")
+    if file.exists():
+        prior = load(file)
+        require(prior["key"] == key and prior["target"] == data["thread"],
+                "Reconcile wake record")
+        return dict(action="reconcile", key=key, turn=prior.get("turn"))
+    notice = {k: event[k] for k in ("task", "session", "source_turn", "permission_turn",
+                                     "target", "kind", "steps", "token", "start", "end")}
+    notice.update(key=key, workshop=data["workshop"], at=now.isoformat())
+    write(file, notice)
+    return dict(action="notify_owner_once", **notice)
+
+
+def acknowledge(path, data, event):
+    fields(event, ("key", "turn", "target"))
+    key = event["key"]
+    require(re.fullmatch("[0-9a-f]{64}", key), "Invalid wake key")
+    file = path.with_suffix(".wake-" + key + ".json")
+    notice = load(file)
+    require(notice["key"] == key and notice["workshop"] == data["workshop"]
+            and notice["target"] == event["target"] == data["thread"]
+            and notice.get("turn", event["turn"]) == event["turn"], "Wrong acknowledgement")
+    notice["turn"] = event["turn"]
+    write(file, notice)
+    return dict(action="delivered", key=key, turn=event["turn"])
+
+
+def transact(directory, today, thread, command, event, *, zone="Australia/Melbourne"):
     import fcntl
     from datetime import date
 
@@ -449,6 +503,12 @@ def transact(directory, today, thread, command, event):
         current = state(data, release)
         if command == "status":
             return current
+        if command in ("wake", "ack-wake"):
+            require(thread == data["workshop"], "Only Workshop can relay a decision")
+            if command == "ack-wake":
+                return acknowledge(path, data, event)
+            require(event["token"] == current["token"], "Stale snapshot. Read status again")
+            return wake(path, data, current, event, datetime.now(ZoneInfo(zone)))
         require(event["token"] == current["token"], "Stale snapshot. Read status again")
         if command == "release":
             require(
@@ -514,7 +574,7 @@ def transact(directory, today, thread, command, event):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument(
-        "command", choices=["init", "status", "record", "release", "pause", "resume"]
+        "command", choices=["init", "status", "record", "release", "pause", "resume", "wake", "ack-wake"]
     )
     cli.add_argument("directory", type=Path)
     cli.add_argument("thread")
@@ -529,7 +589,7 @@ def main():
         )
         print(
             json.dumps(
-                transact(args.directory, today, args.thread, args.command, event)
+                transact(args.directory, today, args.thread, args.command, event, zone=args.zone)
             )
         )
     except (
