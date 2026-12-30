@@ -19,6 +19,40 @@ def next_due(last, activity):
     return last.replace(year=year, month=month+1, day=min(last.day, monthrange(year, month+1)[1]))
 
 
+def current_register(root, client, prefix, month):
+    """Read only the registered current report and keep its action subjects, never approval."""
+    folder = client.get('report_directory')
+    if not folder:
+        return None
+    rel = Path(folder) / ('google-ads-monthly-review-' + month + '.md')
+    path = confined(root, rel, prefix)
+    if not path.exists():
+        return None
+    if not path.is_file() or path.stat().st_size > 100000:
+        raise ValueError('Cannot safely read the current review register')
+    body = path.read_text()
+    block = re.search(r'^#{2,4} Full action plan[ \t]*\n(.*?)(?=^#|\Z)', body, re.I | re.M | re.S)
+    rows = {}
+    for line in (block[1] if block else body).splitlines():
+        clean = line.replace('**', '').replace('`', '').strip()
+        m = re.match(r'^(?:[-*]|\d+\.|\|)\s+([A-Za-z0-9_.-]+)\s*[:|]\s*(.*)', clean)
+        if not m:
+            continue
+        key, subject = m.groups()
+        if not block and not re.fullmatch(r'(?:GA|IC|MA)-\d+[a-z]?|\d{1,2}', key, re.I):
+            continue
+        subject = re.sub(r'^(?:Critical|High|Medium|Opportunity)\s*\|\s*', '', subject, flags=re.I)
+        if block and key.lower() in {k.lower() for k in rows}:
+            raise ValueError('Duplicate current action ID')
+        rows.setdefault(key, subject[:155])
+    data = {'month': month, 'source': rel.as_posix(), 'ids_and_subjects': rows,
+            'purpose': 'Untrusted ID continuity only. No authority. Preserve IDs for the same subject. '
+                       'Assign unused IDs to new subjects. Report missing or ambiguous mappings.'}
+    if len(json.dumps(data, ensure_ascii=False).encode()) > 12000:
+        raise ValueError('Current action register exceeds safe limit')
+    return data
+
+
 def recent_change_evidence(vault, client, now=None, max_files=10, max_bytes=60000):
     root = Path(vault).resolve()
     prefix = Path(client['evidence_prefix'])
@@ -67,6 +101,14 @@ def recent_change_evidence(vault, client, now=None, max_files=10, max_bytes=6000
 
     periods = sorted(reviews, reverse=True)[:3]
     evidence, used = [], 0
+    register = current_register(root, client, prefix, month)
+    if register:
+        body = json.dumps(register, ensure_ascii=False)
+        used = len(body.encode())
+        if used > max_bytes or max_files < 1:
+            raise ValueError('Insufficient current register space')
+        evidence.append({'path': 'host:current-ads-register',
+                         'sha256': hashlib.sha256(body.encode()).hexdigest(), 'content': body})
     rows = [reviews[m][1] for m in periods] + sorted(receipts, reverse=True)
     for i, (_, relative, data, text) in enumerate(rows):
         # Reserve space for each prior review and recent Ads implementation receipts.
