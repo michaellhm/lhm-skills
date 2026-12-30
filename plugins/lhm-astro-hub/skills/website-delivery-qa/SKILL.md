@@ -9,6 +9,8 @@ For client-specific work, first read [Client knowledge and working-file routing]
 
 # Website Delivery QA
 
+For clinic and suburb detail pages use [astro-location-pages](../astro-location-pages/SKILL.md) for the mini homepage flow, offer placement and rendered checks. Keep the real practice address on nearby suburb pages.
+
 For clinic websites run the [rendered copy check](scripts/check_clinic_copy.py) from the [clinic copy rules](../../references/clinic-copy.md) on the full build. Verify flagged pages and repeat the sweep on the deployed output.
 
 Independently verify the named Lead (`astro-lead`) and the required entry skill (`astro-sitemap`, `astro-prototype`, `astro-build`, `astro-form` or `site-launch-qa`), source and artefact readback, the correct specialist skill, the mutation boundary, relevant checks, and any publication's observed remote commit SHA, branch and Cloudflare deployment URL. Contract: [Website departmental delivery](../../references/website-departmental-delivery.md). Code under test is the Astro project in `site/` of the client repo. Do not repair during QA.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Astro Location Pages"
+  short_description: "Build and check clinic and suburb mini homepages"
+  default_prompt: "Use $astro-location-pages to build a location mini homepage from the approved site design and verified practice details."

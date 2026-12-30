@@ -7,6 +7,8 @@ description: Run a client Astro website's page content in rounds, from sitemap S
 
 # Content Rollout
 
+For clinic and suburb detail pages use [astro-location-pages](../astro-location-pages/SKILL.md) for the mini homepage flow, offer placement and rendered checks. Keep the real practice address on nearby suburb pages.
+
 Apply the [clinic copy rules](../../references/clinic-copy.md) before briefing and run the full-site wording check after building, including unchanged pages.
 
 Run a client website's content programme in rounds, with persistent page status. Discover the client's implementation instead of assuming paths. Follow the user's requested mode and scope: setup does not start writing pages automatically.

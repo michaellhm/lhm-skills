@@ -119,6 +119,8 @@ Monday coordination uses a separate receipt-gated board reconciliation after the
 
 ### Website (Astro)
 
+- `lhm-astro-hub:astro-location-pages` — Build local mini homepages for verified branches and nearby suburbs. Put the offer after common concerns, keep the actual clinic address clear and check every rendered location.
+
 - `blog-migration-plan` — Pre-migration blog inventory, GSC-led keep/update/combine/retire decisions, clinical/image review and draft 301/full-disposition CSVs; planning only, any target platform.
 
 - `astro-orchestrator` — Use `start-astro` and preview a Ted handover without dispatch. Check feedback with `update-content-brain` before `content-rollout`. Keep delegated draft decisions separate from client approval. Require a verified Brain and independent `website-delivery-qa`.

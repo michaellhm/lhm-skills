@@ -11,6 +11,8 @@ For client-specific work, first read [Client knowledge and working-file routing]
 
 # Inner Pages Prototype
 
+For clinic and suburb detail pages use [astro-location-pages](../astro-location-pages/SKILL.md) for the mini homepage flow, offer placement and rendered checks. Keep the real practice address on nearby suburb pages.
+
 Apply the [clinic copy rules](../../references/clinic-copy.md) to every prototype. Do not carry emergency prompts over from example pages.
 
 Turns an approved homepage prototype into five working inner pages that look like the homepage and follow LHM's standard flows. The design rules come from Michael's review of the first batch (Better Backs, December 2026). Apply them without being asked.
