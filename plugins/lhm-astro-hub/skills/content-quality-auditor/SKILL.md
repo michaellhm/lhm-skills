@@ -9,6 +9,8 @@ For client-specific work, first read [Client knowledge and working-file routing]
 
 # Content Quality Auditor
 
+Check clinic drafts against the [clinic copy rules](../../references/clinic-copy.md). Flag unsolicited triage advice even when copied from a reference.
+
 Runs the full CORE-EEAT 80-item benchmark across 8 dimensions to evaluate content quality for both GEO (AI citation potential) and SEO (search ranking strength).
 
 In a staged Content Department workflow, this skill is also the independent editorial QA gate defined in `${CLAUDE_PLUGIN_ROOT}/references/content-departmental-delivery.md`. The two modes are distinct:

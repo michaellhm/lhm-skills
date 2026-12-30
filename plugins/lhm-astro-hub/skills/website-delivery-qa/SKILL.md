@@ -9,6 +9,8 @@ For client-specific work, first read [Client knowledge and working-file routing]
 
 # Website Delivery QA
 
+For clinic websites run the [rendered copy check](scripts/check_clinic_copy.py) from the [clinic copy rules](../../references/clinic-copy.md) on the full build. Verify flagged pages and repeat the sweep on the deployed output.
+
 Independently verify the named Lead (`astro-lead`) and the required entry skill (`astro-sitemap`, `astro-prototype`, `astro-build`, `astro-form` or `site-launch-qa`), source and artefact readback, the correct specialist skill, the mutation boundary, relevant checks, and any publication's observed remote commit SHA, branch and Cloudflare deployment URL. Contract: [Website departmental delivery](../../references/website-departmental-delivery.md). Code under test is the Astro project in `site/` of the client repo. Do not repair during QA.
 
 Return exactly one verdict: `pass`, `correction_required`, `waiting_approval`, or `blocked`, with evidence. Missing entry-skill evidence is `correction_required`; unavailable destination or permission is `blocked`; prepared but unapproved publishing is `waiting_approval`. A production deploy without explicit approval is `correction_required`.

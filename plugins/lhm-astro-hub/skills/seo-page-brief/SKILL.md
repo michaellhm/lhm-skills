@@ -9,6 +9,8 @@ For client-specific work, first read [Client knowledge and working-file routing]
 
 # SEO Page Brief
 
+Apply the [clinic copy rules](../../references/clinic-copy.md) to clinic briefs. Keep triage research in the private review notes.
+
 Create page briefs only. Do not perform new keyword research, write finished page copy, implement code or choose the next production action.
 
 Read and follow the plugin-wide context, delivery artefact, anti-AI writing and SEO departmental delivery contracts. Read `${CLAUDE_PLUGIN_ROOT}/learnings/seo-learned.md`.
