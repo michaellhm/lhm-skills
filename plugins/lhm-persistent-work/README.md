@@ -27,3 +27,7 @@ The local checks are portable. Live execution requires approved provider integra
 ## Decisions after a run ends
 
 When explicitly authorised to relay decisions, Workshop [returns the decision reference once](references/register.md#return-a-decision) to the original idle Planned Work conversation. That conversation verifies the user's answer and continues the same job within its original limits. This requires a host with permission to read and message that thread. Monitoring alone cannot run client operations.
+
+## Finishing a job
+
+[After verified release](references/register.md#after-release), checks leave the finished task immediately. The owner continues the next authorised commitment. When the queue is empty both daytime checks stop. The scheduled end time is a cutoff. A pending personal review does not block the queue.
