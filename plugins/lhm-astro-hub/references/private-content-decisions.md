@@ -14,6 +14,7 @@ Work in an isolated, reversible local copy. Keep the original repo, review regis
 ## Decide the round separately
 
 - Reconcile the exact requested routes, existing drafts, protected pages and prior reviews. Match each destination to its sitemap row, keyword, audience, intent and H1. Resolve routine mapping errors from verified evidence. No extra pages.
+- Apply the [family template checks](../skills/content-rollout/SKILL.md#template-contract) before selecting a service or condition reference and again after the build. Delegated selection cannot turn a shorter draft into the family standard. Record the first full prototype separately from the working reference.
 - Inspect the relevant existing layout, components and responsive behaviour. Select and record the supported reference route and revision for each page family. Choose a batch when the mapping and layout hold across it. Otherwise test one representative page privately and review it before expanding. Never infer a design approval from a layout choice.
 - Log both decisions in the private work record. Include who delegated, who decided, the task, source and Brain revisions, scope, evidence, rationale, exclusions, rollback and acceptance checks. Identify the decision maker as Planned Work. Reuse only matching decisions. A change to sources, rules, scope or layout invalidates dependent decisions and tests. Respect subsequent holds. Resolve supported choices without asking the user to repeat them.
 

@@ -56,6 +56,16 @@ Publishing during staging means pushing to `main`; there are no round or review 
 
 ## Template contract
 
+**Validate the selection before the brief.** For every service or condition detail page, including subpages and delegated private rounds, trace the family to its first full service or condition prototype and the ordered recipe in `brain/Brand.md`. Compare the source component sequence with [the standard flow](../inner-pages-prototype/references/page-flows.md). Record the original route, revision, recipe, evidence and intended destinations separately from any proposed working reference. A later draft, directory, short enquiry page or sibling cannot replace the original through reuse, discovery or delegation. If a later reference differs, use the original unless the user explicitly authorised the specific variation for those routes. Never let the candidate supply its own baseline.
+
+Before writing, run this on saved builds for each standard family. After building, repeat with **every** candidate HTML file appended. Use the site's actual booking href and keep the original snapshot fixed.
+
+```sh
+python3 "${CLAUDE_PLUGIN_ROOT}/skills/content-rollout/scripts/check_family_flow.py" --booking "$BOOKING_HREF" "$ORIGINAL_HTML" "$REFERENCE_HTML"
+```
+
+A failed check blocks that reference or candidate. A passing colour rhythm alone cannot establish completeness. Also compare the ordered source components, section purposes, controls and responsive rendering. For an explicitly approved different recipe or a different renderer, record the precise exception and enforce the same comparisons against the approved contract using the site's own tests. Missing evidence for a claim limits the wording. Keep the section with supported information where possible, such as appointment details in place of an unverified offer, and request a decision if a section cannot be filled safely. Never silently shorten the layout.
+
 Inspect the selected URL's rendered desktop and mobile page and its source components. Record its URL, inspected revision and date, applicable pages and source files in `templates/<family>.md` (work root). Capture the ordered sections, form position, card counts and grids, spacing, backgrounds, media, FAQs, clinic cards, CTA placement, booking destination and responsive behaviour. Copy that structure across the selected pages, adapting subject wording and verified facts. Do not replace it with a generic outline or silently drop or reorder modules. Reuse the existing renderer and components. If a module is clinically inappropriate or unsupported, propose the specific exception and get the user's decision before producing it. Never copy an unsupported claim merely to match the template. Template changes to approved pages need explicit revision scope.
 
 ## Take SEO from the agreed sitemap
