@@ -4,7 +4,7 @@ A Claude Code plugin marketplace for structured marketing work sessions. Built b
 
 ## What This Is
 
-239 skills across fifteen Claude Code plugins (5 inbox, 69 marketing, 44 WordPress, 24 Astro, 19 GMB/local SEO, 10 content engine, 1 learn, 6 finance, 3 client updates, 2 skill ops, 30 project hub, 8 knowledge, 12 system operations, 1 loops skill and 5 Persistent Work skills) with a structured orchestration layer. The plugins enforce a consistent workflow: verify the client folder, load client context, route to the right skill, and save outputs in a predictable folder structure.
+240 skills across fifteen Claude Code plugins (5 inbox, 69 marketing, 44 WordPress, 25 Astro, 19 GMB/local SEO, 10 content engine, 1 learn, 6 finance, 3 client updates, 2 skill ops, 30 project hub, 8 knowledge, 12 system operations, 1 loops skill and 5 Persistent Work skills) with a structured orchestration layer. The plugins enforce a consistent workflow: verify the client folder, load client context, route to the right skill, and save outputs in a predictable folder structure.
 
 ## How It Works
 
@@ -272,7 +272,7 @@ plugins/lhm-astro-hub/                # Astro website delivery plugin
   .claude-plugin/plugin.json            # Plugin manifest
   agents/                               # astro-lead (stage detection, one stage at a time) and content (all writing)
   commands/start-astro.md               # /lhm-astro-hub:start-astro entry point
-  skills/                               # All 24 skills
+  skills/                               # All 25 skills
     astro-orchestrator/                 # Read-only Ted preview and private Brain and round decisions
     start-astro/                        # Stage detection and routing
     client-repo-setup/                  # One client repo with brain/, skills/, site/ and staging on main
@@ -281,6 +281,7 @@ plugins/lhm-astro-hub/                # Astro website delivery plugin
     icon-design/                        # Brand-fit family research, solid people silhouettes and matching custom icons for every prototype
     astro-prototype/                    # UI UX Pro Max-driven static prototype and brand style guide
     inner-pages-prototype/              # Standard inner pages with practical FAQs and clinic copy rules
+    astro-location-pages/               # Local mini homepages for real clinics and nearby suburbs
     astro-build/                        # Astro build and automatic Cloudflare Pages staging
     astro-form/                         # Contact form on Cloudflare Pages
     build-brain/                        # Website interview preparation/coaching and sourced client brain
@@ -369,7 +370,9 @@ plugins/lhm-system-ops/               # Governed CTO engineering and release ope
 
 ### Astro Hub
 
-**Astro Website Delivery** (24 skills)
+**Astro Website Delivery** (25 skills)
+
+[`astro-location-pages`](plugins/lhm-astro-hub/skills/astro-location-pages/SKILL.md) builds short homepages for real branches and nearby suburbs. Introduce the team, follow common concerns with the authorised offer, then cover services, local directions, FAQs and booking. Verify the real clinic address and section order on every rendered page.
 
 For shared staging, `client-repo-setup` and `astro-build` use [GitHub and Cloudflare staging](plugins/lhm-astro-hub/references/cloudflare-staging.md). Push checked work directly to `main`, prefer `clientname.pages.dev` and verify automatic deployments in `content-rollout` and `website-delivery-qa`.
 

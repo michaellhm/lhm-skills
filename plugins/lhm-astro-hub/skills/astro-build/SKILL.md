@@ -9,6 +9,8 @@ For client-specific work, first read [Client knowledge and working-file routing]
 
 # Astro Build
 
+For clinic and suburb detail pages use [astro-location-pages](../astro-location-pages/SKILL.md) for the mini homepage flow, offer placement and rendered checks. Keep the real practice address on nearby suburb pages.
+
 The build stage. Converts the approved plain-HTML prototype into a production Astro project in the `site/` folder of the client repo: structured components, typed content collections, SEO layer, sitemap, form wiring and deployment config.
 
 **Where things live.** The client repo (made by `client-repo-setup`) holds `README.md`, `brain/`, `skills/` and `site/`. The Astro project lives in `site/`, never at the repo root. Every `npm`, `astro` and `wrangler` command below runs from `site/`. Cloudflare Pages builds with root directory `site`.
@@ -577,7 +579,7 @@ const schema = {
 <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 ```
 
-For multi-location businesses: inject a per-location `LocalBusiness` block on each `locations/[slug].astro` page instead of site-wide.
+Use branch-specific `LocalBusiness` data only for verified physical locations. Nearby suburb pages retain the correct serving practice. Do not create a new entity for each catchment.
 
 ## Step 10: Sitemap and robots.txt
 
