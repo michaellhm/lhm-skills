@@ -105,7 +105,7 @@ git branch -M main
 git push -u origin main
 ```
 
-All later work during staging pushes straight to `main`. There are no round or review branches.
+For shared staging use [GitHub and Cloudflare staging](../../references/cloudflare-staging.md). Push checked changes directly to `main`. Record the intended `clientname.pages.dev` address and hand off to `astro-build` for automatic deployment once `site/` builds. An empty scaffold is not a deployed site.
 
 ## Step 8: Record the repo URL
 

@@ -118,7 +118,7 @@ Every card needs an image. Look in the site's existing image folders for a fitti
 
 ## Publish and verify after the deploy (do not skip)
 
-1. One commit per page or batch, message listing the pages. Push to `main`.
+1. For shared staging follow [GitHub and Cloudflare staging](../../references/cloudflare-staging.md). Commit each checked page or batch directly to `main` in the client repo and push. Confirm the automatic deploy is connected.
 2. Wait for the Cloudflare Pages deploy for that commit to complete with success (for example via the commit's check runs with `gh api`, or the Pages dashboard). A 404 before the deploy finishes is not a bug.
 3. Only then curl every new URL on the preview domain. Confirm 200, the expected FAQ items, every card image URL returning 200, and the parent links resolving.
 4. If a URL still fails after a successful deploy, fix it and push again. Never email a broken link. Report queued or failed deploys accurately and verify the remote SHA.

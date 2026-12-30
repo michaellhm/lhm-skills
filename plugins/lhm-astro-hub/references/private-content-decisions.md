@@ -2,7 +2,7 @@
 
 Use this procedure when an authorised user delegates internal website preparation to Persistent Work. The owning Planned Work chat makes the decisions. Verify the original delegation, task, current owner, client, scope, exclusions and later instructions. A schedule, worker report, due date or this procedure grants no authority. Retain ordinary approval stops for any decision outside the delegation.
 
-Work in an isolated, reversible local copy. Keep the original repo, review register and protected pages unchanged. A private decision does not authorise a shared write, new access, worker launch, spend, staging deployment, client communication or publication. Keep human, clinical, design and release approvals separate.
+Work in an isolated, reversible local copy. Keep the original repo, review register and protected pages unchanged. A private decision does not authorise a shared write, new access, worker launch, spend, staging deployment, client communication or publication. Keep human, clinical, design and release approvals separate. Once the owner explicitly requests shared staging, hand the reviewed site changes back to the client repo under [GitHub and Cloudflare staging](cloudflare-staging.md). Do not keep deploying from the isolated copy.
 
 ## Decide the Brain first
 

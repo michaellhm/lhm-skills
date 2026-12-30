@@ -1,6 +1,6 @@
 ---
 name: astro-build
-description: "Build the Astro website in the client repo's site/ folder from the approved plain-HTML prototype. Use this when the user says 'build the Astro site', 'convert the prototype to Astro', 'astro build', 'scaffold the Astro project', 'convert to Astro', 'build out the Astro pages', or 'start the build stage'. Requires the approved prototype from astro-prototype at lhm-prototype/<client>/ and the client repo from client-repo-setup. Converts prototype sections to .astro components, extracts copy to content collections, wires up SEO, sitemap and robots.txt, asks the form question and hands off to astro-form, then configures Cloudflare Pages (root directory site) and deploys staging from main. Production deploy needs explicit approval."
+description: "Build the Astro website in the client repo's site/ folder from the approved plain-HTML prototype. Use this when the user says 'build the Astro site', 'convert the prototype to Astro', 'astro build', 'scaffold the Astro project', 'convert to Astro', 'build out the Astro pages', 'start the build stage', 'set up Cloudflare Pages', 'GitHub auto deploy', or 'deploy staging from main'. For deployment-only requests use Step 12 on the existing build. A new build requires the approved prototype from astro-prototype at lhm-prototype/<client>/ and the client repo from client-repo-setup. Converts prototype sections to .astro components, extracts copy to content collections, wires up SEO, sitemap and robots.txt, asks the form question and hands off to astro-form, then configures Cloudflare Pages (root directory site) and deploys staging from main. Production deploy needs explicit approval."
 ---
 ## Client file routing
 
@@ -641,15 +641,10 @@ Create `public/_redirects` for any URL redirects (old site URLs → new slugs):
 
 **Deploying to Cloudflare Pages:**
 
-1. Make sure the work is committed and pushed to `main` of the client repo (`git push origin main`). During staging, all deploys come from pushing `main`. There are no review branches.
-2. In the Cloudflare Pages dashboard: Connect to Git, then select the client repo.
-3. Build settings:
-   - Root directory: `site`
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-   - Deploy command: empty / not used
-   - Node version: match local (set via environment variable `NODE_VERSION`)
-4. Deploy and verify the `*.pages.dev` staging URL loads correctly. The `functions/` folder for `astro-form` lives in `site/functions/` so Pages picks it up with the same root directory.
+Follow [GitHub and Cloudflare staging](../../references/cloudflare-staging.md) before the first staging push and whenever the target changes. Prefer `clientname.pages.dev` when available. Verify the deployment of the actual GitHub `main` commit.
+
+- New Pages project: Connect to Git, select the client repo, enable automatic deployments from `main`, set root `site`, build `npm run build`, output `dist`, leave the deploy command empty and match local Node via `NODE_VERSION`. Pages discovers `site/functions/` under this root.
+- Existing Direct Upload project: preserve the agreed hostname and deploy from `main` through GitHub Actions and Wrangler. Preserve any existing Functions, redirects and staging safeguards.
 
 > **Deployment warnings:**
 > - Do NOT add `npx wrangler deploy`, `npx wrangler pages deploy`, `true`, or `echo ok` as a deploy command in Cloudflare for Git-connected projects. Use the Pages Git integration build command + output directory only. Mixing both deploy paths causes conflicts.

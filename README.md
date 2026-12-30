@@ -275,13 +275,13 @@ plugins/lhm-astro-hub/                # Astro website delivery plugin
   skills/                               # All 24 skills
     astro-orchestrator/                 # Read-only Ted preview and private Brain and round decisions
     start-astro/                        # Stage detection and routing
-    client-repo-setup/                  # Single GitHub repo per client with brain/, skills/ and site/
+    client-repo-setup/                  # One client repo with brain/, skills/, site/ and staging on main
     astro-sitemap/                      # Approved sitemap as an interactive HTML plan
     blog-migration-plan/                # Evidence-led legacy blog decisions and draft redirect CSVs
     icon-design/                        # Brand-fit family research, solid people silhouettes and matching custom icons for every prototype
     astro-prototype/                    # UI UX Pro Max-driven static prototype and brand style guide
     inner-pages-prototype/              # Standard About, Services, service, condition and Contact pages from the homepage prototype
-    astro-build/                        # Astro site built from the approved prototype
+    astro-build/                        # Astro build and automatic Cloudflare Pages staging
     astro-form/                         # Contact form on Cloudflare Pages
     build-brain/                        # Website interview preparation/coaching and sourced client brain
     update-content-brain/               # Review sourced feedback and refresh approved Brain rules
@@ -370,6 +370,8 @@ plugins/lhm-system-ops/               # Governed CTO engineering and release ope
 ### Astro Hub
 
 **Astro Website Delivery** (24 skills)
+
+For shared staging, `client-repo-setup` and `astro-build` use [GitHub and Cloudflare staging](plugins/lhm-astro-hub/references/cloudflare-staging.md). Push checked work directly to `main`, prefer `clientname.pages.dev` and verify automatic deployments in `content-rollout` and `website-delivery-qa`.
 
 Service and condition rounds check the full original family layout before writing and again on the rendered pages. For website feedback, verify the sources, run `update-content-brain` and independently check an applied or unchanged Brain before `content-rollout`. Assess legacy migrations first. For delegated drafts follow [private content decisions](plugins/lhm-astro-hub/references/private-content-decisions.md) for supported Brain, template and batch choices before human review. Check actual specialist runs and candidate evidence in `website-delivery-qa`. `astro-orchestrator` previews Ted’s next action for a website and prepares the build owner’s review decision without dispatch. Canonical `/lhm-astro-hub:start-astro` entry and `astro-lead` Department Lead detect the stage a client's site is at and run one stage at a time, stopping at every approval. Stages: single client GitHub repo setup (`client-repo-setup`), approved sitemap (`astro-sitemap`), UI UX Pro Max-driven static prototype and brand style guide (`astro-prototype`) with mandatory brand-fit family research, solid human silhouette defaults, matching custom extensions, comparison previews and registers (`icon-design`) on every prototype run, the standard five inner prototype pages with house section flows and background rhythm (`inner-pages-prototype`), Astro build from the approved prototype (`astro-build`), Cloudflare Pages contact form (`astro-form`), website onboarding interview preparation and live coaching, then client brain from Fathom calls and approved copy, with sourced mission/vision/values in Profile and client confirmation tracked in To Confirm (`build-brain`, `update-content-brain`), content rounds (`content-rollout`) with all writing handed to the `content` agent, client review release with reusable quoted install, review and finish/share email prompts for the verified client tool (`client-review-release`) and launch QA (`site-launch-qa`, `website-delivery-qa`). Legacy blog rebuilds use `blog-migration-plan` for current/historical inventories, verified GSC evidence, clinical/image flags, keep/update/combine/retire decisions and non-deployable redirect drafts across Astro or other target platforms. Supporting content and SEO skills: `copywriting`, `keyword-research`, `seo-page-brief`, `seo-content-writer`, `seo-delivery-qa`, `content-quality-auditor`, `taya-question-discovery` and `client-update-email`.
 
