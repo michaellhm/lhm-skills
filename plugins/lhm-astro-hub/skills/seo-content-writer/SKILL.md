@@ -9,6 +9,8 @@ For client-specific work, first read [Client knowledge and working-file routing]
 
 # SEO Content Writer
 
+For clinic websites follow the [clinic copy rules](../../references/clinic-copy.md), including FAQs, metadata and structured data.
+
 ## Step 0: Context
 
 Read `brain/Profile.md` (the hub; follow its For the AI steps), `brain/Content Rules.md`, `brain/AHPRA Compliance.md` and the relevant `brain/topics/` note from the client repo; every rule in Content Rules is mandatory. The brain replaces `client_profile.md` and `playbook.md` as the voice source. Treat a Content Rules conflict with this skill's defaults as a Content Rules win.

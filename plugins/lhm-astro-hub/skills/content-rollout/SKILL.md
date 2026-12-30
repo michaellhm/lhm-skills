@@ -7,6 +7,8 @@ description: Run a client Astro website's page content in rounds, from sitemap S
 
 # Content Rollout
 
+Apply the [clinic copy rules](../../references/clinic-copy.md) before briefing and run the full-site wording check after building, including unchanged pages.
+
 Run a client website's content programme in rounds, with persistent page status. Discover the client's implementation instead of assuming paths. Follow the user's requested mode and scope: setup does not start writing pages automatically.
 
 ## Planned Work private rounds

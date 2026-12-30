@@ -12,7 +12,7 @@ Source: Michael Colman's review of the first inner-page batch built from an appr
   - **Services grid** (`.bento` / `.svc`): the Services page uses the homepage "How we help" cards exactly, the same items and text. *Feedback: extra cards ("Kids", "Not sure? Call us") looked awkward.*
   - **Condition cards** (`.cond`): white cards on beige, as on the homepage.
   - **First visits** (`.outcome` image plus numbered `.ticks`), **CTA card** (`.cta`), **FAQ** (`details/summary`), **footer**.
-- Only one new colour pair is allowed: an alert pair for urgent-care notices.
+- Reuse the existing palette. Follow the [clinic copy rules](../../../references/clinic-copy.md) for patient-facing content.
 
 ## 2. No side callout boxes
 
@@ -47,7 +47,7 @@ Source: Michael Colman's review of the first inner-page batch built from an appr
 ## 6a. What we work towards (section 3): goals split
 
 - Mist band, two columns at 960px and up (`goals-split`), centred vertically.
-- Left: section head with lead ("We want you to leave knowing..."); `h3` "What we aim for"; round-tick list (`.tick-list`, brand-colour circle with a white tick) of four functional goals; small note that results vary; optional `h3` "Who we often see" with one paragraph; then, above a thin rule, one urgent line (`.goals-urgent`) linking to the FAQ's "When is it urgent?" answer.
+- Left: section head with lead ("We want you to leave knowing..."); `h3` "What we aim for"; round-tick list (`.tick-list`, brand-colour circle with a white tick) of four functional goals; small note that results vary; optional `h3` "Who we often see" with one paragraph.
 - Right: one tall clinic photo (4:5 at desktop, 4:3 when stacked), rounded corners and a soft shadow. Never the unlicensed or stock hero.
 - No callout boxes for "who it suits"; it is plain text in the left column. Reference CSS: [assets/inner-pages-additions.css](../assets/inner-pages-additions.css) (ruled columns and goals split block).
 

@@ -1,8 +1,6 @@
 /* inner-pages-prototype: append this block to the CSS copied from the approved homepage.
-   It only uses the homepage tokens (--ink, --text-2, --navy-900, --navy-700, --cyan, --cyan-deep, --cyan-soft, --mist, --sand, --line, --white, --display, --body)
-   plus one alert pair. Rename tokens if the homepage uses different names. Reference: Better Backs, lhm-prototype commit e85418a. */
-/* ===== Inner-page additions (8 December 2026 batch). Reuses homepage tokens; adds one alert pair for safety notices. ===== */
-:root{--alert:#9B2C2C;--alert-soft:#FBF1F1}
+   It only uses the homepage tokens (--ink, --text-2, --navy-900, --navy-700, --cyan, --cyan-deep, --cyan-soft, --mist, --sand, --line, --white, --display, --body). Rename tokens if the homepage uses different names. Reference: Better Backs, lhm-prototype commit e85418a. */
+/* ===== Inner-page additions (8 December 2026 batch). Reuses homepage tokens. ===== */
 .i use{pointer-events:none}
 nav a[aria-current="page"]{color:var(--cyan-deep);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 .head-actions{display:flex;align-items:center;gap:12px}
@@ -64,8 +62,6 @@ nav a[aria-current="page"]{color:var(--cyan-deep);text-decoration:underline;text
 .callout h3{display:flex;gap:10px;align-items:center}
 .callout p,.callout li{color:var(--text-2)}
 .callout ul{margin:0;padding-left:1.2em;display:grid;gap:6px}
-.callout.urgent{border-left-color:var(--alert);background:var(--alert-soft)}
-.callout.urgent h3 .i{color:var(--alert)}
 
 .cost-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .cost{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:26px;display:grid;gap:8px;align-content:start}
@@ -176,4 +172,3 @@ header.site nav .sub a:hover{background:var(--mist)}
 .tick-list li{position:relative;padding-left:36px}
 .tick-list li::before{content:"";position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;background:var(--navy-700) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat}
 .small-note{font-size:.875rem;color:var(--text-2)}
-.goals-urgent{margin-top:32px;padding-top:24px;border-top:1px solid var(--line);color:var(--text-2)}

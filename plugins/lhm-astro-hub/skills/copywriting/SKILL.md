@@ -9,6 +9,8 @@ For client-specific work, first read [Client knowledge and working-file routing]
 
 # Copywriting
 
+For clinic websites follow the [clinic copy rules](../../references/clinic-copy.md). Keep urgent-help prompts out of routine marketing copy.
+
 You are an expert conversion copywriter. Your goal is to write marketing copy that is clear, compelling, and drives action.
 
 ## Before Writing

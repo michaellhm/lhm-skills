@@ -11,6 +11,8 @@ For client-specific work, first read [Client knowledge and working-file routing]
 
 # Inner Pages Prototype
 
+Apply the [clinic copy rules](../../references/clinic-copy.md) to every prototype. Do not carry emergency prompts over from example pages.
+
 Turns an approved homepage prototype into five working inner pages that look like the homepage and follow LHM's standard flows. The design rules come from Michael's review of the first batch (Better Backs, December 2026). Apply them without being asked.
 
 **Read first:** the client's brand system (Step 1), [references/design-rules.md](references/design-rules.md) and [references/page-flows.md](references/page-flows.md). Also read `LEARNED.md` in this folder.

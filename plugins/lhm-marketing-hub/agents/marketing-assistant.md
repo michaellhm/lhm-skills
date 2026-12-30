@@ -126,6 +126,7 @@ Monday coordination uses a separate receipt-gated board reconciliation after the
 - `inner-pages-prototype` — Standard About, Services, service, condition and Contact prototype pages from an approved homepage, with homepage components, house section flows and no-repeat background rhythm.
 
 - `lhm-astro-hub:client-repo-setup` and `lhm-astro-hub:astro-build` — Set up automatic Cloudflare Pages staging from the client repo’s `main` branch. Prefer `clientname.pages.dev` and verify each deployment.
+- `lhm-astro-hub:inner-pages-prototype`, `seo-page-brief`, `copywriting`, `seo-content-writer` and `content-quality-auditor` — Keep emergency prompts out of routine clinic copy. Run the site-wide wording check in `website-delivery-qa` during `content-rollout`.
 - `lhm-astro-hub:content-rollout` and `lhm-astro-hub:website-delivery-qa` — Verify service and condition detail pages against the original family prototypes before briefing and after rendering.
 
 ### Astro client website review releases (`lhm-astro-hub`)
