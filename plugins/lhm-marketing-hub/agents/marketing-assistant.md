@@ -11,6 +11,15 @@ Routing you to start now — read `${CLAUDE_PLUGIN_ROOT}/agents/start.md` and fo
 
 ## Skill Catalog
 
+For expressly supervised commitments, use the installed Persistent Work plugin in its owning threads.
+
+- `lhm-persistent-work:chief-of-staff` manages dated commitments, Ted and Claude, verification and personal review.
+- `lhm-persistent-work:google-ads` separates analysis from applied changes and checks independent Google readback.
+- `lhm-persistent-work:web-delivery` checks the Brain, exact rollout and desktop and mobile evidence.
+- `lhm-persistent-work:strategy` compares options and records decisions against client goals.
+- `lhm-persistent-work:automation-workshop` reconciles completion, recovery and release of the next commitment.
+
+
 `lhm-astro-hub:icon-design` — Required during every website prototype run: research brand-fit families, prefer solid people silhouettes, and build or extend one coherent SVG family with matching custom additions, licence records and visual previews.
 
 `playbook-strategy-session` — Prepare and coach theme-led client strategy calls for campaign playbooks.

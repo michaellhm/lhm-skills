@@ -1,0 +1,25 @@
+# Persistent Work
+
+Five coordinated skills for Codex and Claude Code. Chief of Staff runs a selected queue in Planned Work. The specialists check Google Ads, web delivery or strategy against the agreed outcome. Automation Workshop releases the next commitment after checking completion evidence. Personal sign-off can happen later.
+
+## Try it locally
+
+From the plugin directory, run `python3 -B -m unittest discover -s tests -v` with Python 3.9+ on macOS or Linux. The tests create temporary registers and simulate a three-job day, interruptions, corrections and verified handoffs. No network or credentials are required.
+
+Start in the original Planned Work thread with a request such as “Use Persistent Work to prepare today's selected tasks in order. Show the intended outcomes and blockers. Keep the queue paused.” In the separate Workshop thread ask “Use Automation Workshop to check today's execution reports and show what's missing.” Verify the actual thread identities and private directory on each invocation.
+
+| Skill | Scope |
+|---|---|
+| [Chief of Staff](skills/chief-of-staff/SKILL.md) | Dated queue, duplicate prevention, handoff and review |
+| [Google Ads](skills/google-ads/SKILL.md) | Account evidence, action scope, write verification |
+| [Web Delivery](skills/web-delivery/SKILL.md) | Content source, rollout, per-page browser checks |
+| [Strategy](skills/strategy/SKILL.md) | Options, trade-offs and measurable decisions |
+| [Automation Workshop](skills/automation-workshop/SKILL.md) | Process checks, recovery, release and retrospective |
+
+## Operation
+
+Follow [the register instructions](references/register.md) and [the handoff procedure](references/handoff.md). The helper persists the date, commitments, references, reservations, holds, revisions and release evidence locally. It checks the supplied data. It cannot authenticate the caller, attest to the underlying evidence or grant permissions. Use one trusted host with protected storage, keeping real records outside this repository.
+
+Installing the plugin creates no schedules, accounts or background workers. A host may invoke the two owning chats on an explicitly authorised schedule. Suggested starting intervals are five minutes for active work and thirty minutes for supervision. Use the approved local window and stop on pauses or completion. Never continue an expired pilot automatically.
+
+The local checks are portable. Live execution requires approved provider integrations. The LHM setup uses Daily Flow and System Ops for selection and grants, Project Hub for Ted and BasicOps, Claude for execution, the relevant Marketing, Astro or WordPress specialists and a separate reviewer. Other teams must map equivalent roles and tools, validate authority and use their own private workspace. Never include personal configuration or customer data in the package.
