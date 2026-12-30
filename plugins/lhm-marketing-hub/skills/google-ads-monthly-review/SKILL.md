@@ -20,6 +20,10 @@ Analyse Google Ads account performance, determine the performance zone and measu
 run the mandatory diagnostic specialists, and return the full ranked action plan. Only the executive summary shows up to five. The
 persistent `google-ads` Lead owns authority classification, sequencing and subsequent implementation.
 
+## Scheduled evidence and delivery
+
+In the scheduled worker use the supplied versioned reference pack in place of opening local files. Invoke the actual specialist skills as usual. Apply [AdPulse detail checks](references/adpulse-detail.md) and [monthly learning and growth](references/monthly-learning-and-growth.md). The host supplies the same-month register separately from the three earlier monthly reviews. Retain the IDs of existing subjects. Put any explanation under a separate heading after the full action list. Use the [delivery rules](references/existing-review.md) for the separate Codex delivery step.
+
 ## Monthly operating rules
 
 Read [Monthly priorities](references/monthly-priorities.md) before analysis. This is the required frequency, coverage and output contract for monthly runs. Include the three previous Ads reviews and relevant implementation evidence. Keep unrelated project context out. Scheduled delivery ends at the verified BasicOps handoff.
