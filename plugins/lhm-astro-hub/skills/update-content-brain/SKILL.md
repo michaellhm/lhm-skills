@@ -4,6 +4,8 @@ description: "Update the client's brain from approved pages and the client's own
 ---
 # Update the content brain
 
+Apply the [page writing guide](../../references/page-writing.md) when analysing website feedback. Record the wording change, reason, client source, scope and example in Content Rules. Separate layout and booking behaviour from voice. A preference for one page or an internal staging edit is insufficient evidence of a brand-wide client instruction. Preserve existing approvals. If updating a legacy Brain, add missing Website writing guidance from the scaffold under the existing approval process.
+
 The brain (`brain/` in the client repo) is what future content rounds read before writing. This skill keeps it current by learning from what the client approved and what the client changed themselves. It preserves the difference between an accepted writing pattern, a demonstrated preference and a page-specific fact.
 
 **Only commits made by the client's GitHub identity count as learning evidence.** LHM commits, including LHM edits made at the client's request, are never evidence of client preference. They are visible context at most. The client's own approvals, answers and review comments in the register are evidence of what they decided.

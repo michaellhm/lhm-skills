@@ -8,6 +8,8 @@ For client-specific work, first read [Client knowledge and working-file routing]
 
 # Start Astro
 
+Before reserving a hostname or proposing the first shared preview, read [Cloudflare staging](../../references/cloudflare-staging.md). Use native Pages Git integration for new sites. For writing or briefing, use the [page writing guide](../../references/page-writing.md) to select the page family and voice evidence.
+
 Detect the stage, report it, then hand to the right skill. The orchestration lives in `${CLAUDE_PLUGIN_ROOT}/agents/astro-lead.md`; this skill is the entry and the stage detector.
 
 For website onboarding/interview preparation, route directly to `build-brain` interview mode before stage detection; a repo or prototype is not required for preparation.

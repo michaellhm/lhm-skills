@@ -9,6 +9,8 @@ For client-specific work, first read [Client knowledge and working-file routing]
 
 # Content Quality Auditor
 
+For Astro pages apply the [page writing guide](../../references/page-writing.md) in review mode. Compare the exact draft against the family, client examples and CTA. Identify specific lines showing the client’s voice and how the team can help. Flag administrative openings, narrow audience assumptions, cloned sibling text, stock questions and invented processes. Return bounded corrections. Flag missing evidence separately.
+
 Check clinic drafts against the [clinic copy rules](../../references/clinic-copy.md). Flag unsolicited triage advice even when copied from a reference.
 
 Runs the full CORE-EEAT 80-item benchmark across 8 dimensions to evaluate content quality for both GEO (AI citation potential) and SEO (search ranking strength).

@@ -9,6 +9,8 @@ For client-specific work, first read [Client knowledge and working-file routing]
 
 # SEO Page Brief
 
+Before choosing headings apply the [page writing guide](../../references/page-writing.md). For each Astro route run the mapped skill’s planning steps. Add the family, skill and flow, reader decision, Brain revision, sourced voice examples and language choices, what the team can do and the agreed action and URL to the private brief. For a location detail invoke `astro-location-pages` even if the keyword includes a service. Preserve directories. Return any conflict before handoff.
+
 Apply the [clinic copy rules](../../references/clinic-copy.md) to clinic briefs. Keep triage research in the private review notes.
 
 Create page briefs only. Do not perform new keyword research, write finished page copy, implement code or choose the next production action.

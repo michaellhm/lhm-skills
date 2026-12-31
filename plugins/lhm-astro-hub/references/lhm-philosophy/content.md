@@ -13,11 +13,11 @@ Never produce a word of content without first understanding:
 - What action do we want them to take after reading?
 - What does the client want to say vs what does the audience need to hear?
 
-Ask these questions even if the user thinks they've already answered them. Vague briefs produce vague content.
+For Astro pages, use the [page writing guide](../page-writing.md). Take answers from the accepted brief and client Brain first. Ask only about missing decisions. Keep the client’s voice and actual process through every pass.
 
 ## Research before brief
 
-After the interview, offer research options before writing the brief:
+Use accepted research when it covers the brief. For unresolved questions, offer targeted research before briefing.
 - "Want me to run keyword research to find the right angle for this?"
 - "Want me to run TAYA question discovery to find the questions this needs to answer?"
 - "Want me to research this topic to find facts, stats, and expert positions we can cite?"
@@ -28,9 +28,9 @@ Do not skip research and go straight to the brief. Research-backed content ranks
 
 A structured brief is generated and confirmed before any writing begins. No exceptions.
 
-The brief must include: target keyword and intent, content type, target word count, target audience, key questions to answer, internal links to include, external sources to cite, client voice notes from `client_profile.md`, and the specific goal (rank for X, convert visitors to Y, answer the question Z).
+The brief must include: target keyword and intent, content type, target length where useful or the approved page layout, target audience, key questions to answer, internal links to include, external sources to cite, client voice notes from `client_profile.md`, and the specific goal (rank for X, convert visitors to Y, answer the question Z).
 
-Get the user to approve the brief before proceeding.
+Honour the current brief approval and scope. Obtain any missing approval before writing.
 
 ## 8-pass pipeline with multi-model routing
 

@@ -5,6 +5,8 @@ description: "Build and verify Astro location and suburb pages as short homepage
 
 # Astro location pages
 
+Apply the [page writing guide](../../references/page-writing.md) to each place. Brief from this client’s own language, the actual serving team and a verified local need. Preserve the homepage voice and shared components. Keep the branch or catchment distinction through metadata and schema.
+
 A visitor landing here first should be able to choose a practitioner, explore a concern, locate the real practice and book. Keep the areas directory as a directory unless the user includes it. Service detail pages, condition pages and migration work have their own flows.
 
 ## Establish the location

@@ -2,6 +2,8 @@
 
 The orchestrator owns the tracker, scope and scheduling. All subagents inherit project instructions but receive explicit file paths and a bounded page assignment. No worker can approve its own output as independent review. Every brief, writer, editor and integrator receives the `brain/Content Rules.md` revision and applicable rule IDs alongside the brain's Overview and Profile source pack, plus the user-selected reference contract and exact accepted sitemap row, primary keyword and H1; none may substitute a generic outline or infer keywords. Brief acceptance requires both mappings, and technical acceptance includes recorded template-fidelity and sitemap/H1 checks.
 
+Carry the [page writing guide](../../../references/page-writing.md) and each page’s family, source examples, specific voice choices, client action and approved CTA through every handoff, including edits and final QA.
+
 | Agent | Inputs | Saved output | Acceptance |
 |---|---|---|---|
 | Research and comparison | Live URL, existing draft, brain notes | Source ledger and old/new positioning comparison | Facts traced to sources; conflicts and gaps identified |

@@ -5,6 +5,8 @@ description: The governed brief, writing, editorial QA and implementation handof
 
 # Content Departmental Delivery Contract
 
+For website pages carry the [page writing guide](page-writing.md) through brief, copy and editorial acceptance. Keep page family, voice evidence, sourced help and CTA in the existing brief and handback.
+
 Use this contract whenever approved work creates or materially changes customer-facing words. The Content Department owns final copy. SEO, Google Ads, CRO, GMB and other channel specialists own diagnosis, evidence and channel requirements. Developers and publishers implement accepted copy but do not rewrite it.
 
 ## Non-negotiable content gate

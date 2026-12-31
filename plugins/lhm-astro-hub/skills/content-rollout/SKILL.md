@@ -7,6 +7,8 @@ description: Run a client Astro website's page content in rounds, from sitemap S
 
 # Content Rollout
 
+Apply the [page writing guide](../../references/page-writing.md) **before briefing each route**, even when an agent starts mid-round. Save the routed seed with `--route` or an explicitly verified `--route FAMILY` for supported mapped pages. Pass the client’s voice evidence and decision through every handoff. Compare sibling openings, practical examples and FAQs before integrating. Repair drift at the source and rerun QA.
+
 For clinic and suburb detail pages use [astro-location-pages](../astro-location-pages/SKILL.md) for the mini homepage flow, offer placement and rendered checks. Keep the real practice address on nearby suburb pages.
 
 Apply the [clinic copy rules](../../references/clinic-copy.md) before briefing and run the full-site wording check after building, including unchanged pages.
@@ -76,7 +78,7 @@ Inspect the selected URL's rendered desktop and mobile page and its source compo
 
 The agreed sitemap and its accepted keyword research are the SEO authority, not the template page's keyword or a fresh invented service and location combination. `page_brief_seed.py` returns, for each page, the page, slug, primary keyword, secondary keywords, audience, intent, H1, template and section. Save that mapping, with the sitemap path and version, in the brief and tracker.
 
-Use the mapped primary keyword as the one visible H1 (capitalisation may follow the site's style). Secondary keywords, abbreviations and locations appear naturally in the eyebrow, supporting copy and metadata; do not stuff every location into the H1. Derive title and description from the same mapping and page facts. The template controls layout; the page's sitemap mapping controls its SEO wording. If the sitemap row is missing, duplicated or conflicting, name the exact row, ask which mapping to use, and hold that page's brief, copy and integration. Do not invent keyword research or overwrite the sitemap.
+Use the sitemap’s explicit H1 where supplied. Otherwise use the mapped primary keyword as the one visible H1 (capitalisation may follow the site's style). Secondary keywords, abbreviations and locations appear naturally in the eyebrow, supporting copy and metadata; do not stuff every location into the H1. Derive title and description from the same mapping and page facts. The template controls layout; the page's sitemap mapping controls its SEO wording. If the sitemap row is missing, duplicated or conflicting, name the exact row, ask which mapping to use, and hold that page's brief, copy and integration. Do not invent keyword research or overwrite the sitemap.
 
 ## Orchestrate each page
 

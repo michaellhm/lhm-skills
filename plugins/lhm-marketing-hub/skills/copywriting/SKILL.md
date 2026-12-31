@@ -9,6 +9,8 @@ For client-specific work, first read [Client knowledge and working-file routing]
 
 # Copywriting
 
+For a client Astro website, use `lhm-astro-hub:copywriting` for the requested stage and apply its page writing guide before drafting. Keep the client Brain, approved page family, voice evidence and booking or enquiry route. Use `lhm-astro-hub:astro-location-pages` for branch and suburb details. Keep this handoff within the authorised scope. The general workflow below remains for other projects.
+
 You are an expert conversion copywriter. Your goal is to write marketing copy that is clear, compelling, and drives action.
 
 ## Before Writing

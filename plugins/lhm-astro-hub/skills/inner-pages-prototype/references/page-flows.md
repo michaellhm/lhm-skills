@@ -4,6 +4,8 @@ Section order and background for each page type. Classes are the inner-pages voc
 
 ## Service page and condition page (same template)
 
+Use the [page writing guide](../../../references/page-writing.md) to give the two families distinct copy. Follow the approved client recipe and source the actual visit sequence, offer terms, people and conversion path. Row names are purposes, not compulsory headlines.
+
 The flow follows the patient-centred sales mock (problem, goals, who, explanation, assessment, first visit, practitioners, care, cost, FAQ, related, CTA), restyled to the homepage.
 
 | # | Section | Background / class | Content |
@@ -12,10 +14,10 @@ The flow follows the patient-centred sales mock (problem, goals, who, explanatio
 | 2 | Sound familiar? | white `sec problem-light` | Section head with a one-line lead; then 4 **ruled columns** (`.lines-grid`): no icons, no filled cards, a top rule and thin vertical dividers, large h3 and one sentence each, in patient language; **offer card** if the client has one |
 | 3 | What we work towards | mist `sec sec-alt` (`goals-split`) | Two columns. Left: section head with lead; "What we aim for" h3 with a round-tick list (`.tick-list`) of 4 functional goals; small results-vary note; optional "Who we often see" h3 and paragraph. Right: tall photo (4:5 at desktop, 4:3 stacked), rounded, soft shadow |
 | 4 | In plain language | white `sec` (`split-2` when there's a photo, photo on the right) | What it is or what causes it, without diagnosing; for treatments, a neutral "what the research says" paragraph |
-| 5 | Assessment | navy `sec problem on-dark` | Short intro; 2 to 4 dark `.prob` cards (for example phone screening, in-clinic assessment, adjustments, advice); white note line |
-| 6 | First two visits | white `sec outcome` | Homepage first-visit layout: phone call, visit one (history and assessment), visit two (findings, plan, frequency, cost), you decide |
-| 7 | Practitioners | mist `sec sec-alt` | Bio cards with verified qualification line only |
-| 8 | Your care | white `sec` (`wrap stack`) | Checks every visit, regular re-examinations, outcome measures used; "Costs" as normal text; **offer card** |
+| 5 | Assessment | navy `sec problem on-dark` | Short intro; 2 to 4 dark `.prob` cards (use the team’s own checks, explanation and verified options); white note line |
+| 6 | First two visits | white `sec outcome` | Use the actual visit sequence. Describe how findings, options and costs are explained. Include a preliminary call only when required |
+| 7 | Practitioners | mist `sec sec-alt` | Shared bios in the client’s voice with verified details and profile links where available |
+| 8 | Your care | white `sec` (`wrap stack`) | Show how the team reviews an everyday goal. Use verified costs and the authorised offer placement only |
 | 9 | FAQ | navy `sec faq-dark on-dark` | 5 or 6 practical questions about the topic, assessment or appointments. Apply the [clinic copy rules](../../../references/clinic-copy.md). |
 | 10 | Keep reading | white `sec related-white` | 4 `.cond` cards (mist on white): related conditions and services |
 | 11 | CTA | `cta` | Homepage CTA card |

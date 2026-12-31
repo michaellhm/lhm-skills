@@ -80,6 +80,39 @@ class SitemapFieldsTest(unittest.TestCase):
         self.assertIsNone(got["template"])
         self.assertEqual(got["section"], "Services")
 
+    def test_routed_briefs_preserve_mapping_and_choose_the_right_skill(self):
+        page = {"name": "Care in Northside", "primary_keyword": "care Northside",
+                "template": "example", "h1": "Our care", "slug": "/care/"}
+        for family, target in {
+            "home": "astro-prototype", "about": "inner-pages-prototype",
+            "service": "inner-pages-prototype", "condition": "inner-pages-prototype",
+            "location": "astro-location-pages", "overview": "inner-pages-prototype",
+            "contact": "inner-pages-prototype",
+        }.items():
+            with self.subTest(family=family):
+                spec = spec_with(dict(page, page_family=family))
+                result = self.seed_mod.routed_seed(spec, page["name"], family)
+                self.assertEqual(result, self.seed_mod.routed_seed(spec, page["name"]))
+                route = result.pop("writing")
+                self.assertEqual(result, self.seed_mod.seed(spec, page["name"]))
+                self.assertEqual(route["page_family"], family)
+                self.assertEqual(route["skill"], target)
+                self.assertTrue((SKILL.parent / target / "SKILL.md").is_file())
+                self.assertTrue((SKILL.parent.parent / route["guide"]).is_file())
+                self.assertEqual(route["voice_source"], "brain/Content Rules.md")
+                self.assertIn("approved CTA and destination", route["brief_evidence"])
+
+    def test_route_does_not_guess_from_place_or_section(self):
+        legacy = spec_with({"name": "Service in Northside"})
+        got = self.seed_mod.routed_seed(legacy, "Service in Northside", "service")
+        self.assertEqual(got["writing"]["flow"], "service detail")
+        with self.assertRaisesRegex(ValueError, "Family conflict"):
+            self.seed_mod.routed_seed(spec_with({"name": "X", "page_family": "overview"}), "X", "location")
+        with self.assertRaisesRegex(ValueError, "Ambiguous"):
+            self.seed_mod.routed_seed(spec_with({"name": "X"}, {"name": "X"}), "X", "home")
+        with self.assertRaisesRegex(ValueError, "Choose a page family"):
+            self.seed_mod.routed_seed(spec_with({"name": "X"}), "X", "unknown")
+
     def test_seed_unknown_page(self):
         with self.assertRaises(KeyError) as cm:
             self.seed_mod.seed(load_example(), "No Such Page")

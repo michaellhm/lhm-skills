@@ -1,6 +1,6 @@
 ---
 name: copywriting
-description: Use this when the user wants to write, rewrite, or improve marketing copy for any page — including homepage, landing pages, pricing pages, feature pages, about pages, or product pages. Also use this when the user says "write copy for," "improve this copy," "rewrite this page," "marketing copy," "headline help," or "CTA copy." 
+description: "Use this when the user says write copy, improve this page, rewrite the headline or review a CTA. For Astro home, About, service, condition, location and other marketing pages, route the page before writing in the client’s voice. Also covers landing, pricing, product and feature pages."
 ---
 ## Client file routing
 
@@ -8,6 +8,8 @@ For client-specific work, first read [Client knowledge and working-file routing]
 
 
 # Copywriting
+
+Use the [page writing guide](../../references/page-writing.md) first for every Astro page, including short rewrites. Invoke `astro-prototype` for home, `inner-pages-prototype` for About, service and condition flows, or `astro-location-pages` for local detail. The approved client recipe, voice and booking path override generic formulas below. Never invent proof, urgency or a required phone call. Apply the same checks to headlines and FAQs.
 
 For clinic websites follow the [clinic copy rules](../../references/clinic-copy.md). Keep urgent-help prompts out of routine marketing copy.
 

@@ -10,6 +10,8 @@ Humans write section by section. They take breaks. They come back. The tone shif
 
 ## Content Guardrails
 
+For Astro website pages follow the [page writing guide](page-writing.md) at every pass. Preserve the agreed family, customer decision, sourced voice choices, verified facts and CTA even when drafting sections in isolation. Article techniques below must never change approved structure or introduce opinions, invented local details, speaking habits, treatment claims or anecdotes.
+
 Before every pass, load the content-type-specific guardrail file:
 
 - Page copy (service, category, location and other marketing pages): `${CLAUDE_PLUGIN_ROOT}/references/content-guardrails/page-copy.md`
@@ -69,15 +71,15 @@ This is NOT just a list of headings. It maps the logical progression of the enti
 
 **What this pass does:**
 
-Each H2 section is written with a SEPARATE, INDEPENDENT call. For each section:
+Draft one section at a time. Keep the same voice evidence and approved layout across all sections.
 
-1. Load the content brief and guardrails
+1. Load the content brief and guardrails, including the same client voice examples and family instructions for every website section
 2. Load ONLY this section's context from the outline (what it needs to accomplish, its angle)
 3. Load the preceding section's final paragraph (for transition continuity only)
-4. Write JUST this section (target word count from outline)
+4. Write this section to fit the approved component or article outline
 5. Do NOT reference other sections' exact wording
 
-The separate calls produce slightly different tone, energy, and word choice per section. This mimics how a real writer drafts an article over the course of a day, coming back to each section with fresh energy.
+Vary the rhythm according to the client’s own samples. Compare the sections together to catch shifts in tone, repeated hooks and duplicated explanations.
 
 **Implementation note:** Use separate tool calls or separate prompt constructions for each section. The point is that each section gets its own generation context.
 
@@ -148,7 +150,9 @@ Rewrites the FIRST 2 sentences and LAST 2 sentences of the article with extremel
 2. AI systems (ChatGPT, Perplexity, etc.) weight the opening when deciding to cite content
 3. Searchers read the first couple of sentences, then scroll to the bottom and read the last couple
 
-**Opening sentences must:**
+**Article opening guidance**
+
+For website pages use the client’s natural phrasing and reader decision. Omit unsupported opinions and local references. For articles consider the following.
 - Address the reader's immediate problem directly
 - Sound like a real person talking, not a textbook
 - Contain an opinion or perspective (not just facts)
@@ -170,22 +174,14 @@ Rewrites the FIRST 2 sentences and LAST 2 sentences of the article with extremel
 
 **What this pass does:**
 
-Goes through the content and naturally injects calls to action, phone numbers, and conversational urgency. Not spammy. Not banner ads dropped in the middle of paragraphs. The kind of lines that make someone stop reading and pick up the phone.
+For website pages, check the actual decision and booking or enquiry route. Keep the agreed primary action easy to find on mobile. Use the approved alternatives. Explain what the team can do before inviting the visitor to act. Avoid pressure, compulsory calls, invented travel times and repeated sales lines. Local pages must keep branch or catchment facts intact. Directory links help visitors choose the right detail page.
 
-**This pass is DIFFERENT for each content type:**
-
-**Service pages:** Direct CTAs, click to call, get directions, book online. Multiple touchpoints throughout. Phone number in at least 2 places. "If you're dealing with [problem], give us a call on [number]" type language woven into the content.
-
-**Location/geo pages:** Local-specific CTAs with driving directions or proximity references. "We're a [X] minute drive from [landmark]" type language. Local phone number prominent.
-
-**FAQ/supporting pages:** Soft CTAs linking back to the parent service page. "If you'd like to discuss your specific situation, see our [service] page or call us on [number]." Less aggressive, more helpful.
-
-**Category pages:** Editorial links to child service pages with action-oriented language. "Ready to explore [sub-service]? Here's what to expect" type transitions.
+For articles, link to a relevant next step only where useful. Keep advice and factual answers independent of conversion goals.
 
 **Do NOT:**
 - Drop a CTA box in the middle of a paragraph
 - Use "Contact us today!" or "Don't wait!" type language
-- Add more than 3-4 conversion touchpoints per page
+- Insert extra buttons into an approved page recipe
 - Make every paragraph end with a CTA
 
 ---
@@ -203,11 +199,7 @@ Evaluates the ENTIRE article as a whole:
 1. **Cohesion check:** Do sections flow together despite being written independently? Fix any jarring transitions.
 2. **Brief adherence:** Does the content cover everything from the original content brief (Pass 1)? Flag and fill any gaps.
 3. **Outline adherence:** Does the structure match the strategic outline (Pass 2)? Fix any drift.
-4. **Word count check:** Is the total within the target range for this content type?
-   - Service pages: 1,500-2,500 words
-   - Location/geo pages: 800-1,500 words
-   - FAQ/supporting pages: 400-800 words
-   - Category pages: 1,000-1,800 words
+4. **Voice and usefulness:** Compare the opening and explanation of help to the client's own examples. Check for repeated sibling text, exclusionary scenarios and unexplained administration. Fit each approved component. Never pad a page to meet a word count.
 5. **AI pattern scan:** Any leftover AI patterns that slipped through Passes 4-5? Fix them.
 6. **AHPRA compliance:** For healthcare clients, run final compliance sweep against the AHPRA framework.
 7. **Anti-AI guidelines:** Final check against all 10 rules from anti-ai-writing-guidelines.json.
@@ -225,16 +217,16 @@ These are produced at the same time as the final QC:
 ### Meta Tags
 - **Title tag:** [Service/Topic] [City] | [Brand Name] (max 60 chars)
 - **Meta description:** Action-oriented, includes keyword, max 155 chars
-- **H1:** Natural variation of the title tag
+- **H1:** Use the approved H1 or the mapped primary keyword for website pages.
 
 ### FAQ Section
-- 3-5 questions with concise answers
-- Based on PAA research from the content brief
+- Use the approved family format and count. Answer genuine questions concisely.
+- Source questions from interviews and accepted research. Match visible answers.
 - Formatted for FAQ schema markup
 
 ### Schema Markup
 - **Service pages:** Service schema (serviceType, provider, areaServed)
-- **Location pages:** LocalBusiness schema (address, geo, openingHours)
+- **Location pages:** Use only the real serving practice. Never create a branch entity, hours or address from a suburb keyword.
 - **FAQ pages:** FAQPage schema (mainEntity array)
 - Output as JSON-LD ready for insertion
 
@@ -257,7 +249,7 @@ These are produced at the same time as the final QC:
 When a skill calls the content-writer agent, it provides:
 
 ```
-content_type: "service-page" | "category-page" | "location-page" | "supporting-content"
+content_type: "page-copy" | "service-page" | "condition-page" | "category-page" | "location-page" | "supporting-content"
 structured_brief: {
   target_keyword: "[primary keyword]",
   location: "[city/suburb]",
@@ -272,7 +264,7 @@ structured_brief: {
     reddit_questions: [...]
   },
   parent_service_page: "[URL, if applicable]",
-  word_count_target: [number],
+  page_plan: [family, skill and flow, voice evidence, sourced help, approved CTA and URL for website copy],
   ahpra_required: true/false
 }
 ```

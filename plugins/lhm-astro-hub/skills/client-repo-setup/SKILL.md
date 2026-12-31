@@ -8,6 +8,8 @@ For client-specific work, first read [Client knowledge and working-file routing]
 
 # Client Repo Setup
 
+Before reserving a hostname or proposing the first shared preview, read [Cloudflare staging](../../references/cloudflare-staging.md). Use native Pages Git integration for new sites. For writing or briefing, use the [page writing guide](../../references/page-writing.md) to select the page family and voice evidence.
+
 Create the one GitHub repo a client's whole website project lives in, and scaffold it.
 
 ```
@@ -99,7 +101,9 @@ It writes `skills/<name>/SKILL.md` for each client skill (start-website, review-
 
 ```bash
 cd ~/Documents/Projects/<client>/<slug>
-git add .
+git status --short
+# Stage only the reviewed scaffold paths using git add -- followed by those paths.
+git diff --cached --check
 git commit -m "chore: scaffold client repo"
 git branch -M main
 git push -u origin main

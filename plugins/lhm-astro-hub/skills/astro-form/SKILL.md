@@ -9,6 +9,8 @@ For client-specific work, first read [Client knowledge and working-file routing]
 
 # Astro Form: Cloudflare Pages
 
+For shared staging preserve the [verified Pages deployment path](../../references/cloudflare-staging.md). A Pages Function, D1 binding or local Wrangler test does not require a separate Workers deployment.
+
 Contact form handling for the Astro project in the `site/` folder of the client repo, on Cloudflare Pages. Every command below runs from `site/`, and `functions/` means `site/functions/`.
 
 There are two paths, chosen by the first question. Both share the same anti-spam stack, the same form markup and client JS, a thank-you page and GA tracking.
