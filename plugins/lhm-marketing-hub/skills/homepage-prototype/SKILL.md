@@ -5,6 +5,8 @@ description: Design and build a client-ready homepage prototype (single self-con
 
 # Homepage Prototype
 
+For a client Astro website, use `lhm-astro-hub:astro-prototype` for the requested stage and apply its page writing guide before drafting. Keep the client Brain, approved page family, voice evidence and booking or enquiry route. Use `lhm-astro-hub:astro-location-pages` for branch and suburb details. Keep this handoff within the authorised scope. The general workflow below remains for other projects.
+
 This skill turns a client's proposed sitemap and current website into one polished homepage concept they can click through. The output is a single `index.html` (plus a short personas brief) that looks like it belongs to a well-run, established business: calm, credible, specific to that client, and free of the tells that make a page read as AI-generated.
 
 Every client is different. The section library and rules here are a starting kit, not a template to fill in. Decide what this business's homepage needs from the research, then pick, reorder, drop or invent sections to suit.

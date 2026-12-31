@@ -2,7 +2,11 @@
 
 Loaded by the content-writer agent for marketing page copy (homepage, landing pages, feature pages, about pages, pricing pages).
 
-## Required structure
+## Page selection
+
+Apply the [page writing guide](../page-writing.md) before the outline and again at review. Use the actual client recipe and voice evidence. For healthcare, apply [clinic copy](../clinic-copy.md) and the client’s advertising restrictions. Do not invent social proof.
+
+## Fallback for unstructured marketing pages
 
 - Hero section with clear value prop (5-second test)
 - Primary CTA above the fold

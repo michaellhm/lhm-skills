@@ -119,6 +119,8 @@ Monday coordination uses a separate receipt-gated board reconciliation after the
 
 ### Website (Astro)
 
+- `lhm-astro-hub:astro-sitemap`, `build-brain` and `update-content-brain` select the page family and record attributable voice examples, the team's actual help and the primary action. For Astro briefs and writing use the Astro Hub versions of `seo-page-brief`, `copywriting` and `seo-content-writer`. Invoke `astro-prototype` for Home and `inner-pages-prototype` for About, service and condition flows.
+- `lhm-astro-hub:start-astro`, `astro-form` and `client-review-release` preserve the agreed host. Choose native Pages Git integration before creating any new staging project. Keep existing Direct Upload URLs on a single verified CI path. Check a real main push.
 - `lhm-astro-hub:astro-location-pages` — Build local mini homepages for verified branches and nearby suburbs. Put the offer after common concerns, keep the actual clinic address clear and check every rendered location.
 
 - `blog-migration-plan` — Pre-migration blog inventory, GSC-led keep/update/combine/retire decisions, clinical/image review and draft 301/full-disposition CSVs; planning only, any target platform.

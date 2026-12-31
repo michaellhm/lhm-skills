@@ -87,6 +87,8 @@ If the page fails to load, stop and tell the user the site is not reachable at t
 
 ### 1.7 Robots.txt
 
+Check [Cloudflare staging](../../references/cloudflare-staging.md) against the stable host and the served revision. Inspect robots meta and X-Robots-Tag as well as robots.txt. Preserve preview restrictions. At authorised cutover check that staging-only headers have not reached indexable production pages and that private and preview routes retain their protections.
+
 Follow [Website SEO QA](../../references/website-seo-qa.md): check the root file, effective rules for intended pages and resources, staging/live restrictions and the production Sitemap directive. Prepare precise corrections for missing or unsuitable rules, then apply only within the established authority and verify live readback. Do not reduce this check to searching for `Disallow: /`.
 
 ### 1.8 Sitemap, repair and GSC

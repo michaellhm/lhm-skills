@@ -9,6 +9,8 @@ For client-specific work, first read [Client knowledge and working-file routing]
 
 # Website Delivery QA
 
+Use the [page writing guide](../../references/page-writing.md) in review mode on every changed page. Compare rendered content with accepted wording, family, voice evidence and links, including metadata, FAQ schema, shared cards and mobile booking. For staging, require the triggering push, deployed revision and response on the actual hostname. A green build with a skipped upload fails.
+
 For clinic and suburb detail pages use [astro-location-pages](../astro-location-pages/SKILL.md) for the mini homepage flow, offer placement and rendered checks. Keep the real practice address on nearby suburb pages.
 
 For clinic websites run the [rendered copy check](scripts/check_clinic_copy.py) from the [clinic copy rules](../../references/clinic-copy.md) on the full build. Verify flagged pages and repeat the sweep on the deployed output.

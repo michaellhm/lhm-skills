@@ -11,6 +11,8 @@ For client-specific work, first read [Client knowledge and working-file routing]
 
 # Inner Pages Prototype
 
+Before drafting use the [page writing guide](../../references/page-writing.md). Service and condition pages share a visual rhythm but answer different reader questions. Apply the matching flow for About, directories and Contact. Use the documented client recipe and appointment path. Generic example details are illustrative.
+
 For clinic and suburb detail pages use [astro-location-pages](../astro-location-pages/SKILL.md) for the mini homepage flow, offer placement and rendered checks. Keep the real practice address on nearby suburb pages.
 
 Apply the [clinic copy rules](../../references/clinic-copy.md) to every prototype. Do not carry emergency prompts over from example pages.
@@ -87,7 +89,7 @@ Follow [references/page-flows.md](references/page-flows.md) exactly. A small Pyt
 
 - `noindex,nofollow`, its own title (about 60 to 68 characters) and meta description (about 120 to 155 characters), one H1, no heading skips.
 - Header and nav matching the homepage, with dropdowns for built pages and a mobile menu button. Add the same dropdowns and relative links to the homepage (link and nav edits only).
-- Booking links to the client's existing booking route (new tab), phone `tel:` links. No new backend, CRM or test submission.
+- Use the client's agreed booking destination for this environment and `tel:` for phone links. Keep prototype journeys on staging when specified. No new backend, CRM or test submission.
 - The homepage offer card where the flows say, with the confirmed price only.
 - No side callouts, no hero eyebrow under the breadcrumb, no review banner.
 

@@ -15,7 +15,7 @@ sources: []
 2. For detail, open the linked note (a service, How We Treat, a condition topic).
 3. **Never assume.** If the brain doesn't answer your question, search the call transcripts in [sources/](sources/) next. If they don't answer it either, add the question to [To Confirm](To%20Confirm.md) and leave it out of the copy.
 4. Everything here can be published in an AHPRA-compliant way **unless it is marked Do not publish.** Check every draft against [AHPRA Compliance](AHPRA%20Compliance.md).
-5. Write in the client's voice using [Content Rules](Content%20Rules.md), which holds their real phrases.
+5. Write in the client's voice using [Content Rules](Content%20Rules.md), which holds their real phrases. Use its Website writing section to select the right page family and [Brand](Brand.md) recipe before drafting.
 6. Use sourced mission, vision and values as working direction once the operator approves the Brain. Keep LHM authorship and pending client confirmation in [To Confirm](To%20Confirm.md), not as inline labels here. Never attribute composed wording as a verbatim client quote.
 7. Reuse client-approved site wording where it fits, and don't contradict it.
 

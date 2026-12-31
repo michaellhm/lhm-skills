@@ -9,6 +9,8 @@ For client-specific work, first read [Client knowledge and working-file routing]
 
 # SEO Content Writer
 
+For Astro page copy, follow the [page writing guide](../../references/page-writing.md) and invoke the family skill before outlining. Validate the brief against that client’s voice evidence, help offered and destination. Keep the approved family order and CTA through each pass. Generic article lengths, keyword quotas, headings, FAQ counts and examples below do not apply to website pages.
+
 For clinic websites follow the [clinic copy rules](../../references/clinic-copy.md), including FAQs, metadata and structured data.
 
 ## Step 0: Context

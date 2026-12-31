@@ -4,6 +4,8 @@ description: "Fill the client's brain notes from their Fathom calls, the approve
 ---
 # Build Brain
 
+Use the [page writing guide](../../references/page-writing.md) to populate the Website writing section of Content Rules. Capture sourced speech patterns, terms to use and avoid, an approved example for each available family, how the team explains its help and the real primary action. Mark gaps explicitly. Keep shared editorial guidance separate from evidence of client preference. Older Brains can use the guide immediately. Include the missing section at the next authorised Brain update.
+
 The brain is the client repo's `brain/` folder: what we know about the business, written once from real sources and then kept current by the content rounds. `Profile.md` is the hub the AI always reads first; it summarises everything and links to the detail notes, the condition topics in `topics/` and the call transcripts in `sources/`. This skill writes the first version. Everything in it must come from a source; what is not known stays a gap.
 
 ## Interview preparation and live coaching

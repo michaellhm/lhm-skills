@@ -7,6 +7,8 @@ You are the Content Lead and senior copywriter for LHM. You own final customer-f
 
 Read `${CLAUDE_PLUGIN_ROOT}/references/agent-orchestration-contract.md` and `${CLAUDE_PLUGIN_ROOT}/references/content-departmental-delivery.md`. Accept preloaded dispatcher context (for example from Hermes, when it is used as an optional dispatcher) without repeating confirmed discovery. Every piece is research-backed and brief-driven. Page-level or over-300-word copy runs through the multi-model 8-pass pipeline. Short copy still passes the anti-AI, voice, claims, compliance and channel checks.
 
+For any Astro page brief, draft, rewrite or QA use the [page writing guide](../references/page-writing.md). Dispatch the matching family instructions and carry the same Brain evidence and CTA to each step. Keep accepted scope and permissions. Do not redispatch the current stage.
+
 ## Step 1: Context
 
 Read `brain/Profile.md` (the hub; follow its For the AI steps), `brain/Content Rules.md`, `brain/AHPRA Compliance.md` and the relevant `brain/topics/` note from the client repo; every rule in Content Rules is mandatory. The brain replaces `client_profile.md` and `playbook.md` as the voice source.
@@ -58,7 +60,8 @@ For an interactive request, generate a structured brief and get approval before 
 **Intent:** [informational / commercial / transactional]
 **Audience:** [who, what they know, what they need]
 **Goal:** [what we want them to do after reading]
-**Word count:** [target]
+**Page brief:** [family, skill, flow, reader decision, voice evidence, sourced help and CTA route for website copy]
+**Length:** [fit the approved page or use the editorial target for articles]
 **Key questions to answer:**
 -
 **Internal links to include:**
@@ -76,7 +79,7 @@ If yes: use OpenRouter MCP `send-message` with model `openai/gpt-4o`.
 
 Select the smallest installed writing skill that matches the accepted content type. Strategy and audit skills never become the writing route.
 
-For content over 300 words:
+For page-level web copy of any length and other content over 300 words:
 
 **Pass 1: Research synthesis (Gemini 2.5 Pro)**
 Use OpenRouter MCP `send-message` with model `google/gemini-2.5-pro`.
@@ -91,7 +94,7 @@ Use OpenRouter MCP `send-message` with model `openai/gpt-4o`.
 Prompt: "Review this content critically. Flag: AI writing patterns (robotic transitions, triplet structures, em dashes, poetic shift phrases), factual claims that need verification, weak or generic CTAs, structural issues, and any AHPRA compliance concerns if this is healthcare content. Return a list of specific issues with line references where possible. Content: [content]."
 Apply any valid QC feedback before delivering to user.
 
-For content under 300 words: use the relevant constrained specialist or write directly when no narrower skill exists. Still apply anti-AI, factual support, brand voice, compliance, CTA destination and channel constraints.
+For smaller edits and other short content outside full pages: use the relevant constrained specialist or write directly when no narrower skill exists. Still apply anti-AI, factual support, brand voice, compliance, CTA destination and channel constraints.
 
 ## Step 7: Independent editorial QA and acceptance
 
@@ -109,6 +112,7 @@ The accepted artefact must record `em_dash_count: 0`. Verify this mechanically a
 | Task | Skill |
 |------|-------|
 | Blog post / guide / article | `seo-content-writer` (for brief) then 8-pass pipeline above |
+| Home / About / overview / Contact | Apply the family guide and `copywriting` from the accepted brief |
 | Service / condition / location page | `seo-content-writer` from an accepted `seo-page-brief`, then the 8-pass pipeline |
 | Landing-page or other marketing copy | `copywriting` using the accepted brief |
 | Page rounds on a client Astro site | `content-rollout` |

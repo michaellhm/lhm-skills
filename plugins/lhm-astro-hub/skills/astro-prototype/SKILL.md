@@ -8,6 +8,8 @@ For client-specific work, first read [Client knowledge and working-file routing]
 
 # Astro Prototype
 
+For the homepage use the [page writing guide](../../references/page-writing.md) before the hero or wireframe copy. Resolve the client’s own voice, evidence and primary action. Reference designs supply structure only. Before creating a Cloudflare preview follow [staging setup](../../references/cloudflare-staging.md).
+
 This skill turns the approved sitemap into a clickable, plain-HTML prototype of the homepage (and any other pages the brief names), and records the design as the client's style guide in `brain/Brand.md`. The prototype is what the client approves before the Astro build starts, so the design decisions made here are the ones the build inherits.
 
 A local prototype that has not been pushed and has no observed commit is not published.
@@ -24,6 +26,8 @@ A local prototype that has not been pushed and has no observed commit is not pub
 6. **Own learnings** — read `LEARNED.md` in this skill folder and apply any entries.
 
 ## Established homepage guidance
+
+The following client examples illustrate design choices only. Use this client’s approved language, service mix, locations and evidence. Do not transfer another client’s healthcare advice, offers or headlines.
 
 - (2026-12-22) Put section intro text full width under the heading. Never use a split head with the intro in a column to the right of a left-aligned heading; Michael rejects it.
 - (2026-12-22) For healthcare homepages follow the Innovative Dental homepage-v2 pattern (https://lhmstaging.net/prototypes/innovative-dental/homepage-v2/): split hero with framed photo and badge, trust strip, treatments, then a dark "Why [suburb] clients choose [brand]" Difference section (stats, portrait, value cards) instead of a "what happens at your first appointment" steps section.

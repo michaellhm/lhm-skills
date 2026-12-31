@@ -9,6 +9,8 @@ For client-specific work, first read [Client knowledge and working-file routing]
 
 # Astro Sitemap
 
+For website copy, use the [page writing guide](../../references/page-writing.md) to distinguish page intent from menu placement. Record an optional `page_family` on new rows using `home`, `about`, `service`, `condition`, `location`, `overview` or `contact` where applicable. Keep `template` for the actual approved example. Existing maps remain valid.
+
 This skill produces the sitemap for an Astro website project: one interactive page showing the site's full proposed architecture, colour-coded so everyone can see what is live, what needs rebuilding, and what is still to be written, grouped into the order it gets built.
 
 Every new or enhanced page also carries its brief fields: primary keyword, secondary keywords, audience and intent. Later steps (prototype, page briefs, content rounds) read those fields, so the sitemap is where they are decided and approved.
@@ -133,7 +135,7 @@ Do not report this as complete until you have checked all of these:
 
 - `scripts/build_sitemap_html.py sitemap.json out.html` — the interactive page: branded header plus proposed nav, and the colour-coded page tree. With no `opportunity` key in the JSON, the widget and its calculator JavaScript are not emitted at all. Each page shows its primary keyword under the name. Match the header to the client's real site: if it shows booking or referral buttons beside the phone, add them as `brand.ctas`. With more than about five top-level nav items, also set `brand.cta_position: "strip"` so the buttons sit in a band above the nav; inline buttons beside a long nav need roughly 1550px and scroll sideways on a laptop. Set `brand.careers_link: false` when the client doesn't want the Careers link. Check the page at 1280px wide for one nav row and no horizontal scroll. See `references/sitemap-schema.md`.
 - `scripts/build_workbook.py sitemap.json out.xlsx` — a two-tab workbook (Proposed Sitemap, Keyword Demand) from the same JSON. The first tab carries Primary keyword, Secondary keywords, Audience and Intent after the search volume.
-- `scripts/page_brief_seed.py sitemap.json "<page name>"` — prints one page's brief fields as JSON for the page-brief step. With `--check` it reports missing fields instead.
+- `scripts/page_brief_seed.py sitemap.json "<page name>"` — prints one page's brief fields as JSON for the page-brief step. Append `--route` for the recorded family or `--route FAMILY` for a verified legacy selection. With `--check` it reports missing fields instead.
 
 Both are pure Python. Never hand-edit an output file. Change the JSON and re-run, so the plan stays regenerable as pages get delivered.
 

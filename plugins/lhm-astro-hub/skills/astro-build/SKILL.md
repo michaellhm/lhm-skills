@@ -9,6 +9,8 @@ For client-specific work, first read [Client knowledge and working-file routing]
 
 # Astro Build
 
+For page copy and template selection apply the [page writing guide](../../references/page-writing.md). Before creating any hosting resource, follow [Cloudflare staging](../../references/cloudflare-staging.md). Default to Pages with native Git integration, including the first preview. A one-off upload can lock the intended hostname into Direct Upload.
+
 For clinic and suburb detail pages use [astro-location-pages](../astro-location-pages/SKILL.md) for the mini homepage flow, offer placement and rendered checks. Keep the real practice address on nearby suburb pages.
 
 The build stage. Converts the approved plain-HTML prototype into a production Astro project in the `site/` folder of the client repo: structured components, typed content collections, SEO layer, sitemap, form wiring and deployment config.
@@ -625,10 +627,11 @@ Fix any errors before proceeding. Common ones:
 
 **Cloudflare Pages (default — static output, no adapter):**
 
-Create `public/_headers` to set security headers:
+For staging create `public/_headers` with indexing blocked. Preserve existing protections. Verify dynamic responses separately. Remove the staging-only indexing rule only at approved launch.
 
 ```
 /*
+  X-Robots-Tag: noindex, nofollow, noarchive
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
@@ -676,20 +679,17 @@ Record screenshots and any differences. Do not mark the build ready until differ
 
 ## Step 14: Commit and Push
 
+For an authorised staging batch use `git add --` with the exact reviewed paths. Inspect the staged diff and verify that main targets staging only. Follow branch protections.
+
 ```bash
-git add site README.md AGENTS.md CLAUDE.md GEMINI.md
+git status --short
+# Stage only the reviewed files from this batch before committing.
+git diff --cached --check
 git commit -m "feat(site): Astro project scaffold and prototype conversion"
 git push origin main
 ```
 
-Tell the user:
-
-> "Astro build is on the staging URL (`*.pages.dev`). Sitemap at `/sitemap-index.xml`; robots.txt is in staging mode and blocks all crawlers.
->
-> Next steps:
-> 1. Run `site-launch-qa` for the full pre-launch QA
-> 2. Flip `robots.txt` to the production version only as part of the approved production deploy
-> 3. Submit the sitemap in Google Search Console after go-live"
+Before saying the site is staged, follow [Prove the trigger](../../references/cloudflare-staging.md#prove-the-trigger). Check the push event, deployed commit and stable URL. Report the exact evidence or the failed stage. Keep indexing blocked through pre-launch QA. Enable production indexing and submit the sitemap only at the approved launch.
 
 ## Project state
 

@@ -5,6 +5,7 @@ enhanced page has them.
 
 Usage:
     python3 page_brief_seed.py sitemap.json "<page name>"   print the seed as JSON
+    python3 page_brief_seed.py sitemap.json "<page name>" --route [FAMILY]   add writing instructions
     python3 page_brief_seed.py sitemap.json --check         list missing fields, exit 1 if any
 
 A page needs primary_keyword, audience and intent when its status is "new" or "enh".
@@ -53,8 +54,45 @@ def seed(spec, page_name):
     raise KeyError(f"Page not found in sitemap: {page_name}")
 
 
+# Keep the original seed shape for callers that only need SEO fields.
+ROUTES = {
+    "home": ("astro-prototype", "homepage"),
+    "about": ("inner-pages-prototype", "about"),
+    "service": ("inner-pages-prototype", "service detail"),
+    "condition": ("inner-pages-prototype", "condition detail"),
+    "location": ("astro-location-pages", "verify branch or catchment"),
+    "overview": ("inner-pages-prototype", "directory"),
+    "contact": ("inner-pages-prototype", "contact"),
+}
+
+
+def routed_seed(spec, page_name, family=None):
+    matches = [p for _, p in _pages(spec) if p.get("name") == page_name]
+    if len(matches) > 1:
+        raise ValueError(f"Ambiguous sitemap name: {page_name}. Resolve the correct row first.")
+    result = seed(spec, page_name)
+    recorded = matches[0].get("page_family")
+    if family is None:
+        family = recorded
+    if not isinstance(family, str) or family not in ROUTES:
+        raise ValueError("Choose a page family: " + ", ".join(ROUTES))
+    if recorded and recorded != family:
+        raise ValueError(f"Family conflict for {page_name}: {recorded} vs {family}")
+    skill, flow = ROUTES[family]
+    result["writing"] = {
+        "page_family": family,
+        "skill": skill,
+        "flow": flow,
+        "guide": "references/page-writing.md",
+        "voice_source": "brain/Content Rules.md",
+        "brief_evidence": ["voice examples", "client action and source", "approved CTA and destination"],
+    }
+    return result
+
+
 def main(argv):
-    if len(argv) != 3:
+    routed = len(argv) in (4, 5) and argv[3] == "--route" and argv[2] != "--check"
+    if len(argv) != 3 and not routed:
         print(__doc__)
         return 2
     with open(argv[1], encoding="utf-8") as f:
@@ -69,8 +107,9 @@ def main(argv):
         print("All new and enhanced pages have keyword, audience and intent.")
         return 0
     try:
-        print(json.dumps(seed(spec, argv[2]), indent=2, ensure_ascii=False))
-    except KeyError as e:
+        result = routed_seed(spec, argv[2], *argv[4:]) if routed else seed(spec, argv[2])
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+    except (KeyError, ValueError) as e:
         print(e.args[0], file=sys.stderr)
         return 1
     return 0

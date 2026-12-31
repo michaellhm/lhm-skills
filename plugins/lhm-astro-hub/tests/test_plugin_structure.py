@@ -89,14 +89,34 @@ class PluginStructure(unittest.TestCase):
             for bad in FORBIDDEN:
                 self.assertNotIn(bad, text, f"{f} references {bad}")
 
+    def test_website_writing_handoff(self):
+        for skill in ("astro-sitemap", "seo-page-brief", "seo-content-writer", "copywriting",
+                      "content-rollout", "build-brain", "update-content-brain", "astro-prototype",
+                      "inner-pages-prototype", "astro-location-pages", "content-quality-auditor",
+                      "website-delivery-qa", "astro-build"):
+            with self.subTest(skill=skill):
+                self.assertIn("references/page-writing.md", (PLUGIN_ROOT / "skills" / skill / "SKILL.md").read_text())
+        for name in ("content", "astro-lead"):
+            self.assertIn("page-writing.md", (PLUGIN_ROOT / "agents" / (name + ".md")).read_text())
+        brain = PLUGIN_ROOT / "skills/client-repo-setup/assets/brain/Content Rules.md"
+        for heading in ("Client evidence", "Shared editorial defaults", "Anti-AI writing"):
+            self.assertIn(heading, brain.read_text())
+        engine = (PLUGIN_ROOT / "references/8-pass-writing-engine.md").read_text()
+        self.assertIn("page-writing.md", engine)
+        for stale in ("Phone number in at least", "1,500-2,500 words", "conversational urgency"):
+            self.assertNotIn(stale, engine)
+
     def test_shared_staging_rules(self):
         reference = "references/cloudflare-staging.md"
-        for skill in ("client-repo-setup", "astro-build", "content-rollout", "website-delivery-qa"):
+        for skill in ("client-repo-setup", "astro-build", "content-rollout", "website-delivery-qa",
+                      "start-astro", "astro-prototype", "astro-form", "client-review-release"):
             with self.subTest(skill=skill):
                 self.assertIn(reference, (PLUGIN_ROOT / "skills" / skill / "SKILL.md").read_text())
         rules = (PLUGIN_ROOT / reference).read_text()
         for rule in ("clientname.pages.dev", "push directly to `main`", "Git integration",
-                     "Direct Upload", "GitHub Actions", "explicit launch approval", "remote commit"):
+                     "Direct Upload", "GitHub Actions", "explicit launch approval", "remote commit",
+                     "Import an existing Git repository", "without path filters",
+                     "Fail the job on missing credentials", "push-triggered", "stable staging hostname"):
             self.assertIn(rule, rules)
 
     def test_links_resolve(self):

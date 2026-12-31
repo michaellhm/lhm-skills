@@ -7,6 +7,8 @@ description: Orchestrate client website content batches from existing-site resea
 
 # Website Content Agent
 
+For a client Astro website, use `lhm-astro-hub:content-rollout` for the requested stage and apply its page writing guide before drafting. Keep the client Brain, approved page family, voice evidence and booking or enquiry route. Use `lhm-astro-hub:astro-location-pages` for branch and suburb details. Keep this handoff within the authorised scope. The general workflow below remains for other projects.
+
 Run a client website's content programme with persistent page status and client feedback. Discover the client's implementation instead of assuming LHM's own site paths. Support setup, batch production, client review, learning capture and resume modes. Follow the user's requested mode and scope; setup does not start writing pages automatically.
 
 ## Establish project context

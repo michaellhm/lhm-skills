@@ -276,15 +276,15 @@ plugins/lhm-astro-hub/                # Astro website delivery plugin
     astro-orchestrator/                 # Read-only Ted preview and private Brain and round decisions
     start-astro/                        # Stage detection and routing
     client-repo-setup/                  # One client repo with brain/, skills/, site/ and staging on main
-    astro-sitemap/                      # Approved sitemap as an interactive HTML plan
+    astro-sitemap/                      # Approved sitemap, page family and routed writing brief
     blog-migration-plan/                # Evidence-led legacy blog decisions and draft redirect CSVs
     icon-design/                        # Brand-fit family research, solid people silhouettes and matching custom icons for every prototype
     astro-prototype/                    # UI UX Pro Max-driven static prototype and brand style guide
     inner-pages-prototype/              # Standard inner pages with practical FAQs and clinic copy rules
     astro-location-pages/               # Local mini homepages for real clinics and nearby suburbs
-    astro-build/                        # Astro build and automatic Cloudflare Pages staging
+    astro-build/                        # Astro build and native Cloudflare Pages Git staging by default
     astro-form/                         # Contact form on Cloudflare Pages
-    build-brain/                        # Website interview preparation/coaching and sourced client brain
+    build-brain/                        # Website interviews, client voice evidence and writing rules
     update-content-brain/               # Review sourced feedback and refresh approved Brain rules
     content-rollout/                    # Page rounds checked against the original family layouts
     client-review-release/              # Client setup, reusable install/review/finish prompts and review releases
@@ -372,9 +372,11 @@ plugins/lhm-system-ops/               # Governed CTO engineering and release ope
 
 **Astro Website Delivery** (25 skills)
 
+[Astro website writing](plugins/lhm-astro-hub/references/page-writing.md) starts with the client's Brain and the reader's decision. The sitemap seed supports `--route FAMILY`. The brief, writer and auditor keep the same voice examples, approved recipe and primary action. Home uses `astro-prototype`. About, service, condition and overview pages use distinct instructions in `inner-pages-prototype`. Marketing Hub website briefs and writing requests for Astro use the corresponding Astro Hub workflow.
+
 [`astro-location-pages`](plugins/lhm-astro-hub/skills/astro-location-pages/SKILL.md) builds short homepages for real branches and nearby suburbs. Introduce the team, follow common concerns with the authorised offer, then cover services, local directions, FAQs and booking. Verify the real clinic address and section order on every rendered page.
 
-For shared staging, `client-repo-setup` and `astro-build` use [GitHub and Cloudflare staging](plugins/lhm-astro-hub/references/cloudflare-staging.md). Push checked work directly to `main`, prefer `clientname.pages.dev` and verify automatic deployments in `content-rollout` and `website-delivery-qa`.
+Choose native Cloudflare Pages Git integration before the first preview. Keep existing Direct Upload hostnames on verified external CI. Test a real push and the served revision. For shared staging, `client-repo-setup` and `astro-build` use [GitHub and Cloudflare staging](plugins/lhm-astro-hub/references/cloudflare-staging.md). Push checked work directly to `main`, prefer `clientname.pages.dev` and verify automatic deployments in `content-rollout` and `website-delivery-qa`.
 
 For healthcare sites, `inner-pages-prototype`, `seo-page-brief`, `copywriting`, `seo-content-writer`, `content-rollout`, `content-quality-auditor` and `website-delivery-qa` share [clinic copy rules](plugins/lhm-astro-hub/references/clinic-copy.md) and a rendered-site check for unrequested emergency prompts.
 
