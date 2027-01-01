@@ -14,7 +14,7 @@ Routing you to start now — read `${CLAUDE_PLUGIN_ROOT}/agents/start.md` and fo
 For expressly supervised commitments, use the installed Persistent Work plugin in its owning threads.
 
 - `lhm-persistent-work:persistent-work` checks the oversight, manager and task roles against the existing engineering watch.
-- `lhm-persistent-work:cto` plans, delegates, supervises and verifies bounded engineering assignments.
+- `lhm-persistent-work:cto` manages outcome parents, delegates eligible subtasks and verifies the complete workflow.
 - `lhm-persistent-work:engineering-worker` checks the original task binding and returns evidence to the CTO.
 - `lhm-persistent-work:chief-of-staff` coordinates delivery and review, resumes approved work and moves five-minute checks to the next commitment or stops them.
 - `lhm-persistent-work:google-ads` separates analysis from applied changes and checks independent Google readback.

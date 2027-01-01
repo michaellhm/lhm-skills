@@ -1,0 +1,25 @@
+# Outcome and subtask procedure
+
+A parent answers one business question. A subtask delivers a part that can be checked independently. The manager owns the combined result. The worker owns the agreed part. Follow the installed BasicOps Task Manager for every board write. A title, task message, status or grouping grants no authority.
+
+## Read the work
+
+1. Verify the approved project, manager mandate, current holds, active writers and original registered IDs. Reconcile timed checks and unfinished work first. Keep active conversations on their original tasks.
+2. Page through project tasks, sections and dependency links. For each relevant registered parent read the parent, Discussion and replies, and every page of list_subtasks_in_task. Read the child and its Discussion separately. The flat project view can include the same child or omit it. A get_task result can omit the parent. Match by immutable ID and verify membership from the parent list. Reconcile against the private register. Hold only the affected group on missing, contradictory, duplicated or unverified membership. Never guess from a title.
+3. Count a child once. For one outcome the read-only scripts/outcomes.py helper accepts JSON on stdin with project_id, parent_id, registered_ids, project_tasks, subtasks, parent and complete_pages. Supply all pages of the two lists, the original expected child IDs and the freshly read parent. It checks consistency and returns member IDs only. It cannot check authorisation, dependencies, live evidence or completion. Check for overlap across groups separately.
+4. Review the business objective, principle, success criteria, individual deliverables and end-to-end test. Parent planning status alone neither prevents nor permits child work. Respect an actual pause on any ancestor, project or child. Only an explicitly registered initial planning hold can be reconsidered. A verified reparent-only timestamp may replace the old planning baseline when every protected field, dependency, Discussion and hold was checked. Any later change needs fresh review.
+
+## Select, delegate and learn
+
+- Check Ready and eligible Backlog even when the first visible card is waiting. Rank by client commitments, impact and work unlocked. Verify live prerequisites, evidence, available inputs, separate permissions and remaining time. Preserve hard deadlines for reporting even if the result is a hold. Respect the current list of parked and out-of-scope items.
+- Use the child’s own section and status for delivery. Keep the parent as the outcome record. Verify the child is still linked after a move. If the provider would detach it or move siblings, hold that move and reconcile. Never use the parent as an execution shortcut. Keep a standalone registered task independent unless regrouping is authorised.
+- At Ready include the parent link, desired result, guiding principle, the child’s specific contribution, acceptance checks and handoff. At development, reuse the verified feature conversation. Share a chat only for work under the same outcome with compatible boundaries. Use one manager, one writer and one active monitor within the existing shift limits. A parent gets no separate shift, task chat or monitor.
+- When an authorised new need appears, search current and archived records, siblings, pending operations and the register first. Amend the existing brief for a small checklist step. For a distinct in-scope deliverable use the matching authorised parent and native parentTaskId. Keep its own feature ID, owner, dependencies, evidence and original working links. Verify membership and the parent’s linked-subtask Discussion. Propose a new outcome or changed scope to the accountable person when outside existing authority. Never silently merge tasks, delete history or move work to another board.
+
+## Verify the result
+
+Ask what the user can do now. Recheck each required child, handoff, revision and permission. Run the parent’s end-to-end scenario against the combined result, including a relevant failure or recovery case. Independently verify the intended recipient or destination, side effects and any required approval. A synthetic pass does not demonstrate live delivery. A decision to defer can complete a decision report without approving rollout.
+
+When a child fails, give the original worker one precise correction under the current monitor rules. Preserve the other children’s results. When all children pass but the integrated workflow fails, keep the parent open, identify the missing connection and assign only authorised follow-up. Keep changes to a verified outcome traceable to the new evidence.
+
+In weekly reporting give one line per outcome covering the user-visible change, proof, remaining gap and next owner. Preserve child-level evidence privately. Update the parent only when authorised and materially changed. Close it only after the whole result, independent review, approval and handoff are verified. Re-read the board after any write. Never treat task count as business impact.
