@@ -4,7 +4,7 @@ A Claude Code plugin marketplace for structured marketing work sessions. Built b
 
 ## What This Is
 
-240 skills across fifteen Claude Code plugins (5 inbox, 69 marketing, 44 WordPress, 25 Astro, 19 GMB/local SEO, 10 content engine, 1 learn, 6 finance, 3 client updates, 2 skill ops, 30 project hub, 8 knowledge, 12 system operations, 1 loops skill and 5 Persistent Work skills) with a structured orchestration layer. The plugins enforce a consistent workflow: verify the client folder, load client context, route to the right skill, and save outputs in a predictable folder structure.
+243 skills across fifteen Claude Code plugins (5 inbox, 69 marketing, 44 WordPress, 25 Astro, 19 GMB/local SEO, 10 content engine, 1 learn, 6 finance, 3 client updates, 2 skill ops, 30 project hub, 8 knowledge, 12 system operations, 1 loops skill and 8 Persistent Work skills) with a structured orchestration layer. The plugins enforce a consistent workflow: verify the client folder, load client context, route to the right skill, and save outputs in a predictable folder structure.
 
 ## How It Works
 
@@ -25,7 +25,10 @@ Use `/start` to begin a session, or just describe what you need.
 ```
 .claude-plugin/marketplace.json         # Marketplace manifest
 plugins/lhm-persistent-work/                # Independent supervised queues
-  skills/                              # All 5 skills
+  skills/                              # All 8 skills
+    persistent-work/                   # Shared role checks and oversight
+    cto/                               # Engineering manager and supervision
+    engineering-worker/                # Bounded task and handback
     chief-of-staff/                    # Queue and verified handoff
     google-ads/                        # Review and implementation checks
     web-delivery/                      # Brain, rollout and browser QA
@@ -311,6 +314,9 @@ plugins/lhm-system-ops/               # Governed CTO engineering and release ope
 
 ### [Persistent Work](plugins/lhm-persistent-work/README.md)
 
+- `lhm-persistent-work:persistent-work` checks the oversight, manager and task roles against the existing engineering watch.
+- `lhm-persistent-work:cto` plans, delegates, supervises and verifies bounded engineering assignments.
+- `lhm-persistent-work:engineering-worker` checks the original task binding and returns evidence to the CTO.
 - `lhm-persistent-work:chief-of-staff` coordinates delivery and review, resumes approved work and moves five-minute checks to the next commitment or stops them.
 - `lhm-persistent-work:google-ads` separates analysis from applied changes and checks independent Google readback.
 - `lhm-persistent-work:web-delivery` checks the Brain, exact rollout and desktop and mobile evidence.
