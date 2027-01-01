@@ -1,6 +1,6 @@
 {
   "name": "lhm-persistent-work",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Coordinate Planned Work and bounded engineering shifts. Separate oversight, CTO dispatch and task execution with role checks and verified handovers.",
   "author": {"name": "LHM Digital"},
   "keywords": ["planned-work", "operations", "review", "workflow"]

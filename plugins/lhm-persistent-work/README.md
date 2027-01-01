@@ -15,7 +15,7 @@ Start in the original Planned Work thread with a request such as “Use Persiste
 | Skill | Scope |
 |---|---|
 | [Persistent Work](skills/persistent-work/SKILL.md) | Role checks and read-only oversight |
-| [CTO](skills/cto/SKILL.md) | Engineering priorities, one dispatcher and finite checks |
+| [CTO](skills/cto/SKILL.md) | [Outcome parents and subtasks](references/outcomes.md), one dispatcher and finite checks |
 | [Engineering worker](skills/engineering-worker/SKILL.md) | Scoped delivery and verification receipts |
 | [Chief of Staff](skills/chief-of-staff/SKILL.md) | Dated queue, duplicate prevention, handoff and review |
 | [Google Ads](skills/google-ads/SKILL.md) | Account evidence, action scope, write verification |

@@ -315,7 +315,7 @@ plugins/lhm-system-ops/               # Governed CTO engineering and release ope
 ### [Persistent Work](plugins/lhm-persistent-work/README.md)
 
 - `lhm-persistent-work:persistent-work` checks the oversight, manager and task roles against the existing engineering watch.
-- `lhm-persistent-work:cto` plans, delegates, supervises and verifies bounded engineering assignments.
+- `lhm-persistent-work:cto` manages outcome parents, delegates eligible subtasks and verifies the complete workflow.
 - `lhm-persistent-work:engineering-worker` checks the original task binding and returns evidence to the CTO.
 - `lhm-persistent-work:chief-of-staff` coordinates delivery and review, resumes approved work and moves five-minute checks to the next commitment or stops them.
 - `lhm-persistent-work:google-ads` separates analysis from applied changes and checks independent Google readback.
