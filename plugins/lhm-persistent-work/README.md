@@ -1,6 +1,10 @@
 # Persistent Work
 
-Five coordinated skills for Codex and Claude Code. Chief of Staff runs a selected queue in Planned Work. The specialists check Google Ads, web delivery or strategy against the agreed outcome. Automation Workshop releases the next commitment after checking completion evidence. Personal sign-off can happen later.
+Eight coordinated skills for Codex and Claude Code. Chief of Staff runs a selected queue in Planned Work. The specialists check Google Ads, web delivery or strategy against the agreed outcome. Automation Workshop releases the next commitment after checking completion evidence. Personal sign-off can happen later.
+
+## Engineering shifts
+
+For a supervised engineering shift start with [Persistent Work](skills/persistent-work/SKILL.md). The design chat can audit a single CTO. That CTO owns the standing schedule and any short-lived checks. Each feature chat checks its own assignment and returns evidence. Use the [host procedure](references/engineering.md) with the existing private shift ledger. These roles have no authority over a Planned Work queue.
 
 ## Try it locally
 
@@ -10,6 +14,9 @@ Start in the original Planned Work thread with a request such as “Use Persiste
 
 | Skill | Scope |
 |---|---|
+| [Persistent Work](skills/persistent-work/SKILL.md) | Role checks and read-only oversight |
+| [CTO](skills/cto/SKILL.md) | Engineering priorities, one dispatcher and finite checks |
+| [Engineering worker](skills/engineering-worker/SKILL.md) | Scoped delivery and verification receipts |
 | [Chief of Staff](skills/chief-of-staff/SKILL.md) | Dated queue, duplicate prevention, handoff and review |
 | [Google Ads](skills/google-ads/SKILL.md) | Account evidence, action scope, write verification |
 | [Web Delivery](skills/web-delivery/SKILL.md) | Content source, rollout, per-page browser checks |

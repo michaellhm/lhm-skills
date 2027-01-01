@@ -1,7 +1,7 @@
 {
   "name": "lhm-persistent-work",
-  "version": "1.0.3",
-  "description": "Run a dated work queue with Chief of Staff, Google Ads, Web Delivery, Strategy and Automation Workshop. Verify execution and hand back each revision for review.",
+  "version": "1.0.4",
+  "description": "Coordinate Planned Work and bounded engineering shifts. Separate oversight, CTO dispatch and task execution with role checks and verified handovers.",
   "author": {"name": "LHM Digital"},
   "keywords": ["planned-work", "operations", "review", "workflow"]
 }
