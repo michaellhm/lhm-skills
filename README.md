@@ -4,7 +4,7 @@ A Claude Code plugin marketplace for structured marketing work sessions. Built b
 
 ## What This Is
 
-243 skills across fifteen Claude Code plugins (5 inbox, 69 marketing, 44 WordPress, 25 Astro, 19 GMB/local SEO, 10 content engine, 1 learn, 6 finance, 3 client updates, 2 skill ops, 30 project hub, 8 knowledge, 12 system operations, 1 loops skill and 8 Persistent Work skills) with a structured orchestration layer. The plugins enforce a consistent workflow: verify the client folder, load client context, route to the right skill, and save outputs in a predictable folder structure.
+244 skills across fifteen Claude Code plugins (5 inbox, 69 marketing, 44 WordPress, 25 Astro, 19 GMB/local SEO, 10 content engine, 1 learn, 6 finance, 3 client updates, 2 skill ops, 31 project hub, 8 knowledge, 12 system operations, 1 loops skill and 8 Persistent Work skills) with a structured orchestration layer. The plugins enforce a consistent workflow: verify the client folder, load client context, route to the right skill, and save outputs in a predictable folder structure.
 
 ## How It Works
 
@@ -235,7 +235,8 @@ plugins/lhm-inbox-hub/                # Michael's inbox system — triage, voice
 plugins/lhm-project-hub/              # Agency process hub — sales handover through monthly/quarterly reviews
   .claude-plugin/plugin.json            # Plugin manifest
   agents/pm-orchestrator.md             # Main entry point — status, SOP discovery and governed multi-skill coordination
-  skills/                               # All 30 skills
+  skills/                               # All 31 skills
+    project-design/                     # Guided project discovery, board design and outcome reviews
     basicops-task-manager/              # Shared BasicOps boundary — plain-English task briefs, routing, website cockpit handoffs, approvals and verification
     team-work-brief/                    # Context-check rough team requests, resolve gaps and learn from handoff feedback
     hermes-production-plan/             # Match an Obsidian SOP, plan and verify a BasicOps outcome; includes the Hermes PM dispatch source asset
@@ -403,6 +404,8 @@ Service and condition rounds check the full original family layout before writin
 **Client Communication** (3 skills, shims only): All three skills now live in `lhm-project-hub`; the entries here route straight there. See the Project Hub catalog below for current descriptions. Kept in place so existing muscle memory and any external references to `lhm-client-updates-hub:*` keep working.
 
 ### Project Hub
+
+**Project Design** (1 skill) — `project-design` turns a conversation into a tailored project board. Review one outcome at a time, preserve the full approved brief and align each subtask with the end-to-end test.
 
 **Personal Work Flow** (1 skill): Personal weekly planning and daily selection for Michael and the team, with overwhelmed mode, project/client priority ranking, optional mini stand-ups and a full BasicOps inbox review. The inbox flow presents client-risk rescue, stale/likely closure, delegate, keep and needs-decision groups, then applies only confirmed mutations through the shared BasicOps task manager with read-back verification.
 
