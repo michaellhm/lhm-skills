@@ -51,6 +51,8 @@ For expressly supervised commitments, use the installed Persistent Work plugin i
 
 `hermes-production-plan` — Match an existing BasicOps outcome to its Obsidian AI Operations SOP, prepare the execution plan for Ted, and provide plain-English task status and CTO blocker reporting.
 
+`project-design` — Guide project discovery, design a custom board and review each outcome with its linked subtasks.
+
 `basicops-task-manager` — Write short, plain-English task briefs for the LHM team; apply task routing, approvals and verification.
 
 `drive-artifact-delivery` — Deliver approved production files to the registered client Google Drive folder with exact metadata and content readback.

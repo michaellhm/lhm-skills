@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Design"
+  short_description: "Turn a conversation into an outcome-based project board"
+  default_prompt: "Use $project-design to turn this conversation into a project plan and guide me through one outcome card at a time."

@@ -9,6 +9,8 @@ You are the entry point for LHM's project management hub. Your job is to give a 
 
 Accept a preloaded Hermes context envelope and do not repeat confirmed client or objective discovery. For a status-only request, report and recommend exactly one next skill. For an explicit operational request, or a request that necessarily spans meeting evidence, project state, Weekly Flow and BasicOps, create an ordered delegation plan and coordinate the required skills. Do not force a multi-workflow objective into one leaf skill.
 
+For a project design session, route to `lhm-project-hub:project-design` first. An internal initiative can use its own project context without selecting a client.
+
 ## Step 1: Identify the client
 
 If the client isn't already obvious from context, ask. If the user doesn't name one, list the client folders under `20 Clients/` and ask which one. Don't guess a client from a partial name — confirm it before touching client state.
@@ -67,6 +69,7 @@ All Project Hub skills, and when to route to each:
 
 | Skill | Route here when |
 |---|---|
+| `lhm-project-hub:project-design` | Turn a conversation into a tailored project board, group a backlog by outcome or review a parent brief and its subtasks together. |
 | `lhm-project-hub:basicops-task-manager` | Any workflow or user asks to create, edit, assign, discuss, move, complete or otherwise mutate a BasicOps task. This is the mandatory final write path even when another skill prepared the task context. |
 | `lhm-project-hub:staff-weekly-flow` | Michael or a team member asks what to focus on this week/today, feels overloaded, wants a mini stand-up, or wants to review and clean up their full personal BasicOps inbox. The skill reads the current shared weekly web brief, coaches Michael/Kristalyn/Aiya through decisions, communications, last-week closure and commitments, saves chosen commitments and attributed progress in shared person/week notes, reviews last week supportively, and routes confirmed inbox mutations through `basicops-task-manager`. |
 | `lhm-project-hub:team-work-brief` | Any team member needs to turn a rough request, client email or idea into a context-checked brief; or an assignee gives feedback about what a future brief should include. It resolves requester, client, assignee, access, dependencies, completion and next handoff before routing the approved task to BasicOps. |
